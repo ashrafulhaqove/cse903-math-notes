@@ -6,132 +6,192 @@
 </head><body class="pg"><div class="wrap"><h1>Mid 2 Math Strategies</h1><p class="sub">One worked example for each type of calculation. Hide the steps, try it yourself, then check.</p><div class="tools">
 <a href="#l6">Lecture 6</a><a href="#l7">Lecture 7</a><a href="#l8">Lecture 8</a><a href="#l9">Lecture 9</a><a href="#l10">Lecture 10</a><button id="all">Hide all steps</button></div>
 <h2 id="l6">Lecture 6: Discrete and Binomial</h2>
-<div class="card ex"><h3>1. Probability table</h3><p class="q">$P(X=x)=k(5-x)$, $x=0..4$. Find $k$, $P(1\le X\le3)$, mean, variance, SD.</p><details open><summary>Steps</summary><ol>
+<div class="card ex"><h3>1. Probability table</h3><p>A table lists every value and its chance. All chances add to 1. Mean is the average value; variance is the spread.</p><p class="q">$P(X=x)=k(5-x)$, $x=0..4$. Find $k$, $P(1\le X\le3)$, mean, variance, SD.</p><details open><summary>Steps</summary><ol>
 <li>Total is 1: $15k=1$, so $k=1/15$.</li>
 <li>CDF (running total): $\frac{5}{15},\frac{9}{15},\frac{12}{15},\frac{14}{15},1$.</li>
 <li>Interval: $F(3)-F(0)=\frac{14}{15}-\frac{5}{15}=0.6$.</li>
 <li>$E(X)=\sum xP=\frac{20}{15}=1.3333$, $E(X^2)=\sum x^2P=\frac{50}{15}$.</li>
 <li>$\text{Var}=E(X^2)-E(X)^2=1.5556$, $\sigma=1.247$.</li>
-</ol></details><p class="tag">Covers: find k, CDF, interval, mean, variance</p></div>
-<div class="card ex"><h3>2. Binomial</h3><p class="q">15 messages, each lost with $p=0.04$. Find mean, SD, $P(X\ge2)$, alerts in 50 batches, shape.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>$P(X=x)=kx$ for $x=1,2,3,4$. Find $k$, mean, variance.<details class="ans"><summary>Answer</summary>$k=0.1$, mean 3, variance 1.</details></li>
+<li>Bugs per file: $P(0)=0.2$, $P(1)=0.5$, $P(2)=k$. Find $k$ and the mean.<details class="ans"><summary>Answer</summary>$k=0.3$, mean 1.1.</details></li>
+</ol><p class="tag">Covers: find k, CDF, interval, mean, variance</p></div>
+<div class="card ex"><h3>2. Binomial</h3><p>Use it when you repeat the same yes/no trial a fixed number of times and count the successes.</p><p class="q">15 messages, each lost with $p=0.04$. Find mean, SD, $P(X\ge2)$, alerts in 50 batches, shape.</p><details open><summary>Steps</summary><ol>
 <li>$X\sim\text{Bin}(15,0.04)$. Check: yes/no, independent, fixed $n$, same $p$.</li>
 <li>$E=np=0.6$, $\sigma=\sqrt{np(1-p)}=0.7589$. (One trial: $E=p$, $\text{Var}=p(1-p)$.)</li>
 <li>$P(0)=0.96^{15}=0.5421$, $P(1)=15(0.04)(0.96)^{14}=0.3388$.</li>
 <li>$P(X\ge2)=1-P(0)-P(1)=0.1191$.</li>
 <li>Alerts in 50 batches: $50\times0.1191\approx6$.</li>
 <li>$p&lt;0.5$, so right-skewed. Most likely value: $\lfloor(n+1)p\rfloor=0$.</li>
-</ol></details><p class="tag">Covers: Bernoulli, binomial, at least, expected count, shape</p></div>
+</ol></details><p><b>Try these</b></p><ol>
+<li>10 fair coin tosses. Find $P(\text{exactly 3 heads})$.<details class="ans"><summary>Answer</summary>$120/1024=0.1172$.</details></li>
+<li>5 parts, each faulty with chance 0.2. Find $P(\text{at least one faulty})$ and the mean.<details class="ans"><summary>Answer</summary>$1-0.8^5=0.6723$, mean 1.</details></li>
+</ol><p class="tag">Covers: Bernoulli, binomial, at least, expected count, shape</p></div>
 <h2 id="l7">Lecture 7: Poisson, Multinomial, Probability</h2>
-<div class="card ex"><h3>1. Poisson</h3><p class="q">1000 bits, error chance 0.002. Find $P(X=2)$, $P(X\ge3)$, smallest $k$ with $P(X\le k)\ge0.95$.</p><details open><summary>Steps</summary><ol>
+<div class="card ex"><h3>1. Poisson</h3><p>Use it to count rare events in a fixed time or space. You only need the average, $\lambda$.</p><p class="q">1000 bits, error chance 0.002. Find $P(X=2)$, $P(X\ge3)$, smallest $k$ with $P(X\le k)\ge0.95$.</p><details open><summary>Steps</summary><ol>
 <li>$n\ge20$ and $p\le0.05$, so Poisson with $\lambda=np=2$ (mean = variance = 2).</li>
 <li>$P(0)=e^{-2}=0.1353$; next term = previous $\times\lambda/k$.</li>
 <li>$P(1)=0.2707$, $P(2)=0.2707$.</li>
 <li>$P(X\ge3)=1-[P(0)+P(1)+P(2)]=0.3233$.</li>
 <li>Running total: at $k=4$ it is 0.9473, at $k=5$ it is 0.9834. So $k=5$.</li>
-</ol></details><p class="tag">Covers: exact, at least, find lambda, smallest k</p></div>
-<div class="card ex"><h3>2. Large rate: Normal approximation</h3><p class="q">$\lambda=100$. Find $P(X>120)$, the threshold with tail $\le0.001$, and the $3\sigma$ limit.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>A help desk gets 3 calls a minute. Find $P(\text{no call})$ and $P(\text{at least one})$.<details class="ans"><summary>Answer</summary>$0.0498$ and $0.9502$.</details></li>
+<li>A page has 4 typos on average. Find $P(X\le2)$.<details class="ans"><summary>Answer</summary>$13e^{-4}=0.2381$.</details></li>
+</ol><p class="tag">Covers: exact, at least, find lambda, smallest k</p></div>
+<div class="card ex"><h3>2. Large rate: Normal approximation</h3><p>When $\lambda$ is big, adding Poisson terms is slow. The bell curve with mean $\lambda$ and SD $\sqrt{\lambda}$ is close enough.</p><p class="q">$\lambda=100$. Find $P(X>120)$, the threshold with tail $\le0.001$, and the $3\sigma$ limit.</p><details open><summary>Steps</summary><ol>
 <li>$\sigma=\sqrt{\lambda}=10$.</li>
 <li>$z=(120-100)/10=2$, so $P=0.0228$.</li>
 <li>Tail 0.001 means $z=3.09$: $t=100+3.09(10)=130.9$, round up to 131.</li>
 <li>$3\sigma$ limit: $100+30=130$. Above it is flagged.</li>
-</ol></details><p class="tag">Covers: standardise, threshold, anomaly rule</p></div>
-<div class="card ex"><h3>3. Queue (M/M/1)</h3><p class="q">Arrivals $\lambda=500$, service $\mu=625$. Find load, average number, and $\mu$ for $L\le5$.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>64 requests a second on average. Find $P(X>80)$.<details class="ans"><summary>Answer</summary>$z=2$, so $0.0228$.</details></li>
+<li>400 logins an hour. What is the $3\sigma$ alert limit?<details class="ans"><summary>Answer</summary>$400+3(20)=460$.</details></li>
+</ol><p class="tag">Covers: standardise, threshold, anomaly rule</p></div>
+<div class="card ex"><h3>3. Queue (M/M/1)</h3><p>One server, jobs arrive at random and wait in line. Compare arrival rate with service rate.</p><p class="q">Arrivals $\lambda=500$, service $\mu=625$. Find load, average number, and $\mu$ for $L\le5$.</p><details open><summary>Steps</summary><ol>
 <li>$\rho=\lambda/\mu=0.8$ (if $\rho\ge1$ the queue grows forever).</li>
 <li>$L=\rho/(1-\rho)=4$.</li>
 <li>$500/(\mu-500)\le5$, so $\mu\ge600$.</li>
-</ol></details><p class="tag">Covers: utilisation, queue length, design</p></div>
-<div class="card ex"><h3>4. Multinomial</h3><p class="q">$n=8$, $p=(0.5,0.3,0.2)$. Find $P(4,3,1)$, means, $\text{Cov}(X_1,X_2)$, $\text{Var}(X_1+X_2)$.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>8 jobs arrive per second, the server does 10. Find load and average number.<details class="ans"><summary>Answer</summary>$\rho=0.8$, $L=4$.</details></li>
+<li>30 customers an hour. What service rate keeps $L\le2$?<details class="ans"><summary>Answer</summary>$\mu\ge45$ an hour.</details></li>
+</ol><p class="tag">Covers: utilisation, queue length, design</p></div>
+<div class="card ex"><h3>4. Multinomial</h3><p>Binomial with three or more outcomes per trial.</p><p class="q">$n=8$, $p=(0.5,0.3,0.2)$. Find $P(4,3,1)$, means, $\text{Cov}(X_1,X_2)$, $\text{Var}(X_1+X_2)$.</p><details open><summary>Steps</summary><ol>
 <li>Ways: $\frac{8!}{4!\,3!\,1!}=280$.</li>
 <li>$P=280(0.5)^4(0.3)^3(0.2)=0.0945$.</li>
 <li>$E=np_i=(4,2.4,1.6)$.</li>
 <li>$\text{Cov}=-np_1p_2=-1.2$ (negative: they compete).</li>
 <li>$\text{Var}(X_1+X_2)=\text{Var}(X_3)=8(0.2)(0.8)=1.28$.</li>
-</ol></details><p class="tag">Covers: joint probability, mean, variance, covariance</p></div>
-<div class="card ex"><h3>5. Counting</h3><p class="q">5 flaky and 7 good tests; pick 4. Find P(exactly 2 flaky) and P(at least 1).</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>5 tickets; chances solved 0.6, escalated 0.3, pending 0.1. Find $P(3,1,1)$.<details class="ans"><summary>Answer</summary>$20(0.6)^3(0.3)(0.1)=0.1296$.</details></li>
+<li>100 votes with shares 0.2, 0.3, 0.5. Find $E(X_1)$, $\text{Var}(X_1)$, $\text{Cov}(X_1,X_2)$.<details class="ans"><summary>Answer</summary>20, 16, $-6$.</details></li>
+</ol><p class="tag">Covers: joint probability, mean, variance, covariance</p></div>
+<div class="card ex"><h3>5. Counting</h3><p>When every choice is equally likely: probability = good choices / all choices.</p><p class="q">5 flaky and 7 good tests; pick 4. Find P(exactly 2 flaky) and P(at least 1).</p><details open><summary>Steps</summary><ol>
 <li>All choices: $\binom{12}{4}=495$.</li>
 <li>Exactly 2: $\binom52\binom72/495=210/495=0.4242$.</li>
 <li>At least 1: $1-\binom74/495=0.9293$.</li>
-</ol></details><p class="tag">Covers: choose, exactly, at least one</p></div>
-<div class="card ex"><h3>6. Events</h3><p class="q">$P(A)=0.3$, $P(B)=0.2$, $P(A\cap B)=0.06$.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>4 boys, 6 girls, pick 3. Find $P(\text{exactly 2 girls})$.<details class="ans"><summary>Answer</summary>$15\times4/120=0.5$.</details></li>
+<li>20 chips, 3 bad, pick 2. Find $P(\text{none bad})$.<details class="ans"><summary>Answer</summary>$136/190=0.7158$.</details></li>
+</ol><p class="tag">Covers: choose, exactly, at least one</p></div>
+<div class="card ex"><h3>6. Events</h3><p>Rules for "A or B", "A and B" and "B if A happened".</p><p class="q">$P(A)=0.3$, $P(B)=0.2$, $P(A\cap B)=0.06$.</p><details open><summary>Steps</summary><ol>
 <li>Union: $0.3+0.2-0.06=0.44$. Neither: $0.56$.</li>
 <li>$P(A)P(B)=0.06=P(A\cap B)$, so independent.</li>
 <li>$P(B|A)=0.06/0.3=0.2$.</li>
-</ol></details><p class="tag">Covers: union, neither, independence, conditional</p></div>
+</ol></details><p><b>Try these</b></p><ol>
+<li>$P(A)=0.5$, $P(B)=0.4$, $P(A\cup B)=0.7$. Find $P(A\cap B)$. Independent?<details class="ans"><summary>Answer</summary>0.2, and $0.5\times0.4=0.2$, so yes.</details></li>
+<li>60% of users open the mail; half of those click. Find $P(\text{open and click})$.<details class="ans"><summary>Answer</summary>$0.6\times0.5=0.3$.</details></li>
+</ol><p class="tag">Covers: union, neither, independence, conditional</p></div>
 <h2 id="l8">Lecture 8: Continuous and Hypothesis Tests</h2>
-<div class="card ex"><h3>1. Uniform</h3><p class="q">$X\sim U(10,30)$. Find $P(15&lt;X&lt;20)$, mean, variance, 90th percentile.</p><details open><summary>Steps</summary><ol>
+<div class="card ex"><h3>1. Uniform</h3><p>Every value in a range is equally likely, so probability is just length divided by total length.</p><p class="q">$X\sim U(10,30)$. Find $P(15&lt;X&lt;20)$, mean, variance, 90th percentile.</p><details open><summary>Steps</summary><ol>
 <li>Probability = width / total: $5/20=0.25$.</li>
 <li>Mean $(a+b)/2=20$, variance $(b-a)^2/12=33.33$.</li>
 <li>Percentile $a+p(b-a)=28$.</li>
-</ol></details><p class="tag">Covers: probability, moments, percentile</p></div>
-<div class="card ex"><h3>2. Normal and sample mean</h3><p class="q">$\mu=50$, $\sigma=10$. Find $P(X>65)$, 99th percentile, $P(\bar X>53)$ for $n=36$, $n$ for SE $\le1$.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>A bus comes within 0 to 12 minutes. Find $P(\text{wait}>9)$ and the mean wait.<details class="ans"><summary>Answer</summary>$0.25$, 6 minutes.</details></li>
+<li>$X\sim U(2,8)$. Find $P(X&lt;5)$ and the variance.<details class="ans"><summary>Answer</summary>$0.5$, variance 3.</details></li>
+</ol><p class="tag">Covers: probability, moments, percentile</p></div>
+<div class="card ex"><h3>2. Normal and sample mean</h3><p>The bell curve. Turn any value into $z$ (how many SDs from the mean). For an average of $n$ values, the SD shrinks to $\sigma/\sqrt{n}$.</p><p class="q">$\mu=50$, $\sigma=10$. Find $P(X>65)$, 99th percentile, $P(\bar X>53)$ for $n=36$, $n$ for SE $\le1$.</p><details open><summary>Steps</summary><ol>
 <li>$z=(65-50)/10=1.5$, so $P=1-0.9332=0.0668$.</li>
 <li>Percentile: $x=\mu+z\sigma=50+2.326(10)=73.26$.</li>
 <li>Sample mean: $SE=\sigma/\sqrt n=10/6$, $z=1.80$, $P=0.0359$.</li>
 <li>$10/\sqrt n\le1$, so $n\ge100$.</li>
-</ol></details><p class="tag">Covers: z-score, threshold, CLT, sample size</p></div>
-<div class="card ex"><h3>3. Exponential</h3><p class="q">3 events per hour. Find $P(\text{wait}>0.5\,h)$, mean wait, 95th percentile.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Heights: mean 170, SD 8. Find $P(X&lt;162)$.<details class="ans"><summary>Answer</summary>$z=-1$, so $0.1587$.</details></li>
+<li>$\mu=100$, $\sigma=20$, $n=25$. Find $P(\bar X&lt;92)$.<details class="ans"><summary>Answer</summary>$SE=4$, $z=-2$, so $0.0228$.</details></li>
+</ol><p class="tag">Covers: z-score, threshold, CLT, sample size</p></div>
+<div class="card ex"><h3>3. Exponential</h3><p>The waiting time until the next random event.</p><p class="q">3 events per hour. Find $P(\text{wait}>0.5\,h)$, mean wait, 95th percentile.</p><details open><summary>Steps</summary><ol>
 <li>$P(X>x)=e^{-\lambda x}=e^{-1.5}=0.2231$.</li>
 <li>Mean $=1/\lambda=1/3$ hour.</li>
 <li>95th percentile: $-\ln(0.05)/3=0.999$ hour.</li>
 <li>Already waited? Ignore it (memoryless).</li>
-</ol></details><p class="tag">Covers: waiting time, percentile, memoryless</p></div>
-<div class="card ex"><h3>4. Hypothesis test (z, t, proportion)</h3><p class="q">Test $H_0:\mu=50$ vs $H_1:\mu>50$ with $\sigma=10$, $n=36$, $\bar x=53$, $\alpha=0.05$.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>A call comes every 5 minutes on average. Find $P(\text{wait}>10)$.<details class="ans"><summary>Answer</summary>$e^{-2}=0.1353$.</details></li>
+<li>2 failures a day. Find $P(\text{next one within 1 day})$.<details class="ans"><summary>Answer</summary>$1-e^{-2}=0.8647$.</details></li>
+</ol><p class="tag">Covers: waiting time, percentile, memoryless</p></div>
+<div class="card ex"><h3>4. Hypothesis test (z, t, proportion)</h3><p>You check a claim with data. Assume the claim ($H_0$); if your data would be very unlikely, reject it.</p><p class="q">Test $H_0:\mu=50$ vs $H_1:\mu>50$ with $\sigma=10$, $n=36$, $\bar x=53$, $\alpha=0.05$.</p><details open><summary>Steps</summary><ol>
 <li>Write $H_0$ (with $=$) and $H_1$; the sign in $H_1$ gives the tail.</li>
 <li>$z=(53-50)/(10/6)=1.80$.</li>
 <li>$p=0.0359&lt;0.05$ (or $1.80>1.645$): reject $H_0$.</li>
 <li>$\sigma$ unknown: use $t$. $n=16$, $s=10$, $\bar x=55$: $t=2.00$, df 15, $0.025&lt;p&lt;0.05$.</li>
 <li>Proportion: $z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}$. $\hat p=0.6$, $p_0=0.5$, $n=100$: $z=2$, two-tailed $p=0.0455$.</li>
-</ol></details><p class="tag">Covers: all three test types, one and two tails</p></div>
-<div class="card ex"><h3>5. Many tests</h3><p class="q">20 tests at $\alpha=0.05$, no real effect.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>A battery is claimed to last 500 h. $\sigma=40$, $n=64$, mean 490. Is it less? ($\alpha=0.05$)<details class="ans"><summary>Answer</summary>$z=-2$, $p=0.0228$: reject, it lasts less.</details></li>
+<li>Claimed defect rate 10%. 52 of 400 are faulty. Is it higher?<details class="ans"><summary>Answer</summary>$z=2$, $p=0.0228$: yes.</details></li>
+</ol><p class="tag">Covers: all three test types, one and two tails</p></div>
+<div class="card ex"><h3>5. Many tests</h3><p>Run many tests and some will look significant just by luck.</p><p class="q">20 tests at $\alpha=0.05$, no real effect.</p><details open><summary>Steps</summary><ol>
 <li>Expected false positives: $m\alpha=1$.</li>
 <li>At least one: $1-0.95^{20}=0.6415$.</li>
 <li>Fix: test each at $\alpha/m$.</li>
-</ol></details><p class="tag">Covers: false positives</p></div>
+</ol></details><p><b>Try these</b></p><ol>
+<li>10 tests at $\alpha=0.05$, no real effect. Expected false alarms? Chance of at least one?<details class="ans"><summary>Answer</summary>0.5 and 0.4013.</details></li>
+<li>5 tests, overall level 0.05. What level for each?<details class="ans"><summary>Answer</summary>$0.05/5=0.01$.</details></li>
+</ol><p class="tag">Covers: false positives</p></div>
 <h2 id="l9">Lecture 9: Bayes and Confidence Intervals</h2>
-<div class="card ex"><h3>1. Bayes' theorem</h3><p class="q">20% of mail is spam. A word is in 50% of spam, 5% of normal mail. P(spam | word)?</p><details open><summary>Steps</summary><ol>
+<div class="card ex"><h3>1. Bayes' theorem</h3><p>Start with a belief (prior), see a clue, update the belief.</p><p class="q">20% of mail is spam. A word is in 50% of spam, 5% of normal mail. P(spam | word)?</p><details open><summary>Steps</summary><ol>
 <li>Joint = likelihood $\times$ prior: $0.10$ and $0.04$.</li>
 <li>Evidence = sum: $0.14$.</li>
 <li>Posterior: $0.10/0.14=0.7143$.</li>
-</ol></details><p class="tag">Covers: prior, likelihood, joint, marginal (also Lecture 7)</p></div>
-<div class="card ex"><h3>2. Beta-Binomial, MAP, MLE</h3><p class="q">Prior Beta(2,8). Data: 6 successes in 20.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>1% have a disease. Test catches 90%, false alarm 5%. Positive: chance of disease?<details class="ans"><summary>Answer</summary>$0.009/0.0585=0.1538$.</details></li>
+<li>Factory A makes 60% (2% faulty), B 40% (5% faulty). A part is faulty: chance it is from B?<details class="ans"><summary>Answer</summary>$0.020/0.032=0.625$.</details></li>
+</ol><p class="tag">Covers: prior, likelihood, joint, marginal (also Lecture 7)</p></div>
+<div class="card ex"><h3>2. Beta-Binomial, MAP, MLE</h3><p>Beta is a belief about a success rate. New successes add to $\alpha$, failures add to $\beta$.</p><p class="q">Prior Beta(2,8). Data: 6 successes in 20.</p><details open><summary>Steps</summary><ol>
 <li>Prior mean $\frac{\alpha}{\alpha+\beta}=0.2$, mode $\frac{\alpha-1}{\alpha+\beta-2}=0.125$, SD $=0.1206$.</li>
 <li>Posterior Beta$(\alpha+k,\beta+n-k)$ = Beta(8,22).</li>
 <li>Posterior mean $8/30=0.2667$, MAP $7/28=0.25$, MLE $6/20=0.3$.</li>
 <li>Derive MAP: maximise $7\ln\theta+21\ln(1-\theta)$, so $7/\theta=21/(1-\theta)$, $\theta=0.25$.</li>
 <li>More data? Use this posterior as the next prior.</li>
-</ol></details><p class="tag">Covers: prior facts, posterior, three estimates, derivation</p></div>
-<div class="card ex"><h3>3. Dirichlet</h3><p class="q">Prior Dir(2,2,1), counts (5,3,2).</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Prior Beta(1,1), 7 heads in 10. Find posterior, mean, MAP.<details class="ans"><summary>Answer</summary>Beta(8,4), 0.6667, 0.7.</details></li>
+<li>Prior Beta(3,3), 4 clicks in 4 views. Find posterior, mean, MAP.<details class="ans"><summary>Answer</summary>Beta(7,3), 0.7, 0.75.</details></li>
+</ol><p class="tag">Covers: prior facts, posterior, three estimates, derivation</p></div>
+<div class="card ex"><h3>3. Dirichlet</h3><p>Beta for three or more categories: just add each count to its own prior number.</p><p class="q">Prior Dir(2,2,1), counts (5,3,2).</p><details open><summary>Steps</summary><ol>
 <li>Posterior = add counts: Dir(7,5,3), total 15.</li>
 <li>Mean of $\theta_1$: $7/15=0.4667$.</li>
 <li>Variance: $\frac{\alpha_1(\alpha_0-\alpha_1)}{\alpha_0^2(\alpha_0+1)}=\frac{7\cdot8}{225\cdot16}=0.0156$.</li>
-</ol></details><p class="tag">Covers: three or more categories</p></div>
-<div class="card ex"><h3>4. Confidence interval</h3><p class="q">$\bar x=200$, $\sigma=30$, $n=36$, 95%.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Prior Dir(1,1,1), counts (4,5,1). Find posterior and mean of $\theta_1$.<details class="ans"><summary>Answer</summary>Dir(5,6,2), $5/13=0.3846$.</details></li>
+<li>Prior Dir(2,2,2), counts (10,0,0). Find mean of $\theta_1$.<details class="ans"><summary>Answer</summary>$12/16=0.75$.</details></li>
+</ol><p class="tag">Covers: three or more categories</p></div>
+<div class="card ex"><h3>4. Confidence interval</h3><p>A range around the sample mean that catches the true mean in, say, 95% of repeats.</p><p class="q">$\bar x=200$, $\sigma=30$, $n=36$, 95%.</p><details open><summary>Steps</summary><ol>
 <li>$SE=30/6=5$, $ME=1.96\times5=9.8$.</li>
 <li>Interval $[190.2,\,209.8]$, width 19.6. (90%: $z=1.645$, 99%: $z=2.576$.)</li>
 <li>Half the width needs $4n=144$.</li>
 <li>$n$ for $ME\le5$: $(1.96\cdot30/5)^2=138.3$, round up to 139.</li>
 <li>Backwards: $\bar x=(L+U)/2$, $ME=(U-L)/2$.</li>
-</ol></details><p class="tag">Covers: interval, width, sample size, backwards</p></div>
+</ol></details><p><b>Try these</b></p><ol>
+<li>$\bar x=50$, $\sigma=8$, $n=64$. Find the 95% interval.<details class="ans"><summary>Answer</summary>$[48.04,\,51.96]$.</details></li>
+<li>$\sigma=15$. How many samples for $ME\le3$ at 90%?<details class="ans"><summary>Answer</summary>$67.65$, so 68.</details></li>
+</ol><p class="tag">Covers: interval, width, sample size, backwards</p></div>
 <h2 id="l10">Lecture 10: Credible Intervals and MLE</h2>
-<div class="card ex"><h3>1. Bayesian A/B test</h3><p class="q">Prior Beta(1,1). A: 30 of 200. B: 45 of 200.</p><details open><summary>Steps</summary><ol>
+<div class="card ex"><h3>1. Bayesian A/B test</h3><p>Two versions, one belief each. Update both, then compare.</p><p class="q">Prior Beta(1,1). A: 30 of 200. B: 45 of 200.</p><details open><summary>Steps</summary><ol>
 <li>Posteriors: A = Beta(31,171), B = Beta(46,156).</li>
 <li>Means: $0.1535$ and $0.2277$; difference $0.0743$.</li>
 <li>95% credible interval = 2.5th and 97.5th percentiles of a posterior (from software).</li>
 <li>Say: given the data, there is a 95% probability $\theta$ is in the interval.</li>
-</ol></details><p class="tag">Covers: posterior, comparison, credible interval</p></div>
-<div class="card ex"><h3>2. MLE: Exponential</h3><p class="q">Waiting times 2, 4, 3, 1.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Prior Beta(1,1). Old page 8 of 100 buy, new 12 of 100. Find the posterior means.<details class="ans"><summary>Answer</summary>$9/102=0.0882$, $13/102=0.1275$.</details></li>
+<li>The 95% credible interval for the lift is $[0.01,0.08]$. What do you say?<details class="ans"><summary>Answer</summary>Given the data, 95% probability the lift is in this range; it is above 0.</details></li>
+</ol><p class="tag">Covers: posterior, comparison, credible interval</p></div>
+<div class="card ex"><h3>2. MLE: Exponential</h3><p>MLE picks the parameter that makes your data most likely. For waiting times it is 1 / average.</p><p class="q">Waiting times 2, 4, 3, 1.</p><details open><summary>Steps</summary><ol>
 <li>$\ell=n\ln\lambda-\lambda\sum x$.</li>
 <li>$\ell'=n/\lambda-\sum x=0$, so $\hat\lambda=4/10=0.4$; mean $2.5$.</li>
 <li>$\ell''=-n/\lambda^2&lt;0$, so it is a maximum.</li>
 <li>Check: $\ell(0.4)=-7.665>\ell(0.5)=-7.773$.</li>
-</ol></details><p class="tag">Covers: derive, compute, compare log-likelihoods</p></div>
-<div class="card ex"><h3>3. MLE: Normal</h3><p class="q">Data 4, 6, 8, 10.</p><details open><summary>Steps</summary><ol>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Waits: 5, 7, 9 minutes. Estimate $\lambda$ and the mean.<details class="ans"><summary>Answer</summary>$3/21=0.1429$, mean 7.</details></li>
+<li>10 requests take 4 s in total. Estimate $\lambda$.<details class="ans"><summary>Answer</summary>$10/4=2.5$ per second.</details></li>
+</ol><p class="tag">Covers: derive, compute, compare log-likelihoods</p></div>
+<div class="card ex"><h3>3. MLE: Normal</h3><p>For bell-shaped data the best guesses are the sample average and the average squared gap.</p><p class="q">Data 4, 6, 8, 10.</p><details open><summary>Steps</summary><ol>
 <li>$\ell=-\frac n2\ln(2\pi\sigma^2)-\frac{\sum(x-\mu)^2}{2\sigma^2}$; set derivatives to 0.</li>
 <li>$\hat\mu=\bar x=7$, $\hat\sigma^2=20/4=5$ (biased).</li>
 <li>Unbiased: $s^2=20/3=6.667$.</li>
 <li>$\ell(7,5)=-8.895$.</li>
 <li>SE $\propto1/\sqrt n$: half the SE needs 4 times the data.</li>
-</ol></details><p class="tag">Covers: two parameters, bias, standard error</p></div>
+</ol></details><p><b>Try these</b></p><ol>
+<li>Data 2, 4, 6. Find $\hat\mu$, $\hat\sigma^2$, $s^2$.<details class="ans"><summary>Answer</summary>4, 2.667, 4.</details></li>
+<li>SE is 0.6 with $n=100$. What $n$ gives SE 0.3?<details class="ans"><summary>Answer</summary>$n=400$.</details></li>
+</ol><p class="tag">Covers: two parameters, bias, standard error</p></div>
 </div><script src="../assets/site.js"></script><script>
-var b=document.getElementById("all");b.onclick=function(){var show=b.textContent.indexOf("Show")===0;document.querySelectorAll("details").forEach(function(d){d.open=show});b.textContent=show?"Hide all steps":"Show all steps"};
+var b=document.getElementById("all");b.onclick=function(){var show=b.textContent.indexOf("Show")===0;document.querySelectorAll("details:not(.ans)").forEach(function(d){d.open=show});b.textContent=show?"Hide all steps":"Show all steps"};
 </script></body></html>
