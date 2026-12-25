@@ -1,0 +1,53 @@
+:root{--u-bg:#f7f8fb;--u-card:#fff;--u-ink:#172033;--u-mute:#5d6a7e;--u-line:#e3e7ef;--u-acc:#4453d6;--u-soft:#eceefc;--u-bar:56px}
+@media (prefers-color-scheme:dark){:root{--u-bg:#0f131b;--u-card:#171d28;--u-ink:#e8ecf4;--u-mute:#9aa6ba;--u-line:#29313f;--u-acc:#93a0ff;--u-soft:#222a45}}
+.ubar{position:fixed;top:0;left:0;right:0;height:var(--u-bar);z-index:60;display:flex;align-items:center;gap:6px;padding:0 16px;background:var(--u-card);border-bottom:1px solid var(--u-line);font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:auto;white-space:nowrap;box-sizing:border-box}
+.ubar a{color:var(--u-mute);text-decoration:none;border:0;padding:8px 12px;border-radius:999px;flex:none}
+.ubar a:hover{background:var(--u-soft);color:var(--u-ink);border:0}
+.ubar a.on{background:var(--u-acc);color:var(--u-card);font-weight:600}
+.ubar a.brand{color:var(--u-ink);font-weight:700;margin-right:auto;padding-left:0;background:none}
+
+/* lecture pages: one shared look on top of each page's own styles */
+body.lec{padding-top:var(--u-bar)!important}
+body.lec,body.lec[class]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-padding-top:calc(var(--u-bar) + 16px)!important}
+body.lec #toc,body.lec #side{top:var(--u-bar)!important}
+body.lec a:not(.ubar a){color:var(--u-acc)}
+body.lec #toc a,body.lec #side a{color:var(--u-mute)!important;border-radius:6px}
+body.lec #toc a:hover,body.lec #side a:hover{background:var(--u-soft);color:var(--u-ink)!important}
+body.lec #toc a.on,body.lec #side a.on,body.lec #side a.active{background:var(--u-soft);color:var(--u-acc)!important}
+body.lec main h1,body.lec main h2{letter-spacing:-.015em}
+body.lec main blockquote{background:var(--u-soft);border-left:3px solid var(--u-acc);border-radius:0 8px 8px 0;padding:8px 14px}
+body.lec main table th{background:var(--u-soft)}
+body.lec main table th,body.lec main table td{padding:7px 12px}
+body.lec main pre{border-radius:8px}
+@media (max-width:900px){
+ body.lec #tocbtn{top:var(--u-bar)!important}
+ body.lec #tog,body.lec #menu{top:calc(var(--u-bar) + 8px)!important}
+ .ubar{padding:0 10px}.ubar a{padding:8px 10px}.ubar a.brand{display:none}
+}
+
+/* home and strategies */
+body.pg{margin:0;padding:var(--u-bar) 0 64px;background:var(--u-bg);color:var(--u-ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.pg h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:44px 0 8px}
+.pg h2{font-size:1.25rem;margin:40px 0 14px}
+.sub{color:var(--u-mute);margin:0 0 8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{display:block;background:var(--u-card);border:1px solid var(--u-line);border-radius:14px;padding:18px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--u-acc);transform:translateY(-2px);box-shadow:0 8px 24px #0001}
+.num{display:inline-block;background:var(--u-soft);color:var(--u-acc);font-weight:700;font-size:.8rem;border-radius:999px;padding:2px 10px}
+.card b{display:block;margin-top:10px;line-height:1.35}
+.card span.d{display:block;color:var(--u-mute);font-size:.88rem;margin-top:4px}
+.hero{background:var(--u-acc);border:0;color:var(--u-card);margin-top:24px}
+.hero span.d{color:var(--u-card);opacity:.85}
+.ex{margin-bottom:14px}
+.ex h3{margin:0 0 8px;font-size:1.05rem}
+.q{background:var(--u-soft);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.ex summary{cursor:pointer;color:var(--u-acc);font-weight:600;font-size:.9rem}
+.ex li{margin:6px 0}.ex ol{padding-left:20px}
+.tag{color:var(--u-mute);font-size:.82rem;margin:8px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tools a,.tools button{font:inherit;font-size:.88rem;border:1px solid var(--u-line);background:var(--u-card);color:var(--u-ink);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.tools button{margin-left:auto;border-color:var(--u-acc);color:var(--u-acc)}
+.katex-display{overflow-x:auto}.ex{overflow-x:auto}
+.ubar{scrollbar-width:none}.ubar::-webkit-scrollbar{display:none}
