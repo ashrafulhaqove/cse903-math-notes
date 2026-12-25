@@ -52,3 +52,5 @@ a.card:hover{border-color:var(--u-acc);transform:translateY(-2px);box-shadow:0 8
 .katex-display{overflow-x:auto}.ex{overflow-x:auto}
 .ubar{scrollbar-width:none}.ubar::-webkit-scrollbar{display:none}
 @media (max-width:900px){body.lec #side{padding-top:56px!important}}
+.ufoot{margin-top:48px;padding:20px 18px;border-top:1px solid var(--u-line);text-align:center;font:13px/1.7 system-ui,-apple-system,sans-serif;color:var(--u-mute)}
+@media (min-width:901px){body.lec .ufoot{margin-left:280px}}
