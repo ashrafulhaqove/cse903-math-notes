@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE 903 — Study Notes</title>
+<meta name="claude:search" content="Study notes for a university maths course as one navigable page. A sidebar lists every section; interactive plots sit beside the concepts. Plain white minimal look. Also called lecture notes, cheat sheet, revision guide.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fff;--fg:#1c1c1c;--mute:#777;--line:#e6e6e6;--soft:#f6f6f6;--acc:#b4440e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#151515;--fg:#e8e8e8;--mute:#999;--line:#2c2c2c;--soft:#1e1e1e;--acc:#ff9a62}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;padding:20px 14px 40px 20px;border-right:1px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4;z-index:5}
+#side .t{font-weight:600;margin:0 0 14px}
+#side .g{margin:18px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#side a{display:block;padding:3px 8px;margin-left:-8px;color:var(--mute);text-decoration:none;border-left:2px solid transparent}
+#side a:hover{color:var(--fg)}
+#side a.on{color:var(--fg);border-left-color:var(--fg)}
+#side a.q{padding-left:20px}
+#menu{display:none;position:fixed;top:10px;left:10px;z-index:9;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{margin-left:280px;padding:40px 32px 120px}
+#doc{max-width:740px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.25;font-weight:600}
+h1{font-size:28px;margin:0 0 .6em}
+h1.part{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:3.5em 0 0;padding-top:1.2em;border-top:1px solid var(--fg)}
+h2{font-size:22px;margin:2.2em 0 .6em;padding-top:1em;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+a{color:var(--fg)}
+p,li{margin:.55em 0}
+ul,ol{padding-left:1.4em}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:2px solid var(--fg);color:var(--fg);background:var(--soft)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:3px}
+pre{background:var(--soft);padding:12px 14px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:14.5px;min-width:60%}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--fg)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.viz{margin:2em 0;border:1px solid var(--line);border-radius:8px;padding:0 16px 14px;background:var(--bg)}
+.viz>summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--mute);list-style:none}
+.viz>summary::-webkit-details-marker{display:none}
+.viz>summary b{color:var(--fg);font-weight:600}
+.viz>summary::before{content:"+ ";}
+.viz[open]>summary::before{content:"− "}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px;margin:4px 0 8px}
+.ct label{display:flex;align-items:center;gap:8px;font-size:13px}
+.ct label span.n{min-width:92px;color:var(--mute)}
+.ct label b{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.ct input[type=range]{flex:1;min-width:70px;accent-color:var(--fg)}
+.pr{margin:6px 0}
+.pr button,.viz .btn{font:inherit;font-size:12.5px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:5px;padding:3px 9px;margin:0 6px 4px 0;cursor:pointer}
+.pr button:hover,.viz .btn:hover{border-color:var(--fg)}
+.viz svg{display:block;width:100%;height:auto;margin-top:6px}
+.viz svg text{fill:var(--mute);font:11px system-ui,sans-serif}
+.viz svg .ax{stroke:var(--mute);stroke-width:1}
+.c-prior{stroke:var(--mute);stroke-dasharray:5 4}.c-post{stroke:var(--fg)}.c-lik{stroke:var(--acc);stroke-dasharray:2 3}
+.c-a{stroke:var(--mute)}.c-b{stroke:var(--acc)}.c-c{stroke:var(--fg)}
+.viz svg path{fill:none;stroke-width:1.8}
+.viz svg path.fill{fill:var(--soft);stroke:none}
+.viz svg .vl{stroke-width:1;stroke-dasharray:2 3}
+.viz svg .lg{font-size:12px}
+.out{font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--mute);margin-top:6px;white-space:pre-wrap}
+.out b{color:var(--fg);font-weight:500}
+@media(max-width:900px){#side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0003}#side.open{transform:none}#menu{display:block}main{margin-left:0;padding:56px 18px 100px}}
+@media print{#side,#menu,.viz{display:none}main{margin:0}}
+
+.part-h{margin:2.6em 0 .9em;padding:7px 12px;background:var(--soft);border-left:3px solid var(--fg);font-size:17px;line-height:1.4}
+.part-h.sub{margin-left:18px;font-size:15.5px;border-left-color:var(--mute)}
+.step-h{margin:1.5em 0 .1em;font-size:15px}
+.step-h strong{font-weight:600}
+.katex-display{margin:.7em 0 1em;padding:8px 0 8px 14px;border-left:2px solid var(--line)}
+.katex-display>.katex{font-size:1.12em}
+blockquote.concept{background:none;border-left:2px solid var(--acc);font-size:13.5px;color:var(--mute);margin:.4em 0 1em;padding:.1em .9em}
+blockquote.concept strong{color:var(--fg)}
+.qtext{color:var(--mute)}
+.xref{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;cursor:pointer}.xref:hover{color:var(--acc)}
+h2.sec{font-size:27px;margin:3.4em 0 .5em;padding-top:1.1em;border-top:2px solid var(--fg)}
+h3.qh{font-size:22px;margin:3em 0 .5em;padding-top:1em;border-top:2px solid var(--fg)}
+h2.sec .sn,h3.qh .sn{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.45em}
+.uses{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:.1em 0 1.3em;font-size:13px;color:var(--mute)}
+.uses .k{margin-left:10px}.uses .k:first-child{margin-left:0}
+.uses a{border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none;color:var(--fg)}
+.uses a:hover{border-color:var(--acc);color:var(--acc)}
+.viz .why{font-size:14px;color:var(--mute);margin:.3em 0 1em}.viz .why p{margin:.35em 0}.viz .why b,.viz .read b{color:var(--fg)}
+.viz .read{margin-top:.9em;padding:8px 12px;border-left:2px solid var(--acc);background:var(--soft);font-size:14px;line-height:1.55}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:.4em 0}
+.cc{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;line-height:1.35}
+.cc b{font-size:13px}.cc .cd{color:var(--mute);min-height:5.4em}.cc svg{display:block;width:100%;height:auto;margin:4px 0}
+.cc .ar{color:var(--mute);margin-top:6px}.cc .pn{font-size:15px;font-weight:600;color:var(--acc)}.cc .pn.q{color:var(--mute)}.cc .up{color:var(--mute);min-height:3.2em}
+</style></head>
+<body>
+<button id="menu" aria-expanded="false">Contents</button>
+<nav id="side" aria-label="Contents"></nav>
+<main><article id="doc"><p style="color:var(--mute)">Loading…</p></article></main>
+<script type="text/markdown" id="md"># CSE 903 — Continuous Distributions & Hypothesis Testing: Concept Notes
+*PMAIDE Semester 1 | Lecture 8*
+
+> 🗺️ **Roadmap**
+> ```
+> PART A  Continuous distributions ──► PDF → Uniform → Exponential → Normal → CLT          (Sections 1–13)
+> PART B  Hypothesis testing ────────► H₀/H₁ → test statistic → p-value → errors → 5 steps  (Sections 14–24)
+> ```
+> Sources: `Continuous_Probability_Distributions.pdf` (29 slides) and `Hypothesis_Testing.pdf` (30 slides). Slide references: **C** = continuous deck, **H** = hypothesis deck, numbers = PDF page numbers (e.g. C11).
+> Only concepts that are **used in a calculation** (slide examples, Assignment 8, past papers) are explained here. Each one is: plain words → formula → one example. 🔗 marks an idea added because the assignment needs it.
+> Also in this file: full solutions to **After-Class Assignment 8** (Q1–Q10, 60 marks) and the past-paper questions on these topics.
+> All numbers re-checked with Python ✅
+
+---
+
+# PART A — Continuous Probability Distributions
+
+## 1. From discrete to continuous
+
+If you **count** it, it is discrete (a PMF). If you **measure** it, it is continuous (a PDF). A continuous variable has endless possible values, so the chance of one *exact* value is 0. We use the **area under a curve** instead.
+
+| | Discrete (Lectures 6–7) | Continuous (this lecture) |
+|---|---|---|
+| Example | failed logins, defective chips | response time, session length |
+| Described by | PMF $P(X=x)$ | PDF $f(x)$ |
+| $P(X=3)$ | can be positive | always $0$ |
+
+---
+
+## 2. Probability Density Function (PDF)
+
+A **PDF** $f(x)$ is a curve. The **area under the curve** between $a$ and $b$ is the chance that $X$ falls between them. The height of the curve is *density*, not a probability.
+
+$$P(a\le X\le b)=\int_a^b f(x)\,dx \qquad f(x)\ge0 \qquad \text{total area}=1$$
+
+> ⚠️ The height can be bigger than 1 (for example $f(x)=4$ on a range of width $0.25$). Only the **total area** must be 1.
+> 💡 A single point has probability 0, so $P(a\le X\le b)=P(a<X<b)$.
+
+**Example — question:** *"$f(x)=2x$ for $0\le x\le1$ (and $0$ elsewhere). Is this a valid PDF? Find $P(0.2\le X\le0.5)$."*
+
+**Step 1 — Check the two rules.** $2x\ge0$ on $[0,1]$ ✅. Total area:
+
+$$\int_0^1 2x\,dx=\big[x^2\big]_0^1=1$$
+
+**Step 2 — Interval probability (area):**
+
+$$P(0.2\le X\le0.5)=\int_{0.2}^{0.5}2x\,dx=0.5^2-0.2^2=0.21$$
+
+---
+
+## 3. CDF and quantile function
+
+The **CDF** $F(x)=P(X\le x)$ is the area from the far left up to $x$. It rises from 0 to 1. The **quantile** $Q(p)$ works backwards: it gives the value $x$ that has a fraction $p$ of the data below it (for example $Q(0.99)$ is the 99th percentile, only 1% is above it).
+
+| Question | Formula |
+|---|---|
+| at most $k$ | $P(X\le k)=F(k)$ |
+| more than $k$ | $P(X\gt k)=1-F(k)$ |
+| between $a$ and $b$ | $P(a\le X\le b)=F(b)-F(a)$ |
+
+> ⚠️ Discrete used $F(b)-F(a-1)$. Continuous has **no "$-1$"**.
+> 💡 Percentile examples are worked in Sections 4, 5 and 9. Uses: SLA limits and anomaly alerts.
+
+---
+
+## 4. Uniform distribution $U(a,b)$
+
+Every value between $a$ and $b$ is **equally likely**: the PDF is a flat rectangle. A probability is *(width of your interval) ÷ (total width)*.
+
+$$f(x)=\frac1{b-a}\qquad E(X)=\frac{a+b}2\qquad \text{Var}(X)=\frac{(b-a)^2}{12}\qquad Q(p)=a+p(b-a)$$
+
+**Example — question:** *"A job takes a time that is uniform between 2 and 10 seconds. Find $P(X>7)$, $E(X)$, $\sigma$, and the 90th percentile."*
+
+**Step 1 — Model:** $X\sim U(2,10)$, so $f(x)=\frac1{10-2}=\frac18$.
+
+**Step 2 — Probability (width ÷ total width):**
+
+$$P(X>7)=\frac{10-7}{10-2}=\frac38=0.375$$
+
+**Step 3 — Mean:**
+
+$$E(X)=\frac{2+10}2=6$$
+
+**Step 4 — Standard deviation ($\text{Var}=\frac{(b-a)^2}{12}$):**
+
+$$\text{Var}(X)=\frac{(10-2)^2}{12}=5.3333\qquad \sigma=\sqrt{5.3333}=2.3094$$
+
+**Step 5 — 90th percentile:**
+
+$$Q(0.9)=2+0.9\times8=9.2$$
+
+> 🔗 **$U(-s,s)$ (weight initialisation).** Here $b-a=2s$, so $\text{Var}=\frac{(2s)^2}{12}=\frac{s^2}3$ and $s=\sqrt{3\,\text{Var}}$. For $U(-0.5,0.5)$: $\text{Var}=\frac{0.25}3=0.0833$.
+
+---
+
+## 5. Exponential distribution $\text{Exp}(\lambda)$
+
+If events happen at random at an average rate $\lambda$ (a **Poisson process**, Lecture 7), the **waiting time until the next event** is Exponential. Short waits are common, long waits are rare.
+
+$$P(X>x)=e^{-\lambda x}\qquad F(x)=1-e^{-\lambda x}\qquad E(X)=\frac1\lambda\qquad Q(p)=\frac{-\ln(1-p)}{\lambda}$$
+
+> ⚠️ Use the same **units**: if $\lambda$ is per hour, $x$ is in hours.
+> 💡 Poisson *counts* events in a window; Exponential *measures the gap* between them (same $\lambda$).
+
+**Example — question:** *"A server crashes at random at an average rate of 0.5 per hour. Find the probability that the wait for the next crash exceeds 3 hours, and the mean wait."*
+
+**Step 1 — Model:** $X\sim\text{Exp}(\lambda=0.5)$.
+
+**Step 2 — Survival probability ($P(X>x)=e^{-\lambda x}$):**
+
+$$P(X>3)=e^{-0.5\times3}=e^{-1.5}=0.2231$$
+
+**Step 3 — Mean wait ($E(X)=\frac1\lambda$):**
+
+$$E(X)=\frac1{0.5}=2\ \text{hours}$$
+
+> 🔗 **Count ↔ gap.** If the rate is $\lambda$, the count in time $t$ is $N\sim\text{Poisson}(\lambda t)$. "At least one event in $t$" and "the gap is at most $t$" are the **same event**: $P(N\ge1)=1-e^{-\lambda t}=P(X\le t)$.
+> **Example:** requests arrive at 6 per minute, so $\lambda=0.1$ per second. $P(\text{at least one in 5 s})=1-e^{-0.1\times5}=1-e^{-0.5}=0.3935$.
+
+---
+
+## 6. Memoryless property
+
+The time you have **already waited** tells you **nothing** about how much longer you will wait. It is as if the clock restarts at every moment.
+
+$$P(X>s+t\mid X>s)=P(X>t)$$
+
+**Example — question:** *"Crashes follow $\text{Exp}(0.5\text{ per hour})$. You have already waited 2 hours with no crash. What is the probability you wait more than 3 further hours?"*
+
+**Step 1 — Drop the 2 hours already waited ($s=2,\ t=3$):**
+
+$$P(X>5\mid X>2)=P(X>3)$$
+
+**Step 2 — Survival probability:**
+
+$$P(X>3)=e^{-0.5\times3}=0.2231$$
+
+> ⚠️ Do **not** use $P(X>5)=e^{-2.5}=0.0821$. That is the chance when you start from time 0.
+
+---
+
+## 7. Worked example — API latency (slide C11)
+
+**Example — question:** *"An API endpoint processes on average 10 requests/second (Poisson). Inter-arrival times follow $\text{Exp}(\lambda=10)$. Find: (a) $P(\text{waiting time}>0.2\text{ s})$ (b) the expected waiting time (c) the 95th-percentile waiting time."*
+
+**Step 1 — (a) Survival probability:**
+
+$$P(X>0.2)=e^{-10\times0.2}=e^{-2}=0.1353$$
+
+**Step 2 — (b) Expected wait ($E(X)=\frac1\lambda$):**
+
+$$E(X)=\frac1{10}=0.1\ \text{s}=100\ \text{ms}$$
+
+**Step 3 — (c) 95th percentile ($Q(p)=\frac{-\ln(1-p)}{\lambda}$):**
+
+$$Q(0.95)=\frac{-\ln(0.05)}{10}=\frac{2.9957}{10}=0.2996\approx0.30\ \text{s}$$
+
+> 💡 **Inter-arrival time** = the time between one request and the next.
+
+---
+
+## 8. Normal distribution $N(\mu,\sigma^2)$
+
+The **bell curve** is symmetric and set by two numbers: $\mu$ **moves** it left or right, $\sigma$ makes it **wider or narrower**. Mean = median = $\mu$.
+
+**The 68–95–99.7 rule:**
+
+| Range | Share of data |
+|---|---|
+| $\mu\pm1\sigma$ | about 68% |
+| $\mu\pm2\sigma$ | about 95% |
+| $\mu\pm3\sigma$ | about 99.7% |
+
+> 💡 Example: inference time $N(200,40)$: 95% of calls fall in $200\pm2(40)$, that is 120 to 280 ms.
+
+---
+
+## 9. Z-scores and the standard normal table
+
+A **z-score** tells you how many standard deviations a value is from the mean (negative = below the mean). It converts *any* normal into the **standard normal** $N(0,1)$, so one table works for all.
+
+$$Z=\frac{X-\mu}{\sigma}\qquad P(X\le x)=\Phi(z)$$
+
+| Want | Use |
+|---|---|
+| $P(Z\le z)$ | $\Phi(z)$ from the table |
+| $P(Z\gt z)$ | $1-\Phi(z)$ |
+| $P(Z\lt -z)$ | $1-\Phi(z)$ (symmetry) |
+| $P(a\lt Z\lt b)$ | $\Phi(b)-\Phi(a)$ |
+
+**Handy table values:**
+
+| $z$ | 1.00 | 1.50 | 1.645 | 1.96 | 2.00 | 2.33 | 2.50 | 3.00 |
+|---|---|---|---|---|---|---|---|---|
+| $\Phi(z)$ | 0.8413 | 0.9332 | 0.9500 | 0.9750 | 0.9772 | 0.9901 | 0.9938 | 0.9987 |
+
+**Reading the table backwards** (to find a limit value, $x=\mu+z\sigma$):
+
+| Percentile (left area) | 90% | 95% | 97.5% | 99% | 99.5% |
+|---|---|---|---|---|---|
+| $z$ | 1.282 | 1.645 | 1.960 | 2.326 | 2.576 |
+
+> ⚠️ Round $z$ to **2 decimal places** before using the table. The unrounded value can change the 4th decimal.
+
+**Example — question (slide C14):** *"Model inference time $\sim N(\mu=200\text{ ms},\sigma=40\text{ ms})$. What fraction of calls take more than 300 ms?"*
+
+**Step 1 — Z-score:**
+
+$$Z=\frac{300-200}{40}=2.5$$
+
+**Step 2 — Table, then complement rule:**
+
+$$P(X>300)=1-\Phi(2.5)=1-0.9938=0.0062$$
+
+**Example — question:** *"For the same model, what is the 99th-percentile inference time?"*
+
+**Step 1 — $z$ for 99% (table backwards):** $z=2.326$.
+
+**Step 2 — Back to ms ($x=\mu+z\sigma$):**
+
+$$x=200+2.326\times40=293.04\ \text{ms}$$
+
+> 🔗 **Outlier rule $|z|>3$.** Not flagged: $\mu\pm3\sigma$. Flagged share: $P(|Z|>3)=2(1-0.9987)=0.0026$ (software 0.0027).
+> **Example:** times $N(100,10)$: not flagged $70$ to $130$; of 50,000 values about $50{,}000\times0.0026=130$ are flagged.
+
+---
+
+## 10. Standard error
+
+Every sample gives a slightly different mean $\bar X$. The **standard error (SE)** tells you how much $\bar X$ typically changes from sample to sample. It shrinks as $n$ grows.
+
+$$SE=\frac{\sigma}{\sqrt n}$$
+
+| | $\sigma$ | SE |
+|---|---|---|
+| Describes | spread of **single values** | spread of **sample means** |
+| Bigger $n$ | no change | gets smaller |
+
+> 💡 Double $n$ → SE becomes $\sqrt2\approx1.41$ times smaller. To **halve** SE, use **4 times** the sample.
+
+**Example — question (slide C18):** *"A sensor has $\sigma=8^\circ$C. How large must $n$ be so that the SE is at most $1^\circ$C?"*
+
+**Step 1 — Condition:**
+
+$$\frac{8}{\sqrt n}\le1$$
+
+**Step 2 — Solve for $n$:**
+
+$$\sqrt n\ge8\ \Rightarrow\ n\ge64$$
+
+---
+
+## 11. Central Limit Theorem (CLT)
+
+The **average** of many independent values from *any* distribution is **roughly bell-shaped**, centred at the true mean, with spread equal to the SE. Extreme values cancel out when you average.
+
+$$\bar X\approx N\!\Big(\mu,\ \frac{\sigma^2}{n}\Big)\qquad(\text{use when } n\ge30)$$
+
+> ⚠️ **Slide differs (C22):** it writes "Standard error $=\sigma^2/n=\sigma/\sqrt n$". The SE is $\sigma/\sqrt n$; $\sigma^2/n$ is the **variance** of $\bar X$.
+
+**Example — question:** *"Packet sizes are very skewed with mean $\mu=500$ KB and $\sigma=2000$ KB. For batches of $n=50$ packets, what is the distribution of the batch mean?"*
+
+**Step 1 — CLT applies:** $n=50\ge30$ ✅
+
+**Step 2 — Standard error:**
+
+$$SE=\frac{2000}{\sqrt{50}}=282.84\ \text{KB}$$
+
+**Step 3 — Distribution:**
+
+$$\bar X\approx N\big(500,\ SE=282.84\big)$$
+
+---
+
+## 12. CLT in ML systems, and the page-load example
+
+Test accuracy is an **average** of 0/1 results (1 = correct), so the CLT also works for accuracy. Each 0/1 result has $\mu=p$ and $\sigma^2=p(1-p)$.
+
+**Example — question:** *"A classifier has true accuracy $0.90$ and is tested on $n=400$ emails. What is the approximate distribution of the sample accuracy?"*
+
+**Step 1 — One email:**
+
+$$\mu=p=0.90\qquad \sigma^2=p(1-p)=0.90\times0.10=0.09$$
+
+**Step 2 — Standard error:**
+
+$$SE=\sqrt{\frac{0.09}{400}}=0.015$$
+
+**Step 3 — CLT:**
+
+$$\text{accuracy}\approx N\big(0.90,\ SE=0.015\big)$$
+
+**Example — question (slide C25):** *"Page-load time has an unknown distribution with $\mu=3.2$ s and $\sigma=1.5$ s. You sample $n=100$ users. What is $P(\bar X>3.5)$?"*
+
+**Step 1 — CLT ($n=100\ge30$), standard error:**
+
+$$SE=\frac{1.5}{\sqrt{100}}=0.15\ \text{s}$$
+
+**Step 2 — Z-score:**
+
+$$Z=\frac{3.5-3.2}{0.15}=2.0$$
+
+**Step 3 — Complement rule:**
+
+$$P(\bar X>3.5)=1-\Phi(2.0)=1-0.9772=0.0228$$
+
+> ⚠️ **Common mistake:** a question about the **sample mean** $\bar X$ uses $SE=\sigma/\sqrt n$. A question about **one value** $X$ uses $\sigma$.
+
+---
+
+## 13. Which distribution?
+
+Choose by what you are measuring.
+
+| What is measured | Distribution |
+|---|---|
+| Flat range, every value equally likely (random start, weight $\in(-0.5,0.5)$) | Uniform |
+| Time **between** random events (gap between requests) | Exponential |
+| Measurement, error, or an **average** of many values | Normal (CLT) |
+| **Count** of events in a window | Poisson (Lecture 7) |
+
+Formulas for all three are in Section 25.
+
+---
+
+# PART B — Hypothesis Testing
+
+## 14. What is a hypothesis test?
+
+A **hypothesis** is a claim about a population (for example, "the mean API response time is 200 ms"). A **hypothesis test** checks whether a sample gives **enough evidence to reject** the claim.
+
+> 🧠 **The rare-event rule (the idea behind every test):**
+> 1. **Pretend the claim is true** (this claim is $H_0$).
+> 2. **Look at your data** and ask: "If the claim were true, how likely is data like this?"
+> 3. **Very unlikely** (a rare event) → hard to believe the claim → we **reject** it.
+> 4. **Quite possible** (could easily be luck) → no good reason to doubt the claim → we **cannot reject** it.
+>
+> **Everyday example:** A friend says, "I am on time every day." You see them late 10 days in a row. If the claim were true, that would be extremely rare, so you stop believing it. If they were late just once, that could easily be bad luck, so you would not reject the claim.
+
+---
+
+## 15. Null and alternative hypotheses; tails
+
+$H_0$ (the **null hypothesis**) is the starting claim "nothing has changed". It always contains **equality** ($=$). $H_1$ (the **alternative hypothesis**) is what you want to **show** with data. It uses $\ne$, $<$ or $>$ and never contains "$=$". The result is always: **reject** $H_0$ or **fail to reject** $H_0$.
+
+> 📖 **What is a "tail"?** On a bell curve, the **tails** are the two thin ends far from the centre. Values there are unusual.
+> ```
+>        ╭───╮
+>      ╭─╯   ╰─╮
+>  ───╯         ╰───
+>  ↑left tail   right tail↑
+> ```
+> **Right tail** = unusually big values. **Left tail** = unusually small values. **Two tails** = unusual in either direction. The tail tells you which end of the curve you check.
+
+The **sign in $H_1$ picks the tail:**
+
+| $H_1$ | Test | Reject when |
+|---|---|---|
+| $\mu\gt\mu_0$ | **right-tailed** | test statistic is large and positive |
+| $\mu\lt\mu_0$ | **left-tailed** | test statistic is large and negative |
+| $\mu\ne\mu_0$ | **two-tailed** | $\lvert\text{test statistic}\rvert$ is large (either direction) |
+
+**How to write $H_0$ and $H_1$ from a question (3 steps):**
+
+1. Find the **number** in the question (the claimed value).
+2. Find the **direction word**. It gives $H_1$: "different from" → $\ne$, "more than" → $>$, "below" → $<$.
+3. Write $H_0$ as "parameter $=$ the number" ($\mu$ for a mean, $p$ for a proportion or accuracy).
+
+**Example — question:** *"State $H_0$, $H_1$ and the tail for: (i) 'is the mean response time different from 200 ms?', (ii) 'is the mean checkout time more than 3 minutes?', (iii) 'is the accuracy below 90%?'"*
+
+- (i) number 200, word "different from": $H_0:\mu=200$, $H_1:\mu\ne200$, **two-tailed**
+- (ii) number 3, word "more than": $H_0:\mu=3$, $H_1:\mu>3$, **right-tailed**
+- (iii) number 0.90, word "below": $H_0:p=0.90$, $H_1:p<0.90$, **left-tailed**
+
+> ⚠️ **Is the claim always in $H_0$? No.** Claim with $=$, $\le$ or $\ge$ ("is 15", "at most 2%") → the claim is in $H_0$. Claim with $<$, $>$ or $\ne$ ("less than 120", "different from 200") → the claim is in $H_1$, because it has no equality. This decides the wording of the conclusion (Section 22).
+
+---
+
+## 16. Setting up $H_0,H_1$ from a claim, and what the result means
+
+Three steps: **(1)** write the claim in symbols, **(2)** write its opposite, **(3)** put the one **with equality** in $H_0$ and the other in $H_1$.
+
+**Example — question (slide H5):** *"An e-commerce site claims its mean checkout time is at most 3 minutes. Test this claim. Set up $H_0$ and $H_1$."*
+
+**Step 1 — Claim in symbols:**
+
+$$\mu\le3\ \text{min}$$
+
+**Step 2 — Opposite (true if the claim is false):**
+
+$$\mu>3\ \text{min}$$
+
+**Step 3 — Assign ($H_0$ gets the equality):**
+
+$$H_0:\ \mu=3\ \text{min}\qquad H_1:\ \mu>3\ \text{min}\ \ \Rightarrow\ \text{right-tailed test}$$
+
+> 💡 **Why write $H_0:\mu=3$ when the claim is "$\le3$"?** The test statistic needs one exact number, so we use the **boundary** value 3. If the data are convincing against $\mu=3$ (too big), they are even more convincing against any smaller $\mu$. Some books write $H_0:\mu\le3$; the calculation is identical. For "$\ge$" it works the same: $\mu\ge3$ → $H_0:\mu=3$, $H_1:\mu<3$.
+> The slide calls this claim "neither" $H_0$ nor $H_1$. In Triola's method it belongs to $H_0$ (it has equality), so the wording rules in Section 22 apply.
+
+**What the result means (slide H6):**
+
+- **Reject $H_0$** → enough evidence that $\mu>3$: the site's claim looks false.
+- **Fail to reject $H_0$** → not enough evidence that $\mu>3$: keep believing the claim.
+
+> ⚠️ Failing to reject does **not** prove $H_0$ is true. It means we did not find enough evidence against it (like a court saying "not guilty", not "innocent").
+
+---
+
+## 17. The test statistic
+
+The **test statistic** turns your sample result into one score, **assuming $H_0$ is true**. All three versions are the same idea:
+
+$$\text{test statistic}=\frac{\text{what you measured}-\text{what }H_0\text{ claims}}{\text{standard error}}$$
+
+It answers: "how many standard errors is my sample away from the claim?" Dividing by the SE makes the number mean the same thing everywhere (a gap of 18 ms is big if samples wobble by 2 ms, small if they wobble by 20 ms).
+
+**Which formula? Look at what the question gives:**
+
+| Situation | Statistic | Distribution under $H_0$ |
+|---|---|---|
+| Mean, **$\sigma$ given** | $z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$ | $N(0,1)$ |
+| Mean, **only sample $s$ given** | $t=\dfrac{\bar x-\mu_0}{s/\sqrt n}$ | $t$ with $df=n-1$ |
+| **Proportion / accuracy** (check $np_0\ge5$, $nq_0\ge5$) | $z=\dfrac{\hat p-p_0}{\sqrt{p_0q_0/n}}$ | $N(0,1)$ |
+
+$\mu_0$, $p_0$ = value claimed in $H_0$ · $q_0=1-p_0$ · $\hat p=\frac xn$ = sample proportion · $s$ = sample standard deviation.
+
+> 💡 $|z|$ or $|t|$ near 0: the sample agrees with $H_0$. Above about 2: unusual if $H_0$ were true, so evidence against $H_0$.
+
+**Example — question (slide H9):** *"Claim: an API endpoint has mean response time $\mu=200$ ms. A sample of $n=50$ requests gives $\bar x=218$ ms, $s=40$ ms. Compute the test statistic."*
+
+**Step 1 — Hypotheses:**
+
+$$H_0:\ \mu=200\qquad H_1:\ \mu\ne200\ \ (\text{two-tailed})$$
+
+**Step 2 — Choose the statistic:** only $s$ is given → $t$ with $df=n-1=49$.
+
+**Step 3 — Compute:**
+
+$$t=\frac{218-200}{40/\sqrt{50}}=\frac{18}{5.657}=3.18$$
+
+**Example — question ($\sigma$ known):** *"A download is claimed to take $\mu=5.0$ s. The standard deviation $\sigma=1.2$ s is known. A sample of $n=36$ downloads averages $\bar x=5.4$ s. Compute the test statistic."*
+
+**Step 1 — $\sigma$ known → $z$. Standard error:**
+
+$$SE=\frac{1.2}{\sqrt{36}}=0.2$$
+
+**Step 2 — Compute:**
+
+$$z=\frac{5.4-5.0}{0.2}=2.00$$
+
+---
+
+## 18. Significance level $\alpha$ and the critical region
+
+$\alpha$ is the **risk of a false alarm that you accept**. You choose it **before** the test. It is the chance of rejecting $H_0$ when $H_0$ is actually true. Common choices: $0.10,\ 0.05,\ 0.01$. The **critical region** is the set of statistic values for which we reject $H_0$; the **critical value** is its boundary.
+
+| $\alpha$ | Right-tail | Left-tail | Two-tail |
+|---|---|---|---|
+| 0.10 | $z=1.282$ | $z=-1.282$ | $z=\pm1.645$ |
+| 0.05 | $z=1.645$ | $z=-1.645$ | $z=\pm1.960$ |
+| 0.01 | $z=2.326$ | $z=-2.326$ | $z=\pm2.576$ |
+
+> 💡 A two-tailed test **shares** $\alpha$ between the two tails ($\alpha/2$ each), which is why $\pm1.960$ at $\alpha=0.05$.
+> 💡 For a $t$-test take the critical value from the $t$-table with $df$ (e.g. right-tailed, $\alpha=0.05$, $df=29$: $1.699$).
+
+**Example — question:** *"Is the statistic in the critical region? (i) right-tailed $z$-test, $\alpha=0.05$, $z=2.10$; (ii) two-tailed $z$-test, $\alpha=0.01$, $z=-2.40$."*
+
+**Step 1 — (i) Compare with 1.645:**
+
+$$2.10>1.645\ \Rightarrow\ \text{in the critical region}\ \Rightarrow\ \text{reject }H_0$$
+
+**Step 2 — (ii) Compare with 2.576:**
+
+$$|{-2.40}|=2.40<2.576\ \Rightarrow\ \text{not in the critical region}\ \Rightarrow\ \text{fail to reject }H_0$$
+
+---
+
+## 19. The $p$-value
+
+The **$p$-value** is the chance of getting a test statistic **as extreme as yours, or more extreme, if $H_0$ were true**. It is the tail area beyond your statistic. A small $p$ means "this would be rare if $H_0$ were true", which is evidence against $H_0$.
+
+$$p\le\alpha\ \Rightarrow\ \text{reject }H_0\qquad\qquad p>\alpha\ \Rightarrow\ \text{fail to reject }H_0$$
+
+> 🧠 *"If the p is low, the null must go; if p is high, null will fly."*
+
+| Test | $p$-value |
+|---|---|
+| Right-tailed | area **right** of the statistic |
+| Left-tailed | area **left** of the statistic |
+| Two-tailed | **twice** the one-tail area |
+
+> ⚠️ The $p$-value is about the **sample result**. It is **not** the chance that $H_0$ is true.
+
+**Example — question (slide H16):** *"API response time: $H_0:\mu=200$, $H_1:\mu\ne200$, $t=3.18$ with $df=49$. Find the $p$-value and decide at $\alpha=0.05$."*
+
+**Step 1 — One-tail area, then double (two-tailed):**
+
+$$P(t>3.18\mid df=49)\approx0.0013\ \Rightarrow\ p=2\times0.0013=0.0026$$
+
+**Step 2 — Compare with $\alpha$:**
+
+$$p=0.0026<0.05\ \Rightarrow\ \text{reject }H_0$$
+
+**Example — question ($z$-test):** *"In the download example, $H_0:\mu=5.0$, $H_1:\mu\ne5.0$, $z=2.00$. Find the $p$-value and decide at $\alpha=0.05$."*
+
+**Step 1 — One-tail area (table), then double:**
+
+$$P(Z>2.00)=1-0.9772=0.0228\ \Rightarrow\ p=2\times0.0228=0.0456$$
+
+**Step 2 — Compare with $\alpha$:**
+
+$$p=0.0456\le0.05\ \Rightarrow\ \text{reject }H_0$$
+
+> ⚠️ Borderline: unrounded $p=0.0455$ (same decision). At $\alpha=0.01$ the same data would **fail** to reject.
+
+> 🔗 **$p$-value from the $t$-table (Table A-3).** The table shows only a few tail areas per row, so you give a **range**. Go to row $df=n-1$ and find which two table values your $|t|$ lies between.
+> **Example:** left-tailed, $t=-2.10$, $df=15$. Row 15: $1.753$ has area $0.05$ and $2.131$ has area $0.025$. Since $1.753<2.10<2.131$: $0.025<p<0.05$ (software $0.0265$). So $p<0.05$ → reject $H_0$.
+
+---
+
+## 20. Type I and Type II errors
+
+A test can be wrong in two ways: a **false alarm** or a **missed effect**.
+
+| | $H_0$ actually TRUE | $H_0$ actually FALSE |
+|---|---|---|
+| **Reject $H_0$** | **Type I error** ($\alpha$): false alarm | correct (**power** $=1-\beta$) |
+| **Fail to reject $H_0$** | correct | **Type II error** ($\beta$): missed effect |
+
+**Example — question:** *"A spam filter tests $H_0$: 'this email is legitimate'. Describe a Type I error, a Type II error, and power."*
+
+- **Type I:** a **legitimate** email is flagged as spam (probability $\alpha$).
+- **Type II:** a **spam** email slips through (probability $\beta$).
+- **Power** $=1-\beta$: the chance the filter catches a real spam email.
+
+---
+
+## 21. Controlling $\alpha$, $\beta$ and $n$
+
+$\alpha$ and $\beta$ work against each other: making one smaller makes the other bigger. A bigger sample helps without more false alarms.
+
+| Change | Effect |
+|---|---|
+| Smaller $\alpha$ (stricter test) | fewer false alarms, but **$\beta$ rises** |
+| Larger $\alpha$ (more lenient test) | more false alarms, but **$\beta$ falls** |
+| Larger $n$ (with $\alpha$ fixed) | smaller SE → **$\beta$ falls, power rises** |
+
+> 🔗 **Many tests at once.** Run $m$ independent tests at level $\alpha$ when none of the changes has a real effect. Expected false positives $=m\alpha$, and $P(\text{at least one})=1-(1-\alpha)^m$. A common fix (Bonferroni) is to test each at $\alpha/m$.
+> **Example:** 10 A/B tests at $\alpha=0.05$: $P(\ge1)=1-0.95^{10}=1-0.5987=0.4013$. Bonferroni level $=\frac{0.05}{10}=0.005$.
+
+---
+
+## 22. Wording the final conclusion
+
+Never stop at "reject $H_0$". Write a **simple sentence about the original claim**. Never say "accept $H_0$".
+
+| Original claim is… | Decision | Wording |
+|---|---|---|
+| in $H_0$ (has equality) | Reject $H_0$ | "There is **sufficient evidence to warrant rejection** of the claim that …" |
+| in $H_0$ (has equality) | Fail to reject $H_0$ | "There is **not sufficient evidence to warrant rejection** of the claim that …" |
+| in $H_1$ (no equality) | Reject $H_0$ | "The sample data **support** the claim that …" |
+| in $H_1$ (no equality) | Fail to reject $H_0$ | "There is **not sufficient sample evidence to support** the claim that …" |
+
+**Example — question:** *"Write the conclusion for (i) the claim 'mean checkout time is at most 3 minutes' when $H_0$ is rejected, and (ii) the claim 'accuracy $>95\%$' when $H_0$ is not rejected."*
+
+- (i) Claim has equality ($\mu\le3$), $H_0$ rejected → *"There is sufficient evidence to warrant rejection of the claim that the mean checkout time is at most 3 minutes."*
+- (ii) Claim has no equality ($p>0.95$ is $H_1$), $H_0$ not rejected → *"There is not sufficient sample evidence to support the claim that accuracy $>95\%$."*
+
+---
+
+## 23. The 5-step procedure
+
+The same method works for **every** test.
+
+| Step | What to do |
+|---|---|
+| **1. $H_0,H_1$** | claim in symbols; equality in $H_0$; name the tail |
+| **2. $\alpha$** | $0.05$ for most cases; $0.01$ when a false alarm is costly |
+| **3. Test statistic** | $z$ (mean with $\sigma$ known, or proportion) or $t$ (mean with $\sigma$ unknown) |
+| **4. $p$-value** (or critical value) | $p\le\alpha$ → reject $H_0$; or check the critical region |
+| **5. Conclusion** | plain sentence about the original claim (Section 22) |
+
+**Example — question (slide H25):** *"Claim: a new spam classifier has accuracy $>95\%$. Test on $n=200$ emails, $x=194$ correct. Use $\alpha=0.05$."*
+
+**Step 1 — Hypotheses ($p_0=0.95$):**
+
+$$H_0:\ p=0.95\qquad H_1:\ p>0.95\ \ (\text{right-tailed})$$
+
+**Step 2 — Significance level and critical value:**
+
+$$\alpha=0.05\qquad \text{critical } z=1.645$$
+
+**Step 3 — Test statistic:**
+
+$$\hat p=\frac{194}{200}=0.970$$
+
+$$z=\frac{0.970-0.950}{\sqrt{0.95\times0.05/200}}=\frac{0.020}{0.01541}=1.30$$
+
+**Step 4 — $p$-value (right tail) and decision:**
+
+$$p=P(Z>1.30)=1-0.9032=0.0968>0.05\ \Rightarrow\ \text{fail to reject }H_0$$
+
+**Step 5 — Conclusion (claim is in $H_1$, $H_0$ not rejected):**
+
+*"There is not sufficient sample evidence to support the claim that accuracy $>95\%$."*
+
+> 💡 Even though $\hat p=97\%$ is above 95%, $n=200$ is too small to say the difference is real.
+> ⚠️ Table rounding: $z=1.30$ gives $p=0.0968$; the unrounded $z=1.2978$ gives $0.0972$. Same decision.
+
+---
+
+## 24. Applications in AI and data engineering
+
+Each is a hypothesis test: start with "nothing has changed", then see if the data can reject it.
+
+| Use | Test |
+|---|---|
+| **A/B testing** | compare two means or proportions ($H_0:\mu_A=\mu_B$) |
+| **Model comparison** | is Model B more accurate than A? ($t$-test on scores) |
+| **Anomaly detection** | $z$-test flags a spike; $p\lt \alpha$ raises an alert |
+| **Data drift** | $t$-test: has a feature's mean moved from baseline? |
+| **Regression coefficient** | $H_0:\beta_1=0$ (no effect); $t$-test |
+
+---
+
+## 25. Formula Summary
+
+| Topic | Formula |
+|---|---|
+| PDF rules | $f(x)\ge0$, $\int f=1$, $P(a\le X\le b)=F(b)-F(a)$, $P(X=x)=0$ |
+| Quantile | $Q(p)=F^{-1}(p)$ |
+| Uniform | $f=\frac1{b-a}$ · $E=\frac{a+b}2$ · $\text{Var}=\frac{(b-a)^2}{12}$ · $Q=a+p(b-a)$ |
+| Exponential | $F=1-e^{-\lambda x}$ · $P(X\gt x)=e^{-\lambda x}$ · $E=\frac1\lambda$ · $\text{Var}=\frac1{\lambda^2}$ · $Q=\frac{-\ln(1-p)}\lambda$ |
+| Memoryless | $P(X\gt s+t\mid X\gt s)=P(X\gt t)$ |
+| Normal / empirical rule | $N(\mu,\sigma^2)$ · 68% / 95% / 99.7% within $1/2/3\sigma$ |
+| Z-score | $Z=\frac{X-\mu}\sigma$ · $P(Z\gt z)=1-\Phi(z)$ · $x=\mu+z\sigma$ |
+| Standard error | $SE=\frac\sigma{\sqrt n}$ |
+| Accuracy as a mean of 0/1 | $\mu=p$, $\sigma=\sqrt{p(1-p)}$, $SE=\frac{\sigma}{\sqrt n}$ |
+| Poisson ↔ Exponential 🔗 | $N\sim\text{Poisson}(\lambda t)$; $P(N\ge1)=1-e^{-\lambda t}=P(X\le t)$ |
+| $U(-s,s)$ 🔗 | $\text{Var}=\frac{s^2}3$ |
+| CLT | $\bar X\approx N(\mu,\frac{\sigma^2}n)$, $n\ge30$ → $Z=\frac{\bar X-\mu}{\sigma/\sqrt n}$ |
+| Test statistics | $z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$ · $t=\frac{\bar x-\mu_0}{s/\sqrt n}$ ($df=n-1$) · $z=\frac{\hat p-p_0}{\sqrt{p_0q_0/n}}$ |
+| Critical $z$ | $\alpha=0.05$: right $1.645$, left $-1.645$, two $\pm1.960$ |
+| Decision | $p\le\alpha$ → reject $H_0$; $p\gt \alpha$ → fail to reject |
+| $p$-value | right: area right · left: area left · two-tailed: $2\times$ one tail |
+| Errors | Type I $=\alpha$ · Type II $=\beta$ · power $=1-\beta$ |
+| Many tests 🔗 | expected false positives $=m\alpha$ · $P(\ge1)=1-(1-\alpha)^m$ · Bonferroni $\alpha/m$ |
+| 5 steps | $H_0/H_1$ → $\alpha$ → statistic → $p$ → plain conclusion |
+
+---
+
+## 26. Knowledge Check Summary
+
+Revision card for the slide questions (C15, C18, H17, H28).
+
+| Slide | Question (short) | Answer | Why (one line) |
+|---|---|---|---|
+| C15 | $N(70,5)$: $z$ and $P(X\gt 82)$ for 82°C | **$z=2.4$; 0.82%** | $\frac{82-70}5=2.4$; $1-\Phi(2.4)=1-0.9918=0.0082$ |
+| C18 | $\sigma=8$: $n$ so that $SE\le1$ | **$n=64$** | $\frac8{\sqrt n}\le1\Rightarrow\sqrt n\ge8$ |
+| H17 | $H_1:\mu\lt 500$, $t=-2.45$, $df=29$, $p=0.011$, $\alpha=0.05$ | **Reject $H_0$** — machine underfilling | $p\le\alpha$; left-tailed, so a negative $t$ is the right direction |
+| H28 (a) | $H_1:\mu\gt 500$, $z=2.10$, $p=0.018$ | **Reject $H_0$** | $p\lt 0.05$ |
+| H28 (b) | $H_1:\mu\ne10$, $t=1.55$, $p=0.128$ | **Fail to reject $H_0$** | $p\gt 0.05$ |
+| H28 (c) | $H_1:p\lt 0.3$, $z=-1.20$, $p=0.115$ | **Fail to reject $H_0$** | $p\gt 0.05$; left-tail $p$ is the area to the **left** of $z$ |
+| H28 (d) | $H_1:\mu\lt 0$, $t=-3.41$, $p=0.001$ | **Reject $H_0$** | $p\ll0.05$ |
+
+> ⚠️ **Slide differs (H17):** it prints $p=0.011$, but $P(t<-2.45\mid df=29)=0.0103\approx0.010$ ✅. Same decision.
+> ⚠️ H28 (c): the slide shows "Reject $H_0$ ($|z|>1.96$)" as the **wrong** option. $|z|>1.96$ is the *two-tailed* rule; this test is left-tailed, so use $p$ (or the critical value $-1.645$): $-1.20>-1.645$ → fail to reject.
+
+---
+
+## 27. Part A — True / False Summary 🔗
+
+Revision card for the True/False traps in the assignment (Question 1).
+
+| Statement | Answer | One-line reason |
+|---|---|---|
+| A PDF cannot take values above 1 | **False** | The *area* must be 1; height can exceed 1 on a narrow range |
+| An old exponential server is less likely to survive the next year | **False** | Memoryless: same survival chance as a new one |
+| Doubling $n$ halves the SE | **False** | $SE\propto\frac1{\sqrt n}$; doubling $n$ gives $\frac1{\sqrt2}$ ($\approx0.71$). Quadruple $n$ to halve |
+| $p=0.03$ means a 3% chance that $H_0$ is true | **False** | $p$ is the chance of such data **if** $H_0$ were true |
+| Lowering $\alpha$ (0.05 → 0.01) at fixed $n$ makes Type II errors less likely | **False** | $\alpha\downarrow\Rightarrow\beta\uparrow$ |
+
+---
+
+# ASSIGNMENT SOLUTIONS
+
+> 💡 **After-Class Assignment 8** (`Class_8_Assignment_Continuous_Distributions_Hypothesis_Testing.pdf`): 10 questions, 60 marks (Part A: 5, Part B: 28, Part C: 27). The paper asks for handwritten steps: **formula → substitute → compute**, and the 5-step procedure for every test.
+> 🎛️ The test picture in Section 19 has presets **Assignment Q7, Q8, Q10** that draw the critical region and $p$-value for these tests.
+> Table rule (as the paper says): round $z$ to 2 decimal places and give probabilities to 4 decimal places. If software gives a slightly different 4th decimal, it is flagged with ⚠️.
+
+---
+
+# Assignment Part A — Concept Check [5 marks]
+
+### Q1 — True / False [5 marks]
+
+**Full Question:** *"State whether each statement is True or False, and justify your answer in one or two lines."*
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 2** — Probability Density Function (height is not a probability; area must be 1)
+
+*"A random variable X has the PDF f(x) = 4 for 0 ≤ x ≤ 0.25 and f(x) = 0 elsewhere. This cannot be a valid PDF, because a probability can never be larger than 1."*
+
+**Step 1 — Check the area (width × height):**
+
+$$\text{area}=0.25\times4=1$$
+
+$$\boxed{\text{FALSE. It is a valid PDF: the area is 1, and a density may exceed 1.}}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 6** — Memoryless property (no wear-out)
+
+*"The lifetime of a server is modelled by an exponential distribution. A server that has already run for 5 years without failing is less likely to survive the next year than a brand-new server is to survive its first year."*
+
+**Step 1 — Memoryless ($P(X>s+t\mid X>s)=P(X>t)$):**
+
+$$P(X>6\mid X>5)=P(X>1)=e^{-\lambda}$$
+
+$$\boxed{\text{FALSE. Both probabilities are equal, } e^{-\lambda}\text{: an exponential has no wear-out.}}$$
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 10** — Standard error (SE = σ/√n)
+
+*"If the sample size is doubled, the standard error of the sample mean is cut in half."*
+
+**Step 1 — Double $n$:**
+
+$$SE_{\text{new}}=\frac{\sigma}{\sqrt{2n}}=\frac{1}{\sqrt2}\cdot\frac{\sigma}{\sqrt n}=0.7071\,SE$$
+
+$$\boxed{\text{FALSE. SE falls by a factor }\tfrac1{\sqrt2}\ (\approx29\%\text{ smaller}). \text{ To halve it, quadruple } n.}$$
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 19** — The p-value (p computed assuming H₀ true)
+
+*"A p-value of 0.03 means that there is a 3% probability that H₀ is true."*
+
+**Step 1 — What $p$ really is:**
+
+$$p=P(\text{data at least this extreme}\mid H_0\text{ true})=0.03$$
+
+$$\boxed{\text{FALSE. It is the chance of data this extreme if }H_0\text{ were true, not the chance that }H_0\text{ is true.}}$$
+
+**Part (e) — [1 mark]**
+
+> 📖 **Concept:** **Section 21** — Controlling α, β and n (α and β trade off)
+
+*"Keeping the sample size fixed, changing the significance level from α = 0.05 to α = 0.01 makes a Type II error less likely."*
+
+**Step 1 — Smaller $\alpha$ means a stricter rule for rejecting $H_0$:**
+
+$$\alpha\downarrow\ \Rightarrow\ \text{critical region smaller}\ \Rightarrow\ \beta\uparrow$$
+
+$$\boxed{\text{FALSE. A smaller }\alpha\text{ makes a Type II error more likely.}}$$
+
+---
+
+# Assignment Part B — Continuous Distributions in Computing [28 marks]
+
+### Q2 — Payment gateway: waiting times 🔗 [9 marks]
+
+**Full Question:** *"Payment gateway: waiting times between transactions. A payment gateway receives on average 12 transactions per minute, and the arrivals form a Poisson process. Let X be the waiting time, in seconds, between two consecutive transactions."*
+
+> 🔗 Sections 5, 6, 7: same steps as the API-latency example. Poisson counts the events, Exponential times the gap, same $\lambda$ (Strategy 5).
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 5** — Exponential distribution (λ per second, mean 1/λ)
+
+*"State the distribution of X, including its parameter λ per second, and find the mean waiting time."*
+
+**Step 1 — Convert the rate to seconds (12 per minute ÷ 60):**
+
+$$\lambda=\frac{12}{60}=0.2\ \text{per second}$$
+
+**Step 2 — Distribution and mean ($E(X)=\frac1\lambda$):**
+
+$$X\sim\text{Exp}(0.2),\qquad E(X)=\frac1{0.2}=5\ \text{seconds}$$
+
+$$\boxed{X\sim\text{Exp}(\lambda=0.2\ \text{s}^{-1}),\quad E(X)=5\ \text{s}}$$
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 5** — Exponential distribution (P(X>x)=e^(−λx))
+
+*"Find P(X > 15 s) and P(5 s < X < 15 s)."*
+
+**Step 1 — Survival probability ($P(X>x)=e^{-\lambda x}$):**
+
+$$P(X>15)=e^{-0.2\times15}=e^{-3}=0.0498$$
+
+**Step 2 — Between two values ($P(a<X<b)=e^{-\lambda a}-e^{-\lambda b}$):**
+
+$$P(5<X<15)=e^{-1}-e^{-3}=0.3679-0.0498=0.3181$$
+
+$$\boxed{P(X>15)=0.0498,\qquad P(5<X<15)=0.3181}$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 6** — Memoryless property (memoryless)
+
+*"No transaction has arrived for the last 30 seconds. Find the probability that the gap will turn out to be longer than 45 seconds in total, that is, P(X > 45 | X > 30). Name the property you used, and compare your answer with the first answer of part (b)."*
+
+**Step 1 — Memoryless property (drop the 30 s already waited; $45-30=15$):**
+
+$$P(X>45\mid X>30)=P(X>15)=e^{-0.2\times15}=e^{-3}=0.0498$$
+
+**Step 2 — Compare:** it is **exactly the same** as $P(X>15)$ in part (b). The 30 seconds already waited make no difference: only the *extra* 15 seconds matter.
+
+$$\boxed{P(X>45\mid X>30)=0.0498\ \text{(memoryless property), equal to }P(X>15)}$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 3** — CDF and quantile function (percentile) · **Section 5** — Exponential distribution (Q(p)=−ln(1−p)/λ)
+
+*"The operations team raises a "traffic stopped" alert when a gap is longer than the 99th percentile. Find this threshold in seconds. The gateway sees about 720 gaps per hour: how many false alerts per hour should the team expect?"*
+
+**Step 1 — 99th percentile ($Q(p)=\frac{-\ln(1-p)}{\lambda}$):**
+
+$$Q(0.99)=\frac{-\ln(0.01)}{0.2}=\frac{4.6052}{0.2}=23.03\ \text{s}$$
+
+**Step 2 — False alerts (1% of gaps exceed the threshold by definition):**
+
+$$720\times0.01=7.2\ \text{per hour}$$
+
+$$\boxed{\text{Threshold}=23.03\ \text{s};\quad\text{about }7.2\text{ false alerts per hour}}$$
+
+**Part (e) — [2 marks]**
+
+> 📖 **Concept:** **Section 5** — Exponential distribution (Poisson count ↔ Exponential gap)
+
+*"The number of transactions in a 10-second window follows a Poisson distribution. State its parameter, find P(at least one transaction in 10 seconds), and show that it equals P(X ≤ 10)."*
+
+**Step 1 — Parameter (rate × window length):**
+
+$$N\sim\text{Poisson}(\lambda t)=\text{Poisson}(0.2\times10)=\text{Poisson}(2)$$
+
+**Step 2 — At least one (complement of "none", $P(N=0)=e^{-2}$):**
+
+$$P(N\ge1)=1-e^{-2}=1-0.1353=0.8647$$
+
+**Step 3 — Show it equals $P(X\le10)$ (the gap is at most 10 s exactly when at least one event falls in the first 10 s):**
+
+$$P(X\le10)=1-e^{-0.2\times10}=1-e^{-2}=0.8647$$
+
+$$\boxed{N\sim\text{Poisson}(2),\quad P(N\ge1)=0.8647=P(X\le10)}$$
+
+**Verified by code ✅**
+
+---
+
+### Q3 — ML serving: response time 🔗 [8 marks]
+
+**Full Question:** *"ML serving: response time of a recommendation service. The response time T of a recommendation service is Normally distributed with mean μ = 180 ms and standard deviation σ = 25 ms."*
+
+> 🔗 Same steps as Mid-2 Q2 (one value, so plain $\sigma$, not SE).
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 9** — Z-scores and the standard normal table (z-score and table)
+
+*"Find the z-score of a 225 ms response and the probability P(T > 225)."*
+
+**Step 1 — Z-score ($Z=\frac{x-\mu}{\sigma}$):**
+
+$$Z=\frac{225-180}{25}=1.80$$
+
+**Step 2 — Probability (complement rule):**
+
+$$P(T>225)=1-\Phi(1.80)=1-0.9641=0.0359$$
+
+$$\boxed{z=1.80,\qquad P(T>225)=0.0359}$$
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 9** — Z-scores and the standard normal table (two z-scores, subtract areas)
+
+*"Find P(150 < T < 200)."*
+
+**Step 1 — Z-scores of both ends:**
+
+$$z_1=\frac{150-180}{25}=-1.20,\qquad z_2=\frac{200-180}{25}=0.80$$
+
+**Step 2 — Probability ($\Phi(b)-\Phi(a)$):**
+
+$$P(150<T<200)=\Phi(0.80)-\Phi(-1.20)=0.7881-0.1151=0.6730$$
+
+$$\boxed{P(150<T<200)=0.6730}$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 3** — CDF and quantile function (percentile) · **Section 9** — Z-scores and the standard normal table (table backwards)
+
+*"The service-level agreement (SLA) says that 99% of responses must be faster than a limit L. Find L, the 99th percentile."*
+
+**Step 1 — $z$ for the 99th percentile (table backwards):** $z=2.326$.
+
+**Step 2 — Back to ms ($x=\mu+z\sigma$):**
+
+$$L=180+2.326\times25=238.15\ \text{ms}$$
+
+$$\boxed{L\approx238.15\ \text{ms}}$$
+
+> ⚠️ With the rounded table value $z=2.33$ you get $238.25$ ms. Both are accepted; $2.326$ is the exact value for 0.99.
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 9** — Z-scores and the standard normal table (|z|>3, tails)
+
+*"A monitoring tool flags a response as an outlier when |z| > 3. Find the range of response times that is not flagged, and the expected number of flagged responses among 1,000,000 requests in a day."*
+
+**Step 1 — Not-flagged range ($|z|\le3$ means $\mu\pm3\sigma$):**
+
+$$180\pm3\times25=180\pm75\ \Rightarrow\ 105\le T\le255\ \text{ms}$$
+
+**Step 2 — Probability of being flagged (both tails):**
+
+$$P(|Z|>3)=2\big(1-\Phi(3.00)\big)=2(1-0.9987)=0.0026$$
+
+**Step 3 — Expected number among 1,000,000 requests:**
+
+$$1{,}000{,}000\times0.0026=2{,}600$$
+
+$$\boxed{\text{Not flagged: }105\text{–}255\ \text{ms};\quad\text{about 2,600 flagged per day}}$$
+
+> ⚠️ With software $P(|Z|>3)=0.0027$, giving about 2,700. The table's 4-decimal rounding ($0.9987$) causes the difference; both fit the paper's tolerance rule.
+
+**Verified by code ✅**
+
+---
+
+### Q4 — Uniform: retry delay and weight initialisation 🔗 [3 marks]
+
+**Full Question:** *"Uniform distribution: retry delay and weight initialisation."*
+
+> 🔗 Same idea as Mid-2 Q1: probability $=$ width of your interval ÷ total width.
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 4** — Uniform distribution (f(x), mean, standard deviation)
+
+*"A client waits a random time X ∼ U(2, 10) seconds before retrying a failed request. Write down f(x), and find E(X) and the standard deviation of X."*
+
+**Step 1 — Density ($f(x)=\frac1{b-a}$):**
+
+$$f(x)=\frac1{10-2}=\frac18\quad(2\le x\le10),\qquad 0\ \text{elsewhere}$$
+
+**Step 2 — Mean and standard deviation:**
+
+$$E(X)=\frac{2+10}2=6,\qquad \sigma=\sqrt{\frac{(10-2)^2}{12}}=\sqrt{5.3333}=2.3094$$
+
+$$\boxed{f(x)=\tfrac18,\quad E(X)=6\ \text{s},\quad \sigma=2.3094\ \text{s}}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 4** — Uniform distribution (width ÷ total width) · **Section 3** — CDF and quantile function (percentile)
+
+*"Find P(3 ≤ X ≤ 7.5) and the 90th percentile of X."*
+
+**Step 1 — Probability (width ÷ total width):**
+
+$$P(3\le X\le7.5)=\frac{7.5-3}{10-2}=\frac{4.5}8=0.5625$$
+
+**Step 2 — 90th percentile ($Q(p)=a+p(b-a)$):**
+
+$$Q(0.9)=2+0.9\times8=9.2\ \text{s}$$
+
+$$\boxed{P(3\le X\le7.5)=0.5625,\qquad Q(0.9)=9.2\ \text{s}}$$
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 4** — Uniform distribution (variance of U(−s,s))
+
+*"The weights of a neural-network layer are initialised from U(−s, s). Find s so that the weights have variance 0.02."*
+
+**Step 1 — Variance of $U(-s,s)$ (here $b-a=2s$):**
+
+$$\text{Var}=\frac{(2s)^2}{12}=\frac{4s^2}{12}=\frac{s^2}3$$
+
+**Step 2 — Set it equal to 0.02 and solve:**
+
+$$\frac{s^2}3=0.02\ \Rightarrow\ s^2=0.06\ \Rightarrow\ s=\sqrt{0.06}=0.2449$$
+
+$$\boxed{s=0.2449}$$
+
+**Verified by code ✅**
+
+---
+
+### Q5 — CLT: batch monitoring 🔗 [8 marks]
+
+**Full Question:** *"CLT in data engineering: batch monitoring. The processing time per record in a data pipeline is strongly right-skewed (not Normal), with mean μ = 120 ms and σ = 90 ms. A monitoring job records the sample mean X̄ of each batch of n = 36 records."*
+
+> 🔗 Same steps as Mid-2 Q3. "Sample mean of a batch" means divide $\sigma$ by $\sqrt n$.
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 10** — Standard error (SE = σ/√n)
+
+*"Find the standard error of X̄."*
+
+**Step 1 — Standard error ($SE=\frac{\sigma}{\sqrt n}$):**
+
+$$SE=\frac{90}{\sqrt{36}}=\frac{90}6=15\ \text{ms}$$
+
+$$\boxed{SE=15\ \text{ms}}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 11** — Central Limit Theorem (CLT, n ≥ 30)
+
+*"Individual processing times are not Normal. In one or two lines, explain why you may still use a Normal distribution for X̄ here."*
+
+By the **Central Limit Theorem (CLT)**, the sample mean is roughly Normal, $\bar X\approx N\!\big(\mu,\frac{\sigma^2}n\big)$, whatever the shape of the original data, as long as $n\ge30$. Here $n=36\ge30$. The skewness of single records cancels out when we average a batch.
+
+> ⚠️ The CLT is about the **mean**. It does not make a single record Normal.
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 12** — CLT in ML systems (z of a sample mean) · **Section 9** — Z-scores and the standard normal table (table)
+
+*"Find P(X̄ > 140 ms)."*
+
+**Step 1 — Z-score of the sample mean ($Z=\frac{\bar X-\mu}{SE}$):**
+
+$$Z=\frac{140-120}{15}=1.33$$
+
+**Step 2 — Probability (complement rule):**
+
+$$P(\bar X>140)=1-\Phi(1.33)=1-0.9082=0.0918$$
+
+$$\boxed{P(\bar X>140)=0.0918}$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 10** — Standard error (solve SE ≤ 5 for n)
+
+*"How large must the batch size n be so that the standard error is at most 5 ms?"*
+
+**Step 1 — Inequality ($\frac{\sigma}{\sqrt n}\le5$):**
+
+$$\frac{90}{\sqrt n}\le5\ \Rightarrow\ \sqrt n\ge\frac{90}5=18$$
+
+**Step 2 — Square:**
+
+$$n\ge18^2=324$$
+
+$$\boxed{n\ge324\ \text{records}}$$
+
+**Part (e) — [2 marks]**
+
+> 📖 **Concept:** **Section 10** — Standard error (σ=√(p(1−p)), SE of a proportion) · **Section 11** — Central Limit Theorem (CLT)
+
+*"A classifier has true accuracy 0.88 on the population of inputs. It is tested on n = 400 independent test images, and the measured accuracy is the sample mean of the 400 correct/incorrect (1/0) outcomes. Find the standard error of the measured accuracy and the probability that the measured accuracy is below 0.85."*
+
+> 🔗 Each outcome is 1 (correct) with probability $p=0.88$ or 0 (wrong). Its standard deviation is $\sigma=\sqrt{p(1-p)}$.
+
+**Step 1 — Standard deviation of one 0/1 outcome:**
+
+$$\sigma=\sqrt{0.88\times0.12}=\sqrt{0.1056}=0.3250$$
+
+**Step 2 — Standard error (n = 400):**
+
+$$SE=\frac{0.3250}{\sqrt{400}}=\frac{0.3250}{20}=0.0162$$
+
+**Step 3 — Z-score of 0.85:**
+
+$$Z=\frac{0.85-0.88}{0.0162}=-1.85$$
+
+**Step 4 — Probability (negative $z$, left tail):**
+
+$$P(\bar X<0.85)=\Phi(-1.85)=1-0.9678=0.0322$$
+
+$$\boxed{SE=0.0162,\qquad P(\bar X<0.85)=0.0322}$$
+
+> ⚠️ Software gives $0.0324$ (unrounded $z=-1.846$). Same answer to table accuracy.
+
+**Verified by code ✅**
+
+---
+
+# Assignment Part C — Hypothesis Testing [27 marks]
+
+### Q6 — Setting up hypotheses [5 marks]
+
+**Full Question:** *"Setting up hypotheses."*
+
+> 🔗 Sections 16 and 22: the symbol in the claim decides the tail; the wording table decides the sentence.
+
+**Part (a) — [3 marks]**
+
+> 📖 **Concept:** **Section 15** — Null and alternative hypotheses; tails (tails) · **Section 16** — Setting up H₀, H₁ from a claim (claim → H₀/H₁)
+
+*"For each claim, write H₀ and H₁ in symbols and say whether the test is left-tailed, right-tailed or two-tailed."*
+
+**Step 1 — Write each claim in symbols:**
+
+- (i) mean response time **less than** 120 ms: $\mu<120$
+- (ii) **at most** 2% flagged as fraud: $p\le0.02$
+- (iii) mean daily downtime **is** 15 minutes: $\mu=15$
+
+**Step 2 — Write the opposite of each claim:**
+
+- (i) $\mu\ge120$
+- (ii) $p>0.02$
+- (iii) $\mu\ne15$
+
+**Step 3 — Put the one with equality in $H_0$ (written with "$=$" at the boundary value), and the other in $H_1$. The sign in $H_1$ gives the tail:**
+
+**(i) Claim: $\mu<120$**
+
+- $H_0:\mu=120$
+- $H_1:\mu<120$
+- Tail: **left-tailed** (the sign in $H_1$ is "$<$")
+- The claim is in $H_1$
+
+**(ii) Claim: $p\le0.02$**
+
+- $H_0:p=0.02$
+- $H_1:p>0.02$
+- Tail: **right-tailed** (the sign in $H_1$ is "$>$")
+- The claim is in $H_0$
+
+**(iii) Claim: $\mu=15$**
+
+- $H_0:\mu=15$
+- $H_1:\mu\ne15$
+- Tail: **two-tailed** (the sign in $H_1$ is "$\ne$")
+- The claim is in $H_0$
+
+$$\boxed{\text{(i) left-tailed};\quad\text{(ii) right-tailed};\quad\text{(iii) two-tailed}}$$
+
+> ⚠️ Pay attention to (ii): the claim says "at most", so the claim itself is in $H_0$, and $H_1$ is the opposite side ($p>0.02$), which makes the test **right-tailed**. It is easy to wrongly choose left-tailed because the claim has a "$\le$" sign. The sign that picks the tail is the one in $H_1$.
+> Writing $H_0:p=0.02$ (instead of $p\le0.02$) is the boundary value used to compute the statistic, as in Section 16. Writing $H_0:p\le0.02$ is also acceptable.
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 22** — Wording the final conclusion (wording table) · **Section 16** — Setting up H₀, H₁ from a claim (where the claim sits)
+
+*"For claim (i) and for claim (iii), write the final conclusion in plain language, as on the slide "How to Word the Final Conclusion", for both outcomes: H₀ is rejected, and H₀ is not rejected."*
+
+**Step 1 — Where is the claim?**
+
+- (i) "less than 120" has no equality, so the claim is $H_1$.
+- (iii) "is 15 minutes" has equality, so the claim is $H_0$.
+
+**Step 2 — Use the wording table (Section 22):**
+
+**Claim (i) (claim is $H_1$):**
+
+- $H_0$ rejected → *"The sample data **support** the claim that the mean response time of the search API is less than 120 ms."*
+- $H_0$ not rejected → *"There is **not sufficient sample evidence to support** the claim that the mean response time of the search API is less than 120 ms."*
+
+**Claim (iii) (claim is $H_0$):**
+
+- $H_0$ rejected → *"There is **sufficient evidence to warrant rejection** of the claim that the mean daily downtime of the data centre is 15 minutes."*
+- $H_0$ not rejected → *"There is **not sufficient evidence to warrant rejection** of the claim that the mean daily downtime of the data centre is 15 minutes."*
+
+> ⚠️ Never write "accept $H_0$" or "the claim is proven".
+
+---
+
+### Q7 — ETL job: is it faster after the upgrade? 🔗 [7 marks]
+
+**Full Question:** *"Data engineering: has the cluster upgrade made the ETL job faster? Before an upgrade, a nightly ETL job took 40 minutes on average. After the upgrade, n = 25 nights give a sample mean x̄ = 36.4 minutes and a sample standard deviation s = 7.5 minutes. The run times are approximately Normal and σ is unknown. We test the claim that the mean run time is now less than 40 minutes."*
+
+> 🔗 Sections 17, 19, 23 and slide H17: $t$-test, $\sigma$ unknown. Follows the 5-step procedure.
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 15** — Null and alternative hypotheses; tails (H₀/H₁ and tail) · **Section 16** — Setting up H₀, H₁ from a claim (boundary value)
+
+*"State H₀ and H₁ and the type of tail. Use α = 0.05."*
+
+$$H_0:\mu=40\qquad H_1:\mu<40\qquad\alpha=0.05$$
+
+Left-tailed (the claim "less than" is $H_1$).
+
+$$\boxed{H_0:\mu=40,\quad H_1:\mu<40,\quad\text{left-tailed}}$$
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 17** — The test statistic (t-test, df = n−1)
+
+*"Choose the correct test statistic (explain your choice in one line), compute it, and give the degrees of freedom."*
+
+**Step 1 — Choice:** $\sigma$ is **unknown** and we only have the sample standard deviation $s$, so use the **$t$-test** ($t=\frac{\bar x-\mu_0}{s/\sqrt n}$, $df=n-1$).
+
+**Step 2 — Standard error:**
+
+$$SE=\frac{s}{\sqrt n}=\frac{7.5}{\sqrt{25}}=\frac{7.5}5=1.5$$
+
+**Step 3 — Test statistic:**
+
+$$t=\frac{36.4-40}{1.5}=\frac{-3.6}{1.5}=-2.40$$
+
+**Step 4 — Degrees of freedom:**
+
+$$df=n-1=25-1=24$$
+
+$$\boxed{t=-2.40,\qquad df=24}$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 18** — Significance level α and the critical region (critical value) · **Section 19** — The p-value (p-value)
+
+*"Find the critical value and the p-value. With a table you may give a range for the p-value."*
+
+**Step 1 — Critical value (left tail, $\alpha=0.05$, $df=24$; Table A-3):**
+
+$$t_{\text{crit}}=-1.711$$
+
+**Step 2 — $p$-value (left tail; Table A-3 row $df=24$):**
+
+In row $df=24$: $t=2.064$ gives area $0.025$ and $t=2.492$ gives area $0.01$. Our $|t|=2.40$ lies between them:
+
+$$0.01<p<0.025$$
+
+Software gives the exact value:
+
+$$p=P(t_{24}<-2.40)=0.0123$$
+
+$$\boxed{t_{\text{crit}}=-1.711,\qquad 0.01<p<0.025\ (\text{exact }p=0.0123)}$$
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 22** — Wording the final conclusion (wording) · **Section 19** — The p-value (p ≤ α)
+
+*"State your decision and the conclusion in plain language."*
+
+**Step 1 — Decision:**
+
+$$t=-2.40<-1.711\ \ \text{(in the critical region)},\qquad p=0.0123\le0.05\ \Rightarrow\ \text{reject }H_0$$
+
+**Step 2 — Conclusion (claim is $H_1$, $H_0$ rejected → "support"):**
+
+*"The sample data support the claim that the mean ETL run time after the upgrade is less than 40 minutes."*
+
+$$\boxed{\text{Reject }H_0:\ \text{there is evidence that the upgrade made the ETL job faster}}$$
+
+**Part (e) — [1 mark]**
+
+> 📖 **Concept:** **Section 18** — Significance level α and the critical region (smaller α, new critical value)
+
+*"Would the decision change at α = 0.01? Explain."*
+
+**Step 1 — New critical value (left tail, $\alpha=0.01$, $df=24$):**
+
+$$t_{\text{crit}}=-2.492$$
+
+**Step 2 — Compare:**
+
+$$t=-2.40>-2.492\quad\text{(not in the critical region)},\qquad p=0.0123>0.01$$
+
+**Yes, the decision changes:** at $\alpha=0.01$ we **fail to reject** $H_0$. The evidence ($p=0.0123$) is significant at 5% but not at the stricter 1% level.
+
+$$\boxed{\text{At }\alpha=0.01:\ \text{fail to reject }H_0\ (\text{decision changes})}$$
+
+**Verified by code ✅**
+
+---
+
+### Q8 — Intrusion detection: testing a proportion 🔗 [6 marks]
+
+**Full Question:** *"Intrusion detection: testing a proportion. A vendor claims that its intrusion-detection system classifies more than 92% of network connections correctly. In a test on n = 250 connections, 238 were classified correctly. Use α = 0.05."*
+
+> 🔗 The claim "more than 92%" is $H_1$. The proportion test and the 5 steps are linked in each part below.
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 16** — Setting up H₀, H₁ from a claim (claim is H₁) · **Section 17** — The test statistic (np₀, nq₀ check)
+
+*"State H₀ and H₁. Check that the Normal approximation is allowed (np₀ ≥ 5 and nq₀ ≥ 5)."*
+
+**Step 1 — Hypotheses:**
+
+$$H_0:p=0.92\qquad H_1:p>0.92\qquad\text{(right-tailed)}$$
+
+**Step 2 — Check the conditions with $p_0=0.92$, $q_0=0.08$:**
+
+$$np_0=250\times0.92=230\ge5\ \checkmark\qquad nq_0=250\times0.08=20\ge5\ \checkmark$$
+
+$$\boxed{H_0:p=0.92,\quad H_1:p>0.92;\quad np_0=230,\ nq_0=20\ \text{(both}\ge5\text{)}}$$
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 17** — The test statistic (proportion test)
+
+*"Find the sample proportion p̂ and the test statistic z."*
+
+**Step 1 — Sample proportion:**
+
+$$\hat p=\frac{238}{250}=0.952$$
+
+**Step 2 — Standard error under $H_0$ ($\sqrt{p_0q_0/n}$):**
+
+$$SE=\sqrt{\frac{0.92\times0.08}{250}}=\sqrt{0.000294}=0.0172$$
+
+**Step 3 — Test statistic ($z=\frac{\hat p-p_0}{SE}$):**
+
+$$z=\frac{0.952-0.92}{0.0172}=\frac{0.032}{0.0172}=1.86$$
+
+$$\boxed{\hat p=0.952,\qquad z=1.86}$$
+
+> ⚠️ The unrounded $SE=0.017158$ gives $z=1.8650$, which sits right on the rounding boundary ($1.86$ or $1.87$). Using $SE=0.0172$ as above gives $1.86$. Either way the decision is the same.
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 18** — Significance level α and the critical region (critical value) · **Section 19** — The p-value (p-value)
+
+*"Find the critical value and the p-value, and state your decision."*
+
+**Step 1 — Critical value (right tail, $\alpha=0.05$):**
+
+$$z_{\text{crit}}=1.645$$
+
+**Step 2 — $p$-value (right tail):**
+
+$$p=P(Z>1.86)=1-\Phi(1.86)=1-0.9686=0.0314$$
+
+**Step 3 — Decision:**
+
+$$z=1.86>1.645\quad\text{and}\quad p=0.0314\le0.05\ \Rightarrow\ \text{reject }H_0$$
+
+$$\boxed{z_{\text{crit}}=1.645,\quad p=0.0314\ \Rightarrow\ \text{reject }H_0}$$
+
+> ⚠️ Software gives $p=0.0311$ (unrounded $z=1.865$). Same decision.
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 22** — Wording the final conclusion (wording) · **Section 18** — Significance level α and the critical region (α = 0.01)
+
+*"State the conclusion in plain language. Would you reach the same decision at α = 0.01?"*
+
+**Step 1 — Conclusion (claim is $H_1$, $H_0$ rejected → "support"):**
+
+*"The sample data support the claim that the intrusion-detection system classifies more than 92% of connections correctly."*
+
+**Step 2 — At $\alpha=0.01$ (right tail, $z_{\text{crit}}=2.326$):**
+
+$$z=1.86<2.326\quad\text{and}\quad p=0.0314>0.01\ \Rightarrow\ \text{fail to reject }H_0$$
+
+**No.** At $\alpha=0.01$ we cannot support the vendor's claim.
+
+$$\boxed{\text{Same decision at }\alpha=0.01?\ \text{No: fail to reject }H_0}$$
+
+**Verified by code ✅**
+
+---
+
+### Q9 — Type I and Type II errors in computing 🔗 [5 marks]
+
+**Full Question:** *"Type I and Type II errors in computing."*
+
+> 🔗 Sections 20 and 21.
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 20** — Type I and Type II errors (Type I and Type II)
+
+*"An intrusion-detection system tests H₀: the traffic is normal (no attack) against H₁: an attack is under way. Describe in words what a Type I error and a Type II error mean here, and give one consequence of each."*
+
+**Step 1 — Type I error (reject a true $H_0$, a false alarm):** the system says "attack" when the traffic is actually **normal**.
+
+*Consequence:* the security team wastes time investigating, or legitimate users are blocked.
+
+**Step 2 — Type II error (fail to reject a false $H_0$, a miss):** the system says "normal" when an attack **is** under way.
+
+*Consequence:* the attack goes undetected, so data may be stolen or the service damaged.
+
+$$\boxed{\text{Type I = false alarm}\ (\alpha);\qquad\text{Type II = missed attack}\ (\beta)}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 21** — Controlling α, β and n (α, β trade-off)
+
+*"Missing a real attack is far more costly than a false alarm. Should the team choose a larger or a smaller α? What happens to β? What single change reduces both α and β?"*
+
+**Step 1 — Choose a larger $\alpha$** (for example 0.10 instead of 0.01): it becomes easier to raise an alarm, so fewer real attacks are missed.
+
+**Step 2 — Effect on $\beta$:** $\beta$ **decreases** (at a fixed $n$, $\alpha$ and $\beta$ move in opposite directions). The price is more false alarms.
+
+**Step 3 — The single change that reduces both:** **increase the sample size $n$** (more data per decision).
+
+$$\boxed{\text{Larger }\alpha\Rightarrow\text{smaller }\beta;\quad\text{increase }n\text{ to reduce both}}$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 21** — Controlling α, β and n (many tests at once)
+
+*"A team runs 20 independent A/B tests, each at α = 0.05, on changes that in truth have no effect. Find the expected number of false positives and the probability of at least one false positive."*
+
+**Step 1 — Expected false positives (each test has a 0.05 chance):**
+
+$$20\times0.05=1$$
+
+**Step 2 — At least one (complement of "none"; each test has $0.95$ chance of no false positive, tests independent):**
+
+$$P(\text{at least one})=1-0.95^{20}=1-0.3585=0.6415$$
+
+$$\boxed{\text{Expected}=1\ \text{false positive};\quad P(\ge1)=0.6415}$$
+
+> 🔗 Section 21 (multiple testing): about a 64% chance that at least one "winning" change is just luck.
+
+**Verified by code ✅**
+
+---
+
+### Q10 — Model serving, $\sigma$ known 🔗 [4 marks]
+
+**Full Question:** *"Model serving, σ known. From long-run monitoring, the response time of a model-serving endpoint has mean 85 ms and known standard deviation σ = 12 ms. After a new deployment, n = 64 requests give a sample mean x̄ = 89.4 ms. Test at α = 0.05 whether the mean response time has changed."*
+
+> 🔗 Sections 17 and 23: $\sigma$ known, so a $z$-test. "Has changed" means two-tailed.
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 15** — Null and alternative hypotheses; tails (two-tailed) · **Section 17** — The test statistic (z-test, σ known) · **Section 19** — The p-value (p-value)
+
+*"State H₀ and H₁, compute the test statistic, and find the p-value."*
+
+**Step 1 — Hypotheses ("has changed" is $\ne$):**
+
+$$H_0:\mu=85\qquad H_1:\mu\ne85\qquad\alpha=0.05\ \text{(two-tailed)}$$
+
+**Step 2 — Standard error:**
+
+$$SE=\frac{\sigma}{\sqrt n}=\frac{12}{\sqrt{64}}=\frac{12}8=1.5$$
+
+**Step 3 — Test statistic ($z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$):**
+
+$$z=\frac{89.4-85}{1.5}=\frac{4.4}{1.5}=2.93$$
+
+**Step 4 — $p$-value (two-tailed: double the tail):**
+
+$$p=2\big(1-\Phi(2.93)\big)=2(1-0.9983)=0.0034$$
+
+$$\boxed{z=2.93,\qquad p=0.0034}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 22** — Wording the final conclusion (wording) · **Section 19** — The p-value (decision)
+
+*"State your decision and a conclusion in plain language."*
+
+**Step 1 — Decision:**
+
+$$p=0.0034\le0.05\quad(\text{also }|z|=2.93>1.96)\ \Rightarrow\ \text{reject }H_0$$
+
+**Step 2 — Conclusion (claim "has changed" is $H_1$, rejected → "support"):**
+
+*"The sample data support the claim that the mean response time has changed from 85 ms. It is higher after the new deployment."*
+
+$$\boxed{\text{Reject }H_0:\ \text{the mean response time has changed}}$$
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 10** — Standard error (SE with smaller n) · **Section 17** — The test statistic (z-test)
+
+*"Suppose the same sample mean x̄ = 89.4 ms had come from only n = 16 requests. Recompute z and the p-value and state the decision. What does this tell you about the effect of the sample size?"*
+
+**Step 1 — Standard error with $n=16$:**
+
+$$SE=\frac{12}{\sqrt{16}}=\frac{12}4=3$$
+
+**Step 2 — Test statistic:**
+
+$$z=\frac{89.4-85}{3}=\frac{4.4}3=1.47$$
+
+**Step 3 — $p$-value (two-tailed):**
+
+$$p=2\big(1-\Phi(1.47)\big)=2(1-0.9292)=0.1416$$
+
+**Step 4 — Decision:**
+
+$$p=0.1416>0.05\quad(\text{also }|z|=1.47<1.96)\ \Rightarrow\ \text{fail to reject }H_0$$
+
+**Effect of sample size:** the **same difference** (4.4 ms) is convincing with $n=64$ but not with $n=16$. A larger $n$ makes the standard error smaller, so $|z|$ gets larger and real differences become easier to detect (higher power). With a small sample, the difference may just be noise.
+
+$$\boxed{n=16:\ z=1.47,\ p=0.1416\Rightarrow\text{fail to reject }H_0}$$
+
+> ⚠️ Software gives $p=0.1425$ (unrounded $z=1.4667$). Same decision.
+
+**Verified by code ✅**
+
+---
+
+## Summary — Assignment Answers
+
+| Q | Topic | Final answer |
+|---|---|---|
+| 1 | True/False | (a) F  (b) F  (c) F  (d) F  (e) F |
+| 2 | Exponential | $\lambda=0.2$, mean 5 s; 0.0498; 0.3181; 0.0498 (memoryless); 23.03 s, 7.2/h; 0.8647 |
+| 3 | Normal | $z=1.80$, 0.0359; 0.6730; $L=238.15$ ms; 105–255 ms, ≈2,600 |
+| 4 | Uniform | $f=\frac18$, 6, 2.3094; 0.5625, 9.2; $s=0.2449$ |
+| 5 | CLT | $SE=15$; 0.0918; $n\ge324$; $SE=0.0162$, 0.0322 |
+| 6 | Hypotheses | (i) $\mu\lt 120$ left; (ii) $p\gt 0.02$ right; (iii) $\mu\ne15$ two-tailed |
+| 7 | $t$-test | $t=-2.40$, $df=24$; crit $-1.711$; $p=0.0123$; reject; at 1% fail to reject |
+| 8 | Proportion | $\hat p=0.952$, $z=1.86$; crit 1.645; $p=0.0314$; reject; at 1% fail to reject |
+| 9 | Errors | Type I false alarm, Type II missed attack; larger $\alpha$, smaller $\beta$, larger $n$; 1 and 0.6415 |
+| 10 | $z$-test | $z=2.93$, $p=0.0034$, reject; $n=16$: $z=1.47$, $p=0.1416$, fail to reject |
+
+---
+
+# PAST PAPER SOLUTIONS
+
+> 💡 Only questions on this lecture's topics are here (Uniform, Normal, sample mean / CLT). Left out because they belong to other lectures: Mid-2 Q4 (multinomial); Final Q1, Q2, Q3(b), Q4(a) (discrete distributions, Bayes' rule); Final Q4(b) and Q5 (conjugate priors, Bayesian updating); Final Q6–Q7 (linear algebra). **No past paper has asked hypothesis testing yet**, so the 5-step slide example (Section 23) is the model to follow.
+> Probabilities use the **standard normal table** (z rounded to 2 decimals).
+
+## Mid-2 Q1 — Uniform 🔴 [3 marks]
+
+> 📖 **Concept:** **Section 4** — Uniform distribution (width ÷ total width)
+
+**Full Question:** *"A data pipeline receives records with processing time uniformly distributed between 3 and 11 seconds. What is the probability that a randomly selected record takes between 5 and 9 seconds to process?"*
+
+> 🔗 Section 4: probability $=$ width of the interval ÷ total width.
+
+**Step 1 — Model:** $X\sim U(3,11)$, so $f(x)=\frac1{11-3}=\frac18$.
+
+**Step 2 — Probability (width $9-5$ ÷ total width $11-3$):**
+
+$$P(5\le X\le9)=\frac{9-5}{11-3}=\frac48=0.5$$
+
+$$\boxed{P(5\le X\le9)=0.5}$$
+
+**Verified by code ✅**
+
+---
+
+## Mid-2 Q2 — Normal 🔴 [4 marks]
+
+> 📖 **Concept:** **Section 9** — Z-scores and the standard normal table (standardise, then table)
+
+**Full Question:** *"A machine learning model takes X milliseconds to generate a response, where X ∼ N(μ = 350 ms, σ = 40 ms). Find (a) P(X < 430 ms)"*
+
+> 💡 The scan prints only part (a); no part (b) is shown.
+> 🔗 Section 9: standardise, then use the table.
+
+**Step 1 — Z-score ($Z=\frac{X-\mu}\sigma$):**
+
+$$Z=\frac{430-350}{40}=2.00$$
+
+**Step 2 — Standard normal table:**
+
+$$P(X<430)=P(Z<2.00)=\Phi(2.00)=0.9772$$
+
+$$\boxed{P(X<430)=0.9772}$$
+
+**Verified by code ✅**
+
+---
+
+## Mid-2 Q3 — Sample mean (CLT) 🔴 [5 + 2 marks]
+
+> 📖 **Concept:** **Section 11** — Central Limit Theorem (CLT) · **Section 12** — CLT in ML systems (sample mean) · **Section 9** — Z-scores and the standard normal table (table)
+
+**Full Question:** *"A hospital records patient waiting times with μ = 45 minutes and σ = 12 minutes. A random sample of n = 36 patients is taken."*
+
+> 💡 The paper has a typo: "interpreter" means **interpret**.
+> 🔗 Section 12 (page-load example): same steps.
+
+**Part (a) — [5 marks]**
+
+*"What is P(X̄ > 48)?"*
+
+**Step 1 — CLT ($\bar X\approx N(\mu,\frac{\sigma^2}n)$; $n=36\ge30$):**
+
+$$\bar X\approx N\!\Big(45,\ \tfrac{12^2}{36}\Big)$$
+
+**Step 2 — Standard error ($SE=\frac\sigma{\sqrt n}$):**
+
+$$SE=\frac{12}{\sqrt{36}}=\frac{12}6=2$$
+
+**Step 3 — Z-score ($Z=\frac{\bar X-\mu}{SE}$):**
+
+$$Z=\frac{48-45}{2}=1.50$$
+
+**Step 4 — Probability (complement rule):**
+
+$$P(\bar X>48)=P(Z>1.50)=1-\Phi(1.50)=1-0.9332=0.0668$$
+
+$$\boxed{P(\bar X>48)=0.0668}$$
+
+**Part (b) — [2 marks]**
+
+*"What does the value of P(X̄ > 48) actually tell us? In other words, how can we interpreter the result?"*
+
+If the true mean wait really is 45 minutes, then only about **6.7%** of random samples of 36 patients would have an **average** above 48 minutes (about 1 sample in 15). So a sample mean of 48 would be somewhat unusual, but it is above 5%, so it is not strong evidence that the true mean has risen.
+
+> ⚠️ It is a probability about the **sample average**, not about one patient. One patient waiting over 48 minutes is far more likely: $P(X>48)=P(Z>0.25)=0.40$.
+
+$$\boxed{\text{About 6.7\% of samples of 36 patients average over 48 min if }\mu=45}$$
+
+**Verified by code ✅**
+
+---
+
+## Final Q3(a) — Sample mean (CLT) 🔴 [5 marks]
+
+> 📖 **Concept:** **Section 12** — CLT in ML systems (sample mean) · **Section 11** — Central Limit Theorem (CLT) · **Section 9** — Z-scores and the standard normal table (table)
+
+**Full Question:** *"The daily electricity consumption of households in a city follows an unknown distribution with μ = 24 kWh and σ = 6 kWh. A random sample of n = 64 households is taken. What is the probability that the sample mean consumption X̄ is less than 23 kWh?"*
+
+> 💡 The question number is partly hidden by a scribble on the scan; it follows Q2 and comes before the laboratory question 3(b).
+> 🔗 Same method as Mid-2 Q3, but a **left** tail (negative $z$).
+
+**Step 1 — CLT ($n=64\ge30$, unknown distribution):**
+
+$$\bar X\approx N\!\Big(24,\ \tfrac{6^2}{64}\Big)$$
+
+**Step 2 — Standard error ($SE=\frac\sigma{\sqrt n}$):**
+
+$$SE=\frac{6}{\sqrt{64}}=\frac68=0.75$$
+
+**Step 3 — Z-score ($Z=\frac{\bar X-\mu}{SE}$), rounded to 2 decimals for the table:**
+
+$$Z=\frac{23-24}{0.75}=-1.33$$
+
+**Step 4 — Probability (symmetry: $P(Z<-z)=1-\Phi(z)$):**
+
+$$P(\bar X<23)=P(Z<-1.33)=1-\Phi(1.33)=1-0.9082=0.0918$$
+
+> ⚠️ Table convention ($z=-1.33$): $0.0918$. The unrounded $z=-1.3333$ gives $0.0912$. Write **0.0918** when the table is used.
+
+$$\boxed{P(\bar X<23)=0.0918}$$
+
+**Verified by code ✅**
+
+---
+
+## Summary — Past Paper Questions
+
+| Paper | Question | Topic | Marks | Result |
+|---|---|---|---|---|
+| Mid-2 Q1 | $U(3,11)$, $P(5\le X\le9)$ | Uniform | 3 | 0.5 |
+| Mid-2 Q2 | $N(350,40)$, $P(X\lt 430)$ | Normal / z-score | 4 | 0.9772 |
+| Mid-2 Q3 | $n=36$, $P(\bar X\gt 48)$ + meaning | CLT | 5 + 2 | 0.0668 |
+| Final Q3(a) | $n=64$, $P(\bar X\lt 23)$ | CLT | 5 | 0.0918 |
+
+---
+
+# GENERAL STRATEGIES
+
+## Strategy 1 — Uniform probability
+
+**When asked:** "uniformly distributed between $a$ and $b$ … probability between $c$ and $d$" · "mean / variance / percentile".
+
+**Steps to follow:**
+1. Write $X\sim U(a,b)$.
+2. $P(c\le X\le d)=\frac{d-c}{b-a}$ (stay inside $[a,b]$).
+3. Mean $\frac{a+b}2$, variance $\frac{(b-a)^2}{12}$, percentile $a+p(b-a)$.
+4. $U(-s,s)$: variance $\frac{s^2}3$, so $s=\sqrt{3\,\text{Var}}$.
+
+**Shortcut to remember:** probability = width of your interval ÷ total width. No table needed.
+
+**Maths:** **Section 4** (probability = width ÷ total width; mean, variance, percentile)
+
+**Worked in:** Q4(a), Q4(b), Q4(c)
+
+---
+
+## Strategy 2 — Normal probability (one value)
+
+**When asked:** "$X\sim N(\mu,\sigma)$. Find $P(X<x)$ / $P(X>x)$ / $P(a<X<b)$."
+
+**Steps to follow:**
+1. $Z=\frac{x-\mu}{\sigma}$ (use $\sigma$, not SE).
+2. Table gives $\Phi(z)$.
+3. "More than" → $1-\Phi(z)$; negative $z$ → $1-\Phi(|z|)$; between → $\Phi(b)-\Phi(a)$.
+
+**Shortcut to remember:** the table only gives "to the left of". Draw a quick bell and shade what is asked.
+
+**Maths:** **Section 8** (the Normal) · **Section 9** (z-score and table)
+
+**Worked in:** Q3(a), Q3(b), Q3(d)
+
+---
+
+## Strategy 3 — Sample-mean probability (CLT)
+
+**When asked:** "A random sample of $n$ … what is the probability that the sample mean $\bar X$ is more / less than …?" (distribution unknown).
+
+**Steps to follow:**
+1. Say why CLT applies: $n\ge30$, so $\bar X\approx N(\mu,\frac{\sigma^2}n)$.
+2. $SE=\frac{\sigma}{\sqrt n}$.
+3. $Z=\frac{\bar X-\mu}{SE}$; round to 2 decimals.
+4. Table; complement for "more than".
+5. Accuracy / proportion as a mean of 0/1 outcomes: $\sigma=\sqrt{p(1-p)}$, then the same steps.
+
+**Shortcut to remember:** "sample mean" or "average of $n$" → divide $\sigma$ by $\sqrt n$. "One record / one patient" → plain $\sigma$.
+
+**Maths:** **Section 10** (SE = σ/√n) · **Section 11** (CLT) · **Section 12** (sample-mean probability)
+
+**Worked in:** Q5(b), Q5(c), Q5(e)
+
+---
+
+## Strategy 4 — "What does this probability tell us?"
+
+**When asked:** "How can we interpret the result?" · "What does $P(\bar X>48)$ tell us?"
+
+**Steps to follow:**
+1. Say "if the true mean is $\mu$ …".
+2. Say what fraction of samples of size $n$ would give a mean that extreme.
+3. Compare with $5\%$: small → unusual (evidence against $\mu$); large → plausible.
+
+**Shortcut to remember:** it is a statement about **samples**, not about individuals.
+
+**Maths:** **Section 12** (what a sample-mean probability means) · **Section 19** (small probability = unusual)
+
+**Worked in:** Q10(c)
+
+---
+
+## Strategy 5 — Exponential (waiting time)
+
+**When asked:** "rate $\lambda$ per hour … probability the wait exceeds …" · "expected waiting time" · "95th-percentile wait" · "already waited …".
+
+**Steps to follow:**
+1. $X\sim\text{Exp}(\lambda)$ with matching units.
+2. $P(X>x)=e^{-\lambda x}$; $P(X\le x)=1-e^{-\lambda x}$.
+3. Mean $\frac1\lambda$; percentile $Q(p)=\frac{-\ln(1-p)}{\lambda}$.
+4. "Already waited $s$" → memoryless: drop $s$.
+5. "At least one event in $t$" → Poisson$(\lambda t)$: $1-e^{-\lambda t}$ (same as $P(X\le t)$).
+
+**Shortcut to remember:** Poisson counts events, Exponential times the gap. Same $\lambda$.
+
+**Maths:** **Section 5** (Exponential) · **Section 6** (memoryless) · **Section 7** (worked example, API latency)
+
+**Worked in:** Q2(a), Q2(b), Q2(c), Q2(e)
+
+---
+
+## Strategy 6 — Find a threshold or percentile
+
+**When asked:** "the 99th percentile" · "flag if above …" · "smallest value with only 1% above".
+
+**Steps to follow:**
+1. Convert the tail to a left area (1% above → 0.99).
+2. Read $z$ backwards (0.95 → 1.645, 0.99 → 2.326, 0.999 → 3.090).
+3. $x=\mu+z\sigma$ (Exponential: $\frac{-\ln(1-p)}{\lambda}$).
+4. Outlier rule $|z|>3$: not flagged is $\mu\pm3\sigma$; expected flagged $=N\times0.0026$.
+
+**Shortcut to remember:** the percentile is on the *left* area; the $z$ for 99% is positive.
+
+**Maths:** **Section 3** (quantile) · **Section 5** (Exponential percentile) · **Section 9** (table backwards)
+
+**Worked in:** Q2(d), Q3(c), Q4(b)
+
+---
+
+## Strategy 7 — Standard error and required sample size
+
+**When asked:** "How large must $n$ be so that the SE is at most …?"
+
+**Steps to follow:**
+1. $\frac{\sigma}{\sqrt n}\le\text{target}$.
+2. $\sqrt n\ge\frac{\sigma}{\text{target}}$, then square.
+
+**Shortcut to remember:** halve the SE → quadruple $n$. Doubling $n$ only divides SE by $\sqrt2$.
+
+**Maths:** **Section 10** (standard error and sample size)
+
+**Worked in:** Q5(a), Q5(d)
+
+---
+
+## Strategy 8 — Hypothesis test (5 steps)
+
+**When asked:** "Test the claim that …" · "at the 5% significance level, is there evidence that …?"
+
+**Steps to follow:**
+1. $H_0$ (with $=$) and $H_1$ (the tail from the sign); $\alpha$.
+2. Pick the statistic: $\sigma$ known → $z$; $\sigma$ unknown → $t$ ($df=n-1$); proportion → $z$.
+3. Compute it using $\mu_0$ (or $p_0$) from $H_0$.
+4. $p$-value (two-tailed: double) and compare with $\alpha$, or compare with the critical value.
+5. Conclude in plain words about the **original claim** (Section 22).
+
+$t$-table: give a $p$ **range** from the row $df=n-1$. Critical values: $\alpha=0.05$ → 1.645 (one tail), ±1.960 (two tails); $\alpha=0.01$ → 2.326, ±2.576.
+
+**Shortcut to remember:** *"p low, null must go."* Never write "accept $H_0$".
+
+**Maths:** **Section 17** (test statistic) · **Section 18** (critical region) · **Section 19** (p-value) · **Section 23** (5 steps)
+
+**Worked in:** Q7(b), Q7(c), Q7(d), Q8(b), Q8(c), Q8(d), Q10(a), Q10(b)
+
+---
+
+## Strategy 9 — Read a $p$-value into a decision
+
+**When asked:** "Given $t=\dots$, $p=\dots$ at $\alpha=0.05$, what is the decision?" · "match each scenario".
+
+**Steps to follow:**
+1. Compare $p$ with $\alpha$ (ignore the sign of the statistic).
+2. $p\le\alpha$ → reject $H_0$; $p>\alpha$ → fail to reject.
+3. State the meaning for the claim.
+
+**Shortcut to remember:** the sign of $t$ or $z$ only matters for *which tail* $H_1$ uses, not for the decision rule.
+
+**Maths:** **Section 19** (p ≤ α rule) · **Section 18** (smaller α, new critical value)
+
+**Worked in:** Q7(e)
+
+---
+
+## Strategy 10 — Type I / Type II error
+
+**When asked:** "Describe a Type I error / Type II error / power in this context."
+
+**Steps to follow:**
+1. Write $H_0$ in words (the "nothing is wrong" claim).
+2. Type I = reject a true $H_0$ (false alarm). Type II = miss a real effect.
+3. Power = $1-\beta$.
+4. Larger $\alpha$ → smaller $\beta$ (fixed $n$). Larger $n$ lowers both.
+5. $m$ tests at $\alpha$: expect $m\alpha$ false positives; $P(\ge1)=1-(1-\alpha)^m$.
+
+**Shortcut to remember:** a larger $n$ lowers $\beta$ without raising $\alpha$.
+
+**Maths:** **Section 20** (Type I, Type II, power) · **Section 21** (α, β and n)
+
+**Worked in:** Q9(a), Q9(b)
+
+---
+
+## Strategy 11 — Which distribution?
+
+**When asked:** "Which distribution models …?"
+
+**Steps to follow:**
+1. Flat range, every value equally likely → Uniform.
+2. Time between random events → Exponential.
+3. Measurement, error or **average** of many values → Normal (CLT).
+4. Count in a window → Poisson (Lecture 7).
+
+**Shortcut to remember:** count → discrete; measure → continuous.
+
+**Maths:** **Section 13** (which distribution?)
+
+**Worked in:** Q2(a), Q4(a)
+
+---
+
+## Strategy 12 — Write $H_0$ and $H_1$ and the wording 🔗
+
+**When asked:** "For each claim, write $H_0$ and $H_1$ and say whether the test is left-, right- or two-tailed." · "Write the conclusion for both outcomes."
+
+**Steps to follow:**
+1. Read the claim's symbol: $<$ → $H_1$, left; $>$ → $H_1$, right; $\ne$ or "has changed" → $H_1$, two-tailed.
+2. "At most" / "at least" / "is" contain equality, so the claim is $H_0$ (opposite side goes in $H_1$).
+3. Claim in $H_1$: reject → "support"; fail → "not sufficient sample evidence to support".
+4. Claim in $H_0$: reject → "sufficient evidence to warrant rejection"; fail → "not sufficient evidence to warrant rejection".
+
+**Shortcut to remember:** equality always goes in $H_0$. Never write "accept $H_0$".
+
+**Maths:** **Section 15** (tails) · **Section 16** (claim → H₀/H₁) · **Section 22** (wording)
+
+**Worked in:** Q6(a), Q6(b), Q7(a), Q8(a), Q10(a)
+
+---
+
+## Strategy 13 — Several tests at once 🔗
+
+**When asked:** "20 A/B tests, each at $\alpha=0.05$, no true effect. Expected false positives? Probability of at least one?"
+
+**Steps to follow:**
+1. Expected false positives $=m\alpha$.
+2. $P(\ge1)=1-(1-\alpha)^m$.
+3. Fix: test each at $\alpha/m$ (Bonferroni).
+
+**Shortcut to remember:** the "at least one" probability grows quickly with $m$ (20 tests → 0.6415).
+
+**Maths:** **Section 21** (many tests at once)
+
+**Worked in:** Q9(c)
+
+---
+
+## Strategy 14 — True / False traps 🔗
+
+**When asked:** "State whether each statement is True or False and justify."
+
+**Steps to follow:**
+1. PDF > 1 is fine; check the **area**.
+2. Exponential: old = new (memoryless).
+3. SE: $\frac1{\sqrt n}$, so 4× the sample for half the SE.
+4. $p$-value is about the data if $H_0$ is true, never "the chance $H_0$ is true".
+5. Smaller $\alpha$ → larger $\beta$.
+
+**Shortcut to remember:** all five of this assignment's statements were false. Look for the hidden twist before agreeing.
+
+**Maths:** **Section 2** (PDF) · **Section 6** (memoryless) · **Section 10** (SE) · **Section 19** (p-value) · **Section 21** (α, β)
+
+**Worked in:** Q1(a), Q1(b), Q1(c), Q1(d), Q1(e)
+
+---
+
+## Quick Decision Chart
+
+```
+What type of question is it?
+│
+├── "uniformly distributed between a and b" ─────────────→ Strategy 1
+├── "X ~ N(μ, σ) … find P(X < x)" ───────────────────────→ Strategy 2
+├── "random sample of n … sample mean X̄ …" ─────────────→ Strategy 3
+├── "what does this probability tell us / interpret" ────→ Strategy 4
+├── "rate λ … waiting time / already waited" ────────────→ Strategy 5
+├── "99th percentile / threshold / flag above" ──────────→ Strategy 6
+├── "how large must n be … SE at most" ──────────────────→ Strategy 7
+├── "test the claim … significance level" ───────────────→ Strategy 8
+├── "given p-value … decision / match" ──────────────────→ Strategy 9
+├── "Type I / Type II error / power" ────────────────────→ Strategy 10
+├── "which distribution models …" ───────────────────────→ Strategy 11
+├── "write H₀, H₁, tail / wording of conclusion" ────────→ Strategy 12
+├── "m independent tests … false positives" ─────────────→ Strategy 13
+└── "True or False, justify" ────────────────────────────→ Strategy 14
+```
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){
+var md=document.getElementById('md').textContent, maths=[];
+// 1. protect math (outside code fences)
+function protect(s){
+  return s.replace(/\$\$([\s\S]+?)\$\$/g,function(_,m){maths.push([m,true]);return '@@M'+(maths.length-1)+'@@'})
+          .replace(/\$([^\$\n]+?)\$/g,function(_,m){maths.push([m,false]);return '@@M'+(maths.length-1)+'@@'});
+}
+var parts=md.split(/(```[\s\S]*?```)/g).map(function(p,i){return i%2?p:protect(p)}).join('');
+var html=marked.parse(parts,{gfm:true,breaks:true});
+html=html.replace(/@@M(\d+)@@/g,function(_,i){var m=maths[+i];try{return katex.renderToString(m[0],{displayMode:m[1],throwOnError:false})}catch(e){return m[0]}});
+var doc=document.getElementById('doc');doc.innerHTML=html;
+doc.querySelectorAll('table').forEach(function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+
+
+// 2b. readability: mark Part / Step labels, concept lines
+// drop old '(HTML → Panel N)' pointer lines: the visual is already on the page
+doc.querySelectorAll('p').forEach(function(p){var x=p.textContent.trim();if(/^\(HTML\s*(\u2192|->)\s*Panel/.test(x)&&x.slice(-1)===')'&&x.length<170)p.remove()});
+doc.querySelectorAll('p').forEach(function(p){var s=p.firstElementChild;if(!s||s.tagName!=='STRONG'||p.firstChild!==s)return;var x=s.textContent;
+  if(/^Part \([a-z]\)\([ivx]+\)/.test(x))p.className='part-h sub';
+  else if(/^Part \(/.test(x)&&p.textContent.length<140)p.className='part-h';
+  else if(/^Step \d/.test(x))p.className='step-h';});
+doc.querySelectorAll('blockquote').forEach(function(b){if(b.textContent.trim().indexOf('📖')===0)b.className='concept'});
+// 2. headings, ids, contents
+var hs=[].slice.call(doc.querySelectorAll('h1,h2,h3')),side=document.getElementById('side'),links=[];
+function ht(h){var c=h.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
+var first=hs[0];side.innerHTML='<p class="t">'+(first?ht(first).replace(/&/g,'&amp;').replace(/</g,'&lt;'):'Notes')+'</p>';
+hs.forEach(function(h,i){h.id='h'+i;
+  var tag=h.tagName,txt=ht(h),inQ=/^Q\d+/.test(txt);
+  if(i===0)return;
+  if(tag==='H1'){h.classList.add('part');var g=document.createElement('div');g.className='g';g.textContent=txt;side.appendChild(g);return}
+  if(tag==='H3'&&!inQ)return;
+  var a=document.createElement('a');a.href='#h'+i;a.textContent=txt.length>64?txt.slice(0,62)+'…':txt;if(tag==='H3')a.className='q';
+  a.onclick=function(e){e.preventDefault();h.scrollIntoView();document.getElementById('side').classList.remove('open');try{history.replaceState(null,'','#h'+i)}catch(_){}};
+  side.appendChild(a);links.push([a,h]);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l[0].classList.toggle('on',l[1]===e.target)});var on=side.querySelector('a.on');if(on){var r=on.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)on.scrollIntoView({block:'center'})}}})},{rootMargin:'0px 0px -75% 0px'});
+links.forEach(function(l){io.observe(l[1])});
+
+// 2c. link 'Section N' mentions to the section heading
+var secId={};hs.forEach(function(h){if(h.tagName!=='H2')return;var m=/^(\d+)\.\s/.exec(ht(h));if(m)secId[m[1]]=h.id});
+(function(){var w=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var e=n.parentElement;if(!e||e.closest('h1,h2,h3,h4,code,pre,.katex,a'))return NodeFilter.FILTER_REJECT;return /Section \d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),nodes=[],n;
+ while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(n){var parts=n.nodeValue.split(/(Section \d{1,2})(?!\d)/),f=document.createDocumentFragment(),changed=false;
+  parts.forEach(function(s){var m=/^Section (\d{1,2})$/.exec(s);if(m&&secId[m[1]]){var a=document.createElement('a');a.className='xref';a.href='#'+secId[m[1]];a.textContent=s;a.onclick=function(e){e.preventDefault();document.getElementById(secId[m[1]]).scrollIntoView();try{history.replaceState(null,'','#'+secId[m[1]])}catch(_){}};f.appendChild(a);changed=true}else f.appendChild(document.createTextNode(s))});
+  if(changed)n.parentNode.replaceChild(f,n)})})();
+
+// 2d. 'Used in' strips: assignment parts, past papers and examples that rely on each section
+var pid=0,owner=null,qn=null,uses={},exs={},curSec=null,labs={};
+function oid(el){if(!el.id)el.id='u'+(pid++);return el.id}
+doc.querySelectorAll('h2,h3,p,blockquote.concept').forEach(function(e){var t=e.tagName;
+ if(t==='H3'){var m=/^Q(\d+)/.exec(ht(e));qn=m?m[1]:null;owner=m?{lab:'Q'+m[1],el:e,kind:'a'}:null;if(m)labs['Q'+m[1]]=e;return}
+ if(t==='H2'){var x=ht(e),n1=/^(\d+)\.\s/.exec(x);curSec=n1?n1[1]:null;var m2=/^((?:Final|Mid|CT|Makeup)[^\u2014]*?)\s+\u2014/.exec(x);owner=m2?{lab:m2[1].trim(),el:e,kind:'p'}:null;qn=null;return}
+ if(t==='P'){if(e.classList.contains('part-h')){var m3=/^Part (\([a-z]\)(?:\([ivx]+\))?)/.exec(e.textContent);if(m3&&qn){owner={lab:'Q'+qn+m3[1],el:e,kind:'a'};labs[owner.lab]=e}return}
+  var s=e.firstElementChild;if(curSec&&s&&s.tagName==='STRONG'&&e.firstChild===s&&/^Example/.test(s.textContent)){(exs[curSec]=exs[curSec]||[]).push(e)}return}
+ if(t==='BLOCKQUOTE'&&owner){var re=/Section (\d+)/g,mm,seen={};while(mm=re.exec(e.textContent)){var k=mm[1];if(seen[k])continue;seen[k]=1;var L=(uses[k]=uses[k]||[]);if(!L.some(function(o){return o.lab===owner.lab}))L.push(owner)}}
+});
+function go(id){var el=document.getElementById(id);if(!el)return;el.scrollIntoView();try{history.replaceState(null,'','#'+id)}catch(_){}}
+function chip(txt,el){var a=document.createElement('a');a.href='#'+oid(el);a.textContent=txt;a.onclick=function(ev){ev.preventDefault();go(el.id)};return a}
+function grp(d,k,items){if(!items.length)return;var s=document.createElement('span');s.className='k';s.textContent=k;d.appendChild(s);items.forEach(function(c){d.appendChild(c)})}
+Object.keys(secId).forEach(function(n){var h=document.getElementById(secId[n]),A=uses[n]||[],E=exs[n]||[];if(!A.length&&!E.length)return;
+ var d=document.createElement('div');d.className='uses';
+ grp(d,'Examples',E.map(function(p,i){return chip(E.length>1?'Example '+(i+1):'Worked example',p)}));
+ grp(d,'Assignment',A.filter(function(o){return o.kind==='a'}).map(function(o){return chip(o.lab,o.el)}));
+ grp(d,'Past papers',A.filter(function(o){return o.kind==='p'}).map(function(o){return chip(o.lab,o.el)}));
+ h.parentNode.insertBefore(d,h.nextSibling)});
+// 2d. 'Worked in' lines (strategies): Q7(c) etc. become links to that part
+doc.querySelectorAll('p').forEach(function(p){if(!/^Worked in/.test(p.textContent))return;
+ var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())ns.push(n);
+ ns.forEach(function(n){var parts=n.nodeValue.split(/(Q\d+(?:\([a-z]\))?(?:\([ivx]+\))?)/),f=document.createDocumentFragment();
+  parts.forEach(function(s){var el=labs[s];if(el&&/^Q/.test(s)){var a=document.createElement('a');a.className='xref';a.href='#'+oid(el);a.textContent=s;a.onclick=function(ev){ev.preventDefault();go(el.id)};f.appendChild(a)}else f.appendChild(document.createTextNode(s))});
+  n.parentNode.replaceChild(f,n)})});
+// 2e. section headings: small accent label above a bigger title
+function lead(h,re,label,cls){var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n=w.nextNode();if(!n)return;n.nodeValue=n.nodeValue.replace(re,'');var s=document.createElement('span');s.className='sn';s.textContent=label;h.insertBefore(s,h.firstChild);h.classList.add(cls)}
+hs.forEach(function(h,i){if(i===0||h.tagName==='H1')return;var x=ht(h),m;
+ if(h.tagName==='H2'){
+  if(m=/^(\d+)\.\s/.exec(x))lead(h,/^\d+\.\s+/,'Section '+m[1],'sec');
+  else if(m=/^Strategy (\d+)\s+\u2014\s*/.exec(x))lead(h,/^Strategy \d+\s+\u2014\s*/,'Strategy '+m[1],'sec');
+  else if(m=/^((?:Final|Mid|CT|Makeup)[^\u2014]*?)\s+\u2014\s*/.exec(x))lead(h,/^[^\u2014]*\u2014\s*/,'Past paper \u00b7 '+m[1].trim(),'sec')}
+ else if(h.tagName==='H3'&&(m=/^Q(\d+)\s+\u2014\s*/.exec(x)))lead(h,/^Q\d+\s+\u2014\s*/,'Assignment \u00b7 Q'+m[1],'qh')});
+var mb=document.getElementById('menu');mb.onclick=function(){var o=side.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+
+// 3. visuals
+function lg(z){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.5395239384953e-5],y=z,t=z+5.5;t-=(z+.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/z)}
+function bpdf(x,a,b){if(x<=0||x>=1)return 0;return Math.exp((a-1)*Math.log(x)+(b-1)*Math.log(1-x)+lg(a+b)-lg(a)-lg(b))}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
+function Phi(x){return .5*(1+erf(x/Math.SQRT2))}
+function zstar(p){var lo=0,hi=8;for(var i=0;i<60;i++){var m=(lo+hi)/2;(2*Phi(m)-1<p)?lo=m:hi=m}return (lo+hi)/2}
+var W=600,H=210,M=28,N=240;
+function curve(y,mx,cls,x0,x1){var d='';y.forEach(function(v,i){d+=(i?'L':'M')+(M+i/N*(W-2*M)).toFixed(1)+' '+(H-26-v/mx*(H-56)).toFixed(1)});return '<path class="'+cls+'" d="'+d+'"/>'}
+function X(x,x0,x1){return M+(x-x0)/(x1-x0)*(W-2*M)}
+function axis(x0,x1,ticks){var s='<line class="ax" x1="'+M+'" y1="'+(H-26)+'" x2="'+(W-M)+'" y2="'+(H-26)+'"/>';ticks.forEach(function(t){s+='<text x="'+X(t,x0,x1)+'" y="'+(H-10)+'" text-anchor="middle">'+t+'</text>'});return s}
+function vline(x,x0,x1,l,col,dy){var p=X(x,x0,x1);return '<line class="vl" x1="'+p+'" y1="24" x2="'+p+'" y2="'+(H-26)+'" stroke="'+col+'"/><text x="'+p+'" y="'+(20-(dy||0))+'" text-anchor="middle" style="fill:'+col+'">'+l+'</text>'}
+function legend(items){var s='';items.forEach(function(it,i){s+='<line x1="'+(M+4)+'" x2="'+(M+26)+'" y1="'+(16+i*15)+'" y2="'+(16+i*15)+'" class="'+it[1]+'" style="stroke-width:1.8"/><text class="lg" x="'+(M+32)+'" y="'+(20+i*15)+'">'+it[0]+'</text>'});return s}
+function grid(f,x0,x1){var a=[];for(var i=0;i<=N;i++)a.push(f(x0+(x1-x0)*i/N));return a}
+function svg(inner,h){return '<svg viewBox="0 0 '+W+' '+(h||H)+'" role="img">'+inner+'</svg>'}
+var f4=function(v){return isNaN(v)?'n/a':v.toFixed(4)};
+var cssv=function(n){return 'var(--'+n+')'};
+
+function panel(o){
+  var d=document.createElement('details');d.className='viz';d.open=true;
+  d.innerHTML='<summary><b>Interactive</b> · '+o.title+'</summary><div class="why"></div><div class="pr"></div><div class="ct"></div><div class="plot"></div><div class="out"></div><div class="read"></div>';
+  var wy=d.querySelector('.why'),rd=d.querySelector('.read'),pr=d.querySelector('.pr'),ct=d.querySelector('.ct'),pl=d.querySelector('.plot'),ou=d.querySelector('.out'),v={},ins={},vs={};
+  o.ctrls.forEach(function(c){v[c.k]=c.v;var l=document.createElement('label');l.innerHTML='<span class="n">'+c.n+'</span><input type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.v+'" aria-label="'+c.n+'"><b></b>';ct.appendChild(l);if(c.hidden)l.style.display='none';ins[c.k]=l.querySelector('input');vs[c.k]=l.querySelector('b');ins[c.k].oninput=function(){v[c.k]=+this.value;draw()}});
+  function draw(){o.ctrls.forEach(function(c){if(c.maxOf){var m=v[c.maxOf];ins[c.k].max=m;if(v[c.k]>m)v[c.k]=m;ins[c.k].value=v[c.k]}vs[c.k].textContent=v[c.k]});var r=o.draw(v);pl.innerHTML=r.svg||'';ou.innerHTML=r.out||'';rd.innerHTML=o.read?'<b>In words.</b> '+o.read(v):'';rd.style.display=o.read?'':'none'}
+  function set(p){for(var k in p){v[k]=p[k];ins[k].value=p[k]}draw()}
+  (o.presets||[]).forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){set(p[1])};pr.appendChild(b)});
+  (o.buttons||[]).forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){p[1](v,draw,ou)};pr.appendChild(b)});
+  wy.innerHTML=(o.what?'<p><b>What this shows.</b> '+o.what+'</p>':'')+(o.how?'<p><b>Try this.</b> '+o.how+'</p>':'');wy.style.display=(o.what||o.how)?'':'none';
+  o.ctrls.forEach(function(c){ins[c.k].max=c.max});draw();return d}
+
+var P={};
+// Bayes (sec 2)
+P.bayes=function(){return panel({title:'Bayes’ theorem with your own numbers (phishing example, HW Q2)',
+ what:"Bayes' theorem answers: <i>I just saw an urgent email, so how likely is it phishing?</i> The bar is every urgent email. The dark part is the urgent emails that really are phishing, so its share is the posterior P(phish | urgent).",
+ how:"Drag the sliders and watch the dark share change. <b>Rare phishing</b>: ‘urgent’ is far more common in phishing mail, but phishing is so rare that most urgent emails are still legit. <b>Weak signal</b>: if legit mail is urgent almost as often, seeing ‘urgent’ tells you little.",
+ read:function(v){var j1=v.a*v.p,j0=v.b*(1-v.p),N=1000;return 'Picture '+N+' emails: '+Math.round(N*v.p)+' are phishing and '+Math.round(N*j1)+' of those are urgent; '+Math.round(N*(1-v.p))+' are legit and '+Math.round(N*j0)+' of those are urgent. Among the '+Math.round(N*(j1+j0))+' urgent emails, '+Math.round(N*j1)+' are phishing, which is <b>'+(100*j1/(j1+j0)).toFixed(1)+'%</b>.'},
+
+ ctrls:[{k:'p',n:'P(phish)',min:.01,max:.99,step:.01,v:.2},{k:'a',n:'P(urgent | phish)',min:.01,max:.99,step:.01,v:.5},{k:'b',n:'P(urgent | legit)',min:.01,max:.99,step:.01,v:.04}],
+ presets:[['HW Q2 values',{p:.2,a:.5,b:.04}],['Rare phishing',{p:.02,a:.5,b:.04}],['Weak signal',{p:.2,a:.5,b:.45}]],
+ draw:function(v){var j1=v.a*v.p,j0=v.b*(1-v.p),ev=j1+j0,post=j1/ev,w=540;
+  var s='<rect x="30" y="20" width="'+(w*post)+'" height="30" fill="'+cssv('fg')+'"/><rect x="'+(30+w*post)+'" y="20" width="'+(w*(1-post))+'" height="30" fill="'+cssv('line')+'"/>'+
+   '<text x="30" y="68">phish and urgent: '+j1.toFixed(4)+'</text><text x="570" y="68" text-anchor="end">legit and urgent: '+j0.toFixed(4)+'</text><text x="30" y="90">Among all urgent emails, the dark share is the posterior.</text>';
+  return {svg:svg(s,100),out:'<b>P(phish, urgent)</b> = P(urgent | phish) × P(phish) = '+v.a.toFixed(2)+' × '+v.p.toFixed(2)+' = <b>'+j1.toFixed(4)+'</b>\n<b>P(legit, urgent)</b> = P(urgent | legit) × P(legit) = '+v.b.toFixed(2)+' × '+(1-v.p).toFixed(2)+' = <b>'+j0.toFixed(4)+'</b>\n<b>P(urgent)</b> = '+j1.toFixed(4)+' + '+j0.toFixed(4)+' = <b>'+ev.toFixed(4)+'</b>\n<b>P(phish | urgent)</b> = '+j1.toFixed(4)+' ÷ '+ev.toFixed(4)+' = <b>'+post.toFixed(4)+'</b>'}}})};
+// Beta shapes (sec 5)
+P.beta=function(){return panel({title:'Beta(α, β) shapes',
+ what:"A Beta curve is a belief about an unknown probability θ (for example a click rate) between 0 and 1. The height of the curve shows how plausible each value of θ is. Think of α as successes already seen and β as failures already seen.",
+ how:"Raise α: the peak moves right. Raise β: it moves left. Raise both together: the curve narrows, a stronger belief. Uniform (1,1) means “no idea”: every θ equally plausible.",
+ read:function(v){var s=v.a+v.b,m=v.a/s;return 'The average belief is θ ≈ <b>'+(100*m).toFixed(1)+'%</b>. Since α+β = '+s+', this prior is worth about '+s+' imaginary trials, so it is a <b>'+(s<5?'weak':s<20?'moderate':'strong')+'</b> belief.'},
+
+ ctrls:[{k:'a',n:'α',min:.5,max:30,step:.5,v:2},{k:'b',n:'β',min:.5,max:30,step:.5,v:5}],
+ presets:[['Uniform (1,1)',{a:1,b:1}],['Jeffreys (½,½)',{a:.5,b:.5}],['Beta(2,18)',{a:2,b:18}],['Beta(5,5)',{a:5,b:5}],['Beta(2,1)',{a:2,b:1}],['Beta(20,20)',{a:20,b:20}]],
+ draw:function(v){var y=grid(function(x){return bpdf(Math.min(Math.max(x,1e-4),1-1e-4),v.a,v.b)},0,1),mx=Math.min(Math.max.apply(null,y),12),mean=v.a/(v.a+v.b),mode=(v.a>1&&v.b>1)?(v.a-1)/(v.a+v.b-2):NaN,sd=Math.sqrt(v.a*v.b/((v.a+v.b)*(v.a+v.b)*(v.a+v.b+1)));
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(y.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(mean,0,1,'mean',cssv('acc'))),out:'mean α/(α+β) = <b>'+f4(mean)+'</b>   mode (α−1)/(α+β−2) = <b>'+f4(mode)+'</b>   SD = <b>'+f4(sd)+'</b>   prior “sample size” α+β = <b>'+(v.a+v.b)+'</b>'}}})};
+// Beta-binomial (sec 6)
+P.bb=function(){return panel({title:'Beta–Binomial update: prior → posterior',
+ what:"Start with a prior belief Beta(α, β) (light curve). Observe k successes in n trials. The belief updates to the posterior (dark curve). The update is just addition: successes go onto α, failures onto β.",
+ how:"Press a preset, then slide n and k. With few trials the posterior stays near the prior. With many trials the data takes over and the curve narrows around k/n.",
+ read:function(v){var w=(v.a+v.b)/(v.a+v.b+v.n);return 'New α = '+v.a+' + '+v.k+' = <b>'+(v.a+v.k)+'</b>, new β = '+v.b+' + '+(v.n-v.k)+' = <b>'+(v.b+v.n-v.k)+'</b>. The prior carries <b>'+(100*w).toFixed(0)+'%</b> of the weight and the data ('+v.n+' trials) carries <b>'+(100*(1-w)).toFixed(0)+'%</b>.'},
+
+ ctrls:[{k:'a',n:'prior α',min:1,max:50,v:2},{k:'b',n:'prior β',min:1,max:400,v:18},{k:'n',n:'trials n',min:0,max:1000,v:200},{k:'k',n:'successes k',min:0,max:200,v:34,maxOf:'n'}],
+ presets:[['CTR: Beta(2,18), 34/200',{a:2,b:18,n:200,k:34}],['Crash: Beta(2,38), 30/500',{a:2,b:38,n:500,k:30}],['Day 1: Beta(3,7), 9/50',{a:3,b:7,n:50,k:9}]],
+ draw:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),mean=A/(A+B),mode=A>1&&B>1?(A-1)/(A+B-2):NaN,sd=Math.sqrt(A*B/((A+B)*(A+B)*(A+B+1)));
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(pr,mx,'c-prior')+curve(po,mx,'c-post')+vline(mean,0,1,'post. mean',cssv('acc'))+legend([['prior','c-prior'],['posterior','c-post']])),out:'posterior = Beta(α+k, β+n−k) = Beta(<b>'+A+', '+B+'</b>)   mean = <b>'+f4(mean)+'</b>   mode = <b>'+f4(mode)+'</b>   SD = <b>'+f4(sd)+'</b>   prior weight = (α+β)/(α+β+n) = <b>'+f4((v.a+v.b)/(v.a+v.b+v.n))+'</b>'}}})};
+// Sensitivity (sec 9)
+P.sens=function(){return panel({title:'Prior sensitivity: three priors, same data (slide 19)',
+ what:"Three people start with different priors (uniform, a firm 50-50, a pessimist) and then see the same data. The curves show where each ends up. If they end close together, the prior did not matter much.",
+ how:"Start with n = 5 (little data): the three posteriors disagree. Slide n upward: they squeeze together, because more data outweighs any prior.",
+ read:function(v){var m=[[1,1],[10,10],[1,5]].map(function(q){return (q[0]+v.k)/(q[0]+q[1]+v.n)}),sp=Math.max.apply(null,m)-Math.min.apply(null,m);return 'Posterior means: <b>'+m.map(f4).join(', ')+'</b>, spread <b>'+f4(sp)+'</b>. '+(sp<.05?'The three beliefs nearly agree: the data has overpowered the prior.':'They still disagree: with this little data the prior matters.')},
+
+ ctrls:[{k:'n',n:'trials n',min:1,max:1000,v:5},{k:'k',n:'successes k',min:0,max:5,v:4,maxOf:'n'}],
+ presets:[['n = 5, k = 4',{n:5,k:4}],['n = 1000, k = 800',{n:1000,k:800}],['n = 50, k = 40',{n:50,k:40}]],
+ draw:function(v){var pri=[[1,1,'c-a','Uniform Beta(1,1)'],[10,10,'c-c','Beta(10,10)'],[1,5,'c-b','Beta(1,5)']],ys=pri.map(function(p){return grid(function(x){return bpdf(x,p[0]+v.k,p[1]+v.n-v.k)},0,1)}),mx=Math.max.apply(null,ys.map(function(y){return Math.max.apply(null,y)}));
+  var s=axis(0,1,[0,.25,.5,.75,1]);ys.forEach(function(y,i){s+=curve(y,mx,pri[i][2])});s+=vline(v.k/v.n,0,1,'MLE',cssv('mute'));s+=legend(pri.map(function(p){return [p[3],p[2]]}));
+  return {svg:svg(s),out:'MLE k/n = <b>'+f4(v.k/v.n)+'</b>\n'+pri.map(function(p){var A=p[0]+v.k,B=p[1]+v.n-v.k;return 'posterior mean with '+p[3]+' = ('+p[0]+'+'+v.k+')/('+p[0]+'+'+p[1]+'+'+v.n+') = <b>'+f4(A/(A+B))+'</b>'}).join('\n')}}})};
+// Dirichlet (sec 11)
+P.dir=function(){return panel({title:'Dirichlet–Multinomial: prior mean, data share, posterior mean',
+ what:"Dirichlet–Multinomial is the Beta–Binomial idea for more than two outcomes (here three). For each outcome there are three bars: the prior mean (what you believed), the data share (what you saw) and the posterior mean (the blend of the two).",
+ how:"Raise the counts n: the posterior bar moves toward the data bar. Raise the prior α values: it stays nearer the prior bar. The rule is the same as before: add each count to its own α.",
+ read:function(v){var A=v.a1+v.a2+v.a3,T=v.n1+v.n2+v.n3;return 'Posterior mean of outcome i = (α<sub>i</sub> + n<sub>i</sub>) / (α₀ + n₀) with α₀ = '+A+' and n₀ = '+T+'. The data supplies <b>'+(100*T/(A+T||1)).toFixed(0)+'%</b> of the blend and the prior <b>'+(100*A/(A+T||1)).toFixed(0)+'%</b>.'},
+
+ ctrls:[{k:'a1',n:'prior α₁',min:1,max:20,v:2},{k:'a2',n:'prior α₂',min:1,max:20,v:3},{k:'a3',n:'prior α₃',min:1,max:20,v:5},{k:'n1',n:'count n₁',min:0,max:200,v:30},{k:'n2',n:'count n₂',min:0,max:200,v:45},{k:'n3',n:'count n₃',min:0,max:200,v:25}],
+ presets:[['Buy / Cart / Ignore',{a1:2,a2:3,a3:5,n1:30,n2:45,n3:25}],['News app (Q6)',{a1:5,a2:3,a3:2,n1:40,n2:35,n3:25}],['Music (Final Q5b)',{a1:4,a2:3,a3:3,n1:56,n2:34,n3:20}]],
+ draw:function(v){var a=[v.a1,v.a2,v.a3],n=[v.n1,v.n2,v.n3],A=a[0]+a[1]+a[2],T=n[0]+n[1]+n[2]||1,pm=a.map(function(x){return x/A}),ob=n.map(function(x){return x/T}),po=a.map(function(x,i){return (x+n[i])/(A+T)}),rows=[pm,ob,po],cl=['var(--line)','var(--acc)','var(--fg)'],s='';
+  for(var j=0;j<3;j++)for(var i=0;i<3;i++){var x=60+i*170+j*46,h=rows[j][i]*140;s+='<rect x="'+x+'" y="'+(160-h)+'" width="40" height="'+h+'" fill="'+cl[j]+'"/><text x="'+(x+20)+'" y="'+(155-h)+'" text-anchor="middle">'+rows[j][i].toFixed(3)+'</text>'}
+  for(i=0;i<3;i++)s+='<text x="'+(60+i*170+69)+'" y="180" text-anchor="middle">category '+(i+1)+'</text>';
+  s+='<rect x="440" y="10" width="9" height="9" fill="var(--line)"/><text x="454" y="18">prior mean α/α₀</text><rect x="440" y="26" width="9" height="9" fill="var(--acc)"/><text x="454" y="34">data share n/n₀</text><rect x="440" y="42" width="9" height="9" fill="var(--fg)"/><text x="454" y="50">posterior mean</text>';
+  return {svg:svg(s,190),out:'posterior = Dir('+a.map(function(x,i){return x+n[i]}).join(', ')+')   posterior mean = (α_i + n_i)/(α₀ + n₀) = <b>('+po.map(f4).join(', ')+')</b>   α₀ = '+A+', n₀ = '+T}}})};
+// MLE vs MAP (sec 12)
+P.mlemap=function(){return panel({title:'MLE vs MAP: the prior pulls the peak',
+ what:"Three curves: the prior (belief before the data), the likelihood (how well each θ explains the data) and the posterior (belief after). <b>MLE</b> is the peak of the likelihood alone. <b>MAP</b> is the peak of the posterior, so it is pulled from the MLE toward the prior.",
+ how:"Raise the prior α = β: MAP is pulled toward 0.5. Then raise n while keeping k/n the same: MAP and MLE come together, because the data outweighs the prior.",
+ read:function(v){var A=v.a+v.k,B=v.a+v.n-v.k,mle=v.k/v.n,mp=(A-1)/(A+B-2),d=mp-mle;return 'MLE = <b>'+f4(mle)+'</b>, MAP = <b>'+f4(mp)+'</b>. The prior moved the peak by <b>'+f4(Math.abs(d))+'</b>'+(Math.abs(d)<.005?': with this much data the prior barely matters.':(d>0?' upward':' downward')+', toward 0.5.')},
+
+ ctrls:[{k:'a',n:'prior α = β',min:1,max:100,v:3},{k:'n',n:'trials n',min:1,max:1000,v:10},{k:'k',n:'successes k',min:0,max:10,v:3,maxOf:'n'}],
+ presets:[['Coin: Beta(3,3), 3/10',{a:3,n:10,k:3}],['Quiz: Beta(5,5), 4/15',{a:5,n:15,k:4}],['Quiz ×10: 40/150',{a:5,n:150,k:40}]],
+ draw:function(v){var A=v.a+v.k,B=v.a+v.n-v.k,nm=function(y){var q=Math.max.apply(null,y);return y.map(function(t){return t/q})},
+  L=nm(grid(function(x){return x<=0||x>=1?0:Math.exp(v.k*Math.log(x)+(v.n-v.k)*Math.log(1-x))},0,1)),Pr=nm(grid(function(x){return bpdf(x,v.a,v.a)},0,1)),Po=nm(grid(function(x){return bpdf(x,A,B)},0,1)),mle=v.k/v.n,map=(A>1&&B>1)?(A-1)/(A+B-2):NaN;
+  var s=axis(0,1,[0,.25,.5,.75,1])+curve(Pr,1,'c-prior')+curve(L,1,'c-lik')+curve(Po,1,'c-post')+vline(mle,0,1,'MLE',cssv('acc'))+(isNaN(map)?'':vline(map,0,1,'MAP',cssv('fg'),-0))+legend([['prior','c-prior'],['likelihood','c-lik'],['posterior','c-post']]);
+  return {svg:svg(s),out:'MLE = k/n = '+v.k+'/'+v.n+' = <b>'+f4(mle)+'</b>\nMAP = (α+k−1)/(2α+n−2) = '+(A-1)+'/'+(A+B-2)+' = <b>'+f4(map)+'</b>\nposterior mean = '+A+'/'+(A+B)+' = <b>'+f4(A/(A+B))+'</b>   (prior mean 0.5000)'}}})};
+
+// Conjugate pairs (sec 4)
+P.conj=function(){
+ var Wm=140,Hm=70,F='var(--fg)',A='var(--acc)';
+ function bars(vals,col){var mx=Math.max.apply(null,vals),bw=Wm/vals.length,s='';vals.forEach(function(y,i){var h=y/mx*(Hm-8);s+='<rect x="'+(i*bw+1)+'" y="'+(Hm-h)+'" width="'+(bw-2)+'" height="'+h+'" fill="'+col+'"/>'});return s}
+ function curve1(f,x0,x1,col){var N=60,ys=[],i,mx=0,d='';for(i=0;i<=N;i++){var y=f(x0+(x1-x0)*i/N);ys.push(y);if(y>mx)mx=y}ys.forEach(function(y,i){d+=(i?'L':'M')+(i/N*Wm).toFixed(1)+' '+(Hm-y/mx*(Hm-8)).toFixed(1)});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2"/>'}
+ function frame(inner){return '<svg viewBox="0 0 '+Wm+' '+Hm+'" role="img"><line x1="0" x2="'+Wm+'" y1="'+(Hm-.5)+'" y2="'+(Hm-.5)+'" stroke="var(--line)"/>'+inner+'</svg>'}
+ var C=[1,1,1,1,1,1,1,1,1,1,1];
+ function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+ var bin=[],poi=[];for(var k=0;k<=10;k++)bin.push(fact(10)/(fact(k)*fact(10-k))*Math.pow(.3,k)*Math.pow(.7,10-k));
+ for(var j=0;j<=9;j++)poi.push(Math.exp(-3)*Math.pow(3,j)/fact(j));
+ var tri='<svg viewBox="0 0 '+Wm+' '+Hm+'" role="img"><polygon points="70,6 14,64 126,64" fill="none" stroke="var(--mute)"/><circle cx="82" cy="46" r="24" fill="'+A+'" fill-opacity=".12"/><circle cx="82" cy="46" r="15" fill="'+A+'" fill-opacity=".22"/><circle cx="82" cy="46" r="7" fill="'+A+'" fill-opacity=".4"/></svg>';
+ var cards=[
+  ['Binomial','yes/no counts: k successes in n tries (clicks, heads)',frame(bars(bin,F)),'Beta',frame(curve1(function(x){return x*Math.pow(1-x,4)},0,1,A)),'add successes to \u03b1, failures to \u03b2'],
+  ['Multinomial','counts over 3 or more outcomes (buy / cart / ignore)',frame(bars([.5,.3,.2],F)),'Dirichlet',tri,'add each count to its own \u03b1<sub>i</sub>'],
+  ['Gaussian','measurements (height, latency); we want the unknown mean \u03bc',frame(curve1(function(x){return Math.exp(-x*x/2)},-3,3,F)),'Gaussian',frame(curve1(function(x){return Math.exp(-(x-.6)*(x-.6)/1.2)},-3,3,A)),'new mean blends prior mean and data mean'],
+  ['Poisson','how many events in a fixed time (crashes per day)',frame(bars(poi,F)),'Gamma',frame(curve1(function(x){return x*x*Math.exp(-x)},0,9,A)),'add total count to \u03b1, time observed to \u03b2'],
+  ['Exponential','waiting time until the next event',frame(curve1(function(x){return Math.exp(-x)},0,4,F)),'Gamma',frame(curve1(function(x){return x*x*Math.exp(-x)},0,9,A)),'add number of waits to \u03b1, total wait to \u03b2']];
+ return panel({title:'Conjugate pairs: each likelihood and the prior that matches it',
+  what:'Each card is one kind of data. The top picture is the shape of that likelihood (what the data looks like). Below it is the conjugate prior that pairs with it. After you add the data, the belief stays the same kind of curve, so the update is just adding numbers.',
+  how:'Look at the data type first (yes/no counts, many categories, measurements, event counts, waiting times). Then press the <b>Hide priors</b> button and name each match from memory, then press <b>Show priors</b> to check. Notice that Poisson and Exponential share Gamma.',
+  read:function(v){return v.hide?'Priors are covered. Say each one from the data type alone, then press <b>Show priors</b>.':'You only memorise likelihood \u2192 prior. The posterior is always the same family as the prior: Binomial \u2192 Beta, Multinomial \u2192 Dirichlet, Gaussian \u2192 Gaussian (for the mean), Poisson \u2192 Gamma, Exponential \u2192 Gamma.'},
+  ctrls:[{k:'hide',n:'cover the priors',min:0,max:1,v:0,hidden:true}],
+  presets:[['Show priors',{hide:0}],['Hide priors (test yourself)',{hide:1}]],
+  draw:function(v){var h='<div class="cg">';cards.forEach(function(c){h+='<div class="cc"><b>'+c[0]+'</b><div class="cd">'+c[1]+'</div>'+c[2]+'<div class="ar">\u2193 conjugate prior</div>'+(v.hide?'<div class="pn q">?</div>':'<div class="pn">'+c[3]+'</div>'+c[4]+'<div class="up">'+c[5]+'</div>')+'</div>'});return {svg:h+'</div>',out:''}}})};
+// Coverage (sec 19)
+P.cover=function(){var last=[];return panel({title:'What “95% confidence” means: 40 samples, 40 intervals',
+ what:"Each line is a confidence interval from a fresh sample of the same population, whose true mean is μ = 50 (the vertical line). A good method should catch μ in about as many samples as the confidence level says. Grey lines caught it, orange lines missed it.",
+ how:"Press <b>Draw 40 new samples</b> a few times: the number of misses changes but stays small. Press <b>Run 5000 trials</b> for the long-run rate. Lower the confidence % and more lines turn orange.",
+ read:function(v){var z=zstar(v.lv/100),me=z*10/Math.sqrt(v.n);return 'Each interval is x̄ ± '+me.toFixed(2)+'. A bigger n makes every line shorter, but the miss rate stays near '+(100-v.lv)+'%. One interval either contains μ or it does not: the '+v.lv+'% describes the <b>method</b> over many samples.'},
+
+ ctrls:[{k:'n',n:'sample size n',min:5,max:200,v:25},{k:'lv',n:'confidence %',min:80,max:99,v:95}],
+ buttons:[['Draw 40 new samples',function(v,draw){last=[];draw()}],['Run 5000 trials',function(v,draw,ou){var z=zstar(v.lv/100),se=10/Math.sqrt(v.n),hit=0;for(var t=0;t<5000;t++){var m=0;for(var i=0;i<v.n;i++)m+=Math.random()*0+gauss();m=m/v.n*10;if(Math.abs(m)<=z*se)hit++}ou.innerHTML+='\n5000 trials: <b>'+(hit/50).toFixed(1)+'%</b> of intervals contained the true mean (nominal '+v.lv+'%).'}]],
+ draw:function(v){var z=zstar(v.lv/100),se=10/Math.sqrt(v.n),mu=50,x0=mu-3.4*se,x1=mu+3.4*se,s='',hit=0,rows=40;
+  if(last.length!==rows||last.n!==v.n){last=[];for(var r=0;r<rows;r++){var m=0;for(var i=0;i<v.n;i++)m+=gauss();last.push(m/v.n*10+mu)}last.n=v.n}
+  s+='<line class="vl" x1="'+X(mu,x0,x1)+'" y1="6" x2="'+X(mu,x0,x1)+'" y2="'+(rows*5+18)+'" stroke="var(--fg)"/><text x="'+X(mu,x0,x1)+'" y="'+(rows*5+32)+'" text-anchor="middle" style="fill:var(--fg)">true mean μ = 50</text>';
+  last.forEach(function(m,r){var lo=m-z*se,hi=m+z*se,ok=lo<=mu&&mu<=hi;if(ok)hit++;var y=12+r*5,c=ok?'var(--mute)':'var(--acc)';s+='<line x1="'+X(lo,x0,x1)+'" x2="'+X(hi,x0,x1)+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+(ok?1.4:2.2)+'"/>'});
+  return {svg:svg(s,rows*5+40),out:'z* = <b>'+z.toFixed(3)+'</b>   margin of error = z*·σ/√n = '+z.toFixed(3)+' × 10/√'+v.n+' = <b>'+(z*se).toFixed(3)+'</b>\n<b>'+hit+' of '+rows+'</b> intervals contain μ (orange = missed). Expect about '+(rows*v.lv/100).toFixed(1)+'. The 95% describes the method over many samples, not one interval.'}}})};
+function gauss(){var u=1-Math.random(),w=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w)}
+// z* tails (sec 20)
+P.ztail=function(){return panel({title:'Where z* comes from: the middle area under the standard normal',
+ what:"z* is how many standard errors you go on each side of the sample mean to catch the middle part of the bell curve. The shaded area is the confidence level. The two unshaded tails share what is left.",
+ how:"Drag the slider (or press 90 / 95 / 99%). The shaded area grows and the cut-offs ±z* move outward. Higher confidence needs a bigger z*, which makes the interval wider.",
+ read:function(v){var z=zstar(v.lv/100);return 'To capture the middle <b>'+v.lv+'%</b> you go <b>'+z.toFixed(3)+'</b> standard errors each side, so the interval is x̄ ± '+z.toFixed(3)+' · σ/√n. Each tail leaves out '+((100-v.lv)/2).toFixed(2)+'%.'},
+
+ ctrls:[{k:'lv',n:'confidence %',min:50,max:99.9,step:.1,v:95}],
+ presets:[['90%',{lv:90}],['95%',{lv:95}],['99%',{lv:99}]],
+ draw:function(v){var z=zstar(v.lv/100),x0=-4,x1=4,y=grid(function(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)},x0,x1),mx=.42,d='M'+X(-z,x0,x1)+' '+(H-26);
+  for(var i=0;i<=N;i++){var x=x0+(x1-x0)*i/N;if(x>=-z&&x<=z)d+='L'+X(x,x0,x1).toFixed(1)+' '+(H-26-y[i]/mx*(H-56)).toFixed(1)}d+='L'+X(z,x0,x1)+' '+(H-26)+'Z';
+  var t=(100-v.lv)/2;
+  return {svg:svg(axis(x0,x1,[-3,-2,-1,0,1,2,3])+'<path class="fill" d="'+d+'"/>'+curve(y,mx,'c-post')+vline(-z,x0,x1,'−z*',cssv('acc'))+vline(z,x0,x1,'+z*',cssv('acc'))),out:'middle area = <b>'+v.lv+'%</b>   each tail = (100−'+v.lv+')/2 = <b>'+t.toFixed(2)+'%</b>   z* = <b>'+z.toFixed(3)+'</b>   (90% → 1.645, 95% → 1.960, 99% → 2.576)'}}})};
+// CI width (sec 21)
+P.ciw=function(){return panel({title:'Interval width: σ, n and confidence level',
+ what:"The interval is x̄ ± ME, where the margin of error is ME = z* · σ/√n. The bar shows the interval around a sample mean of 420 (the orange dot). Half of the bar is the margin of error.",
+ how:"Change one slider at a time. A bigger σ widens the interval. A bigger n narrows it, but only like 1/√n. A higher confidence level widens it. <b>Quadruple n</b> halves the width.",
+ read:function(v){var z=zstar(v.lv/100),me=z*v.s/Math.sqrt(v.n);return 'The interval runs from <b>'+(420-me).toFixed(1)+'</b> to <b>'+(420+me).toFixed(1)+'</b>, a width of <b>'+(2*me).toFixed(1)+'</b>. Four times as many observations ('+(v.n*4)+') would halve it.'},
+
+ ctrls:[{k:'s',n:'σ',min:1,max:100,v:60},{k:'n',n:'sample size n',min:1,max:600,v:36},{k:'lv',n:'confidence %',min:80,max:99,v:95}],
+ presets:[['Latency σ=60, n=36',{s:60,n:36,lv:95}],['Coding time σ=12, n=36',{s:12,n:36,lv:95}],['Quadruple n',{s:60,n:144,lv:95}]],
+ draw:function(v){var xb=420,z=zstar(v.lv/100),se=v.s/Math.sqrt(v.n),me=z*se,lo=xb-me,hi=xb+me,span=60*1.4,c=W/2,sc=function(t){return c+(t-xb)/span*(W/2-40)};
+  var s='<line class="ax" x1="'+M+'" x2="'+(W-M)+'" y1="60" y2="60"/><line x1="'+sc(lo)+'" x2="'+sc(hi)+'" y1="60" y2="60" stroke="var(--fg)" stroke-width="4"/><line x1="'+sc(lo)+'" x2="'+sc(lo)+'" y1="48" y2="72" stroke="var(--fg)" stroke-width="3"/><line x1="'+sc(hi)+'" x2="'+sc(hi)+'" y1="48" y2="72" stroke="var(--fg)" stroke-width="3"/><circle cx="'+c+'" cy="60" r="4" fill="var(--acc)"/><text x="'+c+'" y="92" text-anchor="middle">x̄ = 420 (fixed scale)</text><text x="'+sc(lo)+'" y="40" text-anchor="middle">'+lo.toFixed(1)+'</text><text x="'+sc(hi)+'" y="40" text-anchor="middle">'+hi.toFixed(1)+'</text>';
+  return {svg:svg(s,104),out:'SE = σ/√n = '+v.s+'/√'+v.n+' = <b>'+se.toFixed(3)+'</b>   z* = <b>'+z.toFixed(3)+'</b>   ME = z*·SE = <b>'+me.toFixed(3)+'</b>   width = 2·ME = <b>'+(2*me).toFixed(3)+'</b>\nHalve the width: quadruple n. Smaller σ or lower confidence also narrows it.'}}})};
+
+// ---- Lecture 10 visuals ----
+function betaQ(A,B,ps){var G=4000,c=new Array(G+1),s=0,i;c[0]=0;for(i=0;i<G;i++){s+=bpdf((i+.5)/G,A,B)/G;c[i+1]=s}
+  return ps.map(function(p){var t=p*s,j=0;while(j<G&&c[j+1]<t)j++;var fr=(t-c[j])/((c[j+1]-c[j])||1);return (j+fr)/G})}
+function lcurve(f,x0,x1,y0,y1,cls){var d='',i,x,y;for(i=0;i<=N;i++){x=x0+(x1-x0)*i/N;y=Math.max(y0,Math.min(y1,f(x)));d+=(i?'L':'M')+X(x,x0,x1).toFixed(1)+' '+(H-26-(y-y0)/(y1-y0)*(H-56)).toFixed(1)}return '<path class="'+cls+'" d="'+d+'"/>'}
+function SY(y,y0,y1){return H-26-(y-y0)/(y1-y0)*(H-56)}
+var f2=function(v){return v.toFixed(2)},f3=function(v){return v.toFixed(3)};
+// Credible interval (sec 3)
+P.cri=function(){return panel({title:'Credible interval from a Beta posterior',
+ what:"The light dashed curve is the prior, the dark curve is the posterior after the data. The shaded middle part holds the chosen % of the posterior probability; the two unshaded tails share the rest equally. The shaded range is the credible interval.",
+ how:"Press a preset, then lower the level from 95% to 90%: the shading shrinks, so the interval is narrower. Raise n (and k): the posterior narrows and so does the interval. Change the prior α, β and watch the interval shift.",
+ read:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,q=betaQ(A,B,[(1-v.lv/100)/2,(1+v.lv/100)/2]);return 'Given the data and the prior, there is a <b>'+v.lv+'%</b> probability that θ lies between <b>'+f3(q[0])+'</b> and <b>'+f3(q[1])+'</b>. The remaining '+(100-v.lv)+'% is split equally: '+((100-v.lv)/2).toFixed(1)+'% below and '+((100-v.lv)/2).toFixed(1)+'% above.'},
+ ctrls:[{k:'a',n:'prior α',min:1,max:30,v:6},{k:'b',n:'prior β',min:1,max:30,v:4},{k:'n',n:'trials n',min:0,max:200,v:40},{k:'k',n:'successes k',min:0,max:200,v:28,maxOf:'n'},{k:'lv',n:'level %',min:50,max:99,v:95}],
+ presets:[['Drug: Beta(6,4), 28/40',{a:6,b:4,n:40,k:28,lv:95}],['Coin: Beta(2,2), 13/20',{a:2,b:2,n:20,k:13,lv:95}],['HW Q2: Beta(4,6), 30/50',{a:4,b:6,n:50,k:30,lv:95}],['HW Q2(e): same, 90%',{a:4,b:6,n:50,k:30,lv:90}]],
+ draw:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,q=betaQ(A,B,[(1-v.lv/100)/2,(1+v.lv/100)/2]),lo=q[0],hi=q[1],pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.min(Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),16),d='M'+X(lo,0,1)+' '+(H-26),i,x;
+  for(i=0;i<=N;i++){x=i/N;if(x>=lo&&x<=hi)d+='L'+X(x,0,1).toFixed(1)+' '+(H-26-Math.min(po[i],mx)/mx*(H-56)).toFixed(1)}d+='L'+X(hi,0,1)+' '+(H-26)+'Z';
+  var mean=A/(A+B),mode=A>1&&B>1?(A-1)/(A+B-2):NaN;
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+'<path class="fill" d="'+d+'"/>'+curve(pr.map(function(t){return Math.min(t,mx)}),mx,'c-prior')+curve(po.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(lo,0,1,f3(lo),cssv('acc'))+vline(hi,0,1,f3(hi),cssv('acc'))+legend([['prior','c-prior'],['posterior','c-post']])),
+   out:'posterior = Beta(α+k, β+n−k) = Beta('+v.a+'+'+v.k+', '+v.b+'+'+(v.n-v.k)+') = Beta(<b>'+A+', '+B+'</b>)\nmean = '+A+'/'+(A+B)+' = <b>'+f4(mean)+'</b>   MAP = '+(A-1)+'/'+(A+B-2)+' = <b>'+f4(mode)+'</b>   MLE = k/n = <b>'+(v.n?f4(v.k/v.n):'n/a')+'</b>\n'+v.lv+'% credible interval = [ppf('+((1-v.lv/100)/2).toFixed(3)+'), ppf('+((1+v.lv/100)/2).toFixed(3)+')] = [<b>'+f3(lo)+'</b>, <b>'+f3(hi)+'</b>]   width = <b>'+f3(hi-lo)+'</b>'}}})};
+// Prior washes out (sec 7)
+P.wash=function(){return panel({title:'The prior washes out as n grows',
+ what:"The posterior mean is a blend of the prior mean and the data proportion k/n. The dashed curve is the prior, the dark curve the posterior. The orange line is the MLE (k/n) and the dark line is the posterior mean. The gap between the two lines is the prior’s pull.",
+ how:"Press <b>HW Q3(a)</b>, then <b>HW Q3(d)</b>: n grows 10 times and the gap shrinks about 8 times. Then drag n to 2000 and the two lines sit on top of each other. Make the prior stronger (bigger α, β) and the gap returns for small n.",
+ read:function(v){var k=Math.round(v.ph*v.n),pm=(v.a+k)/(v.a+v.b+v.n);return 'With '+v.n+' trials the data carry <b>'+(100*v.n/(v.a+v.b+v.n)).toFixed(0)+'%</b> of the weight and the prior '+(100*(v.a+v.b)/(v.a+v.b+v.n)).toFixed(0)+'%. The posterior mean is <b>'+f4(pm)+'</b>, only <b>'+f4(Math.abs(k/v.n-pm))+'</b> away from the MLE '+f4(k/v.n)+'.'},
+ ctrls:[{k:'a',n:'prior α',min:1,max:30,v:6},{k:'b',n:'prior β',min:1,max:30,v:4},{k:'ph',n:'data proportion',min:.1,max:.9,step:.01,v:.72},{k:'n',n:'trials n',min:10,max:2000,v:50}],
+ presets:[['HW Q3(a): Beta(6,4), 36/50',{a:6,b:4,ph:.72,n:50}],['HW Q3(d): 360/500',{a:6,b:4,ph:.72,n:500}],['Slide 20: Beta(10,10), 13/20',{a:10,b:10,ph:.65,n:20}],['Slide 20: 130/200',{a:10,b:10,ph:.65,n:200}]],
+ draw:function(v){var k=Math.round(v.ph*v.n),A=v.a+k,B=v.b+v.n-k,pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.min(Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),30),mean=A/(A+B),mle=k/v.n,q=betaQ(A,B,[.025,.975]);
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(pr.map(function(t){return Math.min(t,mx)}),mx,'c-prior')+curve(po.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(mle,0,1,'MLE',cssv('acc'),0)+vline(mean,0,1,'post. mean',cssv('fg'),12)+legend([['prior','c-prior'],['posterior','c-post']])),
+   out:'k = round('+v.ph+' × '+v.n+') = <b>'+k+'</b>   posterior = Beta('+v.a+'+'+k+', '+v.b+'+'+(v.n-k)+') = Beta(<b>'+A+', '+B+'</b>)\nposterior mean = '+A+'/'+(A+B)+' = <b>'+f4(mean)+'</b>   MLE = '+k+'/'+v.n+' = <b>'+f4(mle)+'</b>   gap = <b>'+f4(Math.abs(mle-mean))+'</b>\n95% credible interval = [<b>'+f3(q[0])+'</b>, <b>'+f3(q[1])+'</b>]   width = <b>'+f3(q[1]-q[0])+'</b>'}}})};
+// Normal log-likelihood (sec 9)
+var LLD=[{n:'Slide data',x:[1.6,3.4,3.85,4.05,4.2,6.3,7.45,7.6],s2:2.25},{n:'HW Q6: 2, 4, 6',x:[2,4,6],s2:1},{n:'HW Q7 scores (σ² = 29)',x:[62,70,75,68,80,72,77,76],s2:29}];
+P.ll=function(){return panel({title:'Normal log-likelihood ℓ(μ): the peak is at the sample mean',
+ what:"Each μ is scored by how probable the data are if the Normal curve were centred there. The curve is the log-likelihood ℓ(μ); the dot is your chosen μ; the orange line marks the sample mean x̄. The higher the curve, the better μ is supported.",
+ how:"Press a preset to load a data set, then drag μ. The dot climbs as μ approaches x̄ and falls on both sides: the penalty Σ(xᵢ−μ)²/(2σ²) is smallest at x̄. Try μ = 3 and μ = 4 on the <b>HW Q6</b> data.",
+ read:function(v){var D=LLD[v.d],n=D.x.length,xb=D.x.reduce(function(a,b){return a+b})/n,ss=D.x.reduce(function(a,b){return a+(b-v.m)*(b-v.m)},0),l=-n/2*Math.log(2*Math.PI*D.s2)-ss/(2*D.s2);return 'At μ = '+v.m+' the data score <b>ℓ = '+f4(l)+'</b>. The best value is μ = x̄ = '+f4(xb)+'; moving μ away from it only adds to the penalty Σ(xᵢ−μ)².'},
+ ctrls:[{k:'d',n:'data set',min:0,max:2,v:0,hidden:true},{k:'m',n:'μ',min:0,max:100,step:.1,v:3}],
+ presets:[['Slide data, μ = 3',{d:0,m:3}],['Slide data, μ = x̄',{d:0,m:4.8}],['HW Q6, μ = 3',{d:1,m:3}],['HW Q6, μ = 4',{d:1,m:4}],['HW Q7 scores, μ = 72.5',{d:2,m:72.5}]],
+ draw:function(v){var D=LLD[v.d],n=D.x.length,xb=D.x.reduce(function(a,b){return a+b})/n,s=Math.sqrt(D.s2),half=Math.max(3.5*s,2.5),x0=xb-half,x1=xb+half,c0=-n/2*Math.log(2*Math.PI*D.s2),
+   L=function(m){return c0-D.x.reduce(function(a,b){return a+(b-m)*(b-m)},0)/(2*D.s2)},top=L(xb),y1=top+Math.abs(top)*.08+.5,y0=Math.min(L(x0),L(x1))-.5,ss=D.x.reduce(function(a,b){return a+(b-v.m)*(b-v.m)},0),l=c0-ss/(2*D.s2),mm=Math.max(x0,Math.min(x1,v.m)),tk=[],t;
+   for(t=0;t<=4;t++)tk.push(+(x0+(x1-x0)*t/4).toFixed(1));
+   return {svg:svg(axis(x0,x1,tk)+lcurve(L,x0,x1,y0,y1,'c-post')+vline(xb,x0,x1,'x̄ = '+f2(xb),cssv('acc'))+'<circle cx="'+X(mm,x0,x1)+'" cy="'+SY(Math.max(y0,l),y0,y1)+'" r="5" fill="var(--fg)"/>'),
+   out:D.n+': n = '+n+', σ² = '+D.s2+'\nconstant = −(n/2)·log(2πσ²) = −('+n+'/2)·log(2π×'+D.s2+') = <b>'+f4(c0)+'</b>\nΣ(xᵢ−μ)² = <b>'+f4(ss)+'</b>   penalty = '+f4(ss)+'/(2×'+D.s2+') = <b>'+f4(ss/(2*D.s2))+'</b>\nℓ(μ) = '+f4(c0)+' − '+f4(ss/(2*D.s2))+' = <b>'+f4(l)+'</b>   (maximum at x̄: ℓ = <b>'+f4(L(xb))+'</b>)'}}})};
+// Exponential log-likelihood (sec 14)
+var EXD=[{n:'Helpdesk A (HW Q8)',x:[3,8,5,2,12]},{n:'Helpdesk B (HW Q8e)',x:[1,3,2,2]},{n:'Server times (slide 23)',x:[2,1.5,3,.5,3]}];
+P.expll=function(){return panel({title:'Exponential log-likelihood ℓ(λ) = n·log λ − λ·Σx',
+ what:"Each rate λ is scored by how probable the waiting times are. The curve is ℓ(λ); the dot is your chosen λ; the orange line marks λ̂ = n/Σx = 1/x̄, where the curve peaks. Left of the peak the rate is too slow for the data, right of it too fast.",
+ how:"Press <b>Helpdesk A</b>, then set λ to 0.10, 0.17 and 0.25 (HW Q8(d)): the middle value gives the largest ℓ. Switch to B: the peak moves right, because tickets arrive faster.",
+ read:function(v){var D=EXD[v.d],n=D.x.length,sx=D.x.reduce(function(a,b){return a+b}),lh=n/sx,l=n*Math.log(v.l)-v.l*sx;return 'At λ = '+v.l+' the log-likelihood is <b>'+f4(l)+'</b>. The peak is at λ̂ = '+n+'/'+sx+' = <b>'+f4(lh)+'</b> tickets per unit time, a mean waiting time of <b>'+f2(1/lh)+'</b>.'},
+ ctrls:[{k:'d',n:'data set',min:0,max:2,v:0,hidden:true},{k:'l',n:'λ',min:.02,max:1.2,step:.01,v:.1}],
+ presets:[['Helpdesk A, λ = 0.10',{d:0,l:.1}],['Helpdesk A, λ = 0.17',{d:0,l:.17}],['Helpdesk A, λ = 0.25',{d:0,l:.25}],['Helpdesk B, λ = 0.50',{d:1,l:.5}],['Server, λ = 0.50',{d:2,l:.5}]],
+ draw:function(v){var D=EXD[v.d],n=D.x.length,sx=D.x.reduce(function(a,b){return a+b}),lh=n/sx,x0=.02,x1=1.2,L=function(l){return n*Math.log(l)-l*sx},top=L(lh),y1=top+1,y0=Math.min(L(x0),L(x1))-.5,l=L(v.l);
+   return {svg:svg(axis(x0,x1,[.2,.4,.6,.8,1])+lcurve(L,x0,x1,y0,y1,'c-post')+vline(lh,x0,x1,'best λ = '+f3(lh),cssv('acc'))+'<circle cx="'+X(v.l,x0,x1)+'" cy="'+SY(Math.max(y0,l),y0,y1)+'" r="5" fill="var(--fg)"/>'),
+   out:D.n+': n = '+n+', Σx = '+D.x.join('+')+' = <b>'+sx+'</b>\nℓ(λ) = n·log λ − λ·Σx = '+n+' × '+f4(Math.log(v.l))+' − '+v.l+' × '+sx+' = '+f4(n*Math.log(v.l))+' − '+f4(v.l*sx)+' = <b>'+f4(l)+'</b>\nλ̂ = n/Σx = '+n+'/'+sx+' = <b>'+f4(lh)+'</b>   ℓ(λ̂) = <b>'+f4(top)+'</b>   second derivative −n/λ̂² = <b>'+f2(-n/(lh*lh))+'</b> (negative: a maximum)'}}})};
+// Bias of the MLE variance (sec 13)
+P.bias=function(){return panel({title:'Why the MLE variance is biased low',
+ what:"Three bars: the true variance σ², the average of the MLE σ̂² (divide by n) and the average of s² (divide by n−1). The MLE bar is always shorter by the factor (n−1)/n; the s² bar always matches the truth.",
+ how:"Press <b>n = 2</b>: the MLE bar is only half of σ². Press <b>n = 100</b>: it is almost full. Then press <b>Simulate</b> to draw 20000 random samples and see the averages land on the formula values.",
+ read:function(v){return 'With n = '+v.n+', σ̂² averages <b>'+f4((v.n-1)/v.n*v.s)+'</b> against a true '+v.s+', which is '+(100*(1-(v.n-1)/v.n)).toFixed(1)+'% too low. Dividing by n−1 instead gives an average of exactly '+v.s+'.'},
+ ctrls:[{k:'s',n:'true σ²',min:1,max:100,v:4},{k:'n',n:'sample size n',min:2,max:100,v:2}],
+ presets:[['Slide 19: n = 2',{s:4,n:2}],['n = 10',{s:4,n:10}],['n = 100',{s:4,n:100}],['HW Q7(d): σ² = 36, n = 8',{s:36,n:8}]],
+ buttons:[['Simulate 20000 samples',function(v,draw,ou){var T=20000,a=0,b=0,t,i,xs,m,ss,sd=Math.sqrt(v.s);for(t=0;t<T;t++){xs=[];m=0;for(i=0;i<v.n;i++){var g=sd*gauss();xs.push(g);m+=g}m/=v.n;ss=0;for(i=0;i<v.n;i++)ss+=(xs[i]-m)*(xs[i]-m);a+=ss/v.n;b+=ss/(v.n-1)}ou.innerHTML+='\nsimulation ('+T+' samples): average σ̂² = <b>'+f2(a/T)+'</b>, average s² = <b>'+f2(b/T)+'</b>'}]],
+ draw:function(v){var e1=(v.n-1)/v.n*v.s,mxv=v.s*1.1,w=380,rows=[['true σ²',v.s,'var(--mute)'],['E[σ̂²] (÷ n)',e1,'var(--acc)'],['E[s²] (÷ n−1)',v.s,'var(--fg)']],s='';
+   rows.forEach(function(r,i){var y=14+i*34;s+='<text x="150" y="'+(y+14)+'" text-anchor="end">'+r[0]+'</text><rect x="160" y="'+y+'" width="'+(r[1]/mxv*w)+'" height="20" fill="'+r[2]+'"/><text x="'+(166+r[1]/mxv*w)+'" y="'+(y+14)+'">'+f2(r[1])+'</text>'});
+   return {svg:svg(s,120),out:'E[σ̂²] = (n−1)/n × σ² = '+(v.n-1)+'/'+v.n+' × '+v.s+' = <b>'+f4(e1)+'</b>   shortfall = σ² − E[σ̂²] = <b>'+f4(v.s-e1)+'</b>\nE[s²] = n/(n−1) × E[σ̂²] = '+v.n+'/'+(v.n-1)+' × '+f4(e1)+' = <b>'+f4(v.n/(v.n-1)*e1)+'</b>'}}})};
+
+// ===== Lecture 8 visuals: area, z-score, CLT, test, power =====
+function phi(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function zq(p){return p>=.5?zstar(2*p-1):-zstar(1-2*p)}
+function tpdf(x,v){return Math.exp(lg((v+1)/2)-lg(v/2))/Math.sqrt(v*Math.PI)*Math.pow(1+x*x/v,-(v+1)/2)}
+function tcdf(x,v){if(x===0)return .5;var a=Math.min(Math.abs(x),80),n=600,h=a/n,s=tpdf(0,v)+tpdf(a,v);for(var i=1;i<n;i++)s+=tpdf(i*h,v)*(i%2?4:2);var I=s*h/3;return x>0?.5+I:.5-I}
+function tq(p,v){var lo=-60,hi=60;for(var i=0;i<45;i++){var m=(lo+hi)/2;tcdf(m,v)<p?lo=m:hi=m}return (lo+hi)/2}
+function mul32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function yy(v,mx){return H-26-v/mx*(H-56)}
+var ST_A='fill:var(--acc);fill-opacity:.30',ST_S='fill:var(--mute);fill-opacity:.25';
+function shade(f,x0,x1,a,b,mx,st){if(!(b>a))return '';var d='M'+X(a,x0,x1).toFixed(1)+' '+(H-26),n=100;for(var i=0;i<=n;i++){var x=a+(b-a)*i/n;d+='L'+X(x,x0,x1).toFixed(1)+' '+yy(f(x),mx).toFixed(1)}return '<path d="'+d+'L'+X(b,x0,x1).toFixed(1)+' '+(H-26)+'Z" style="'+st+';stroke:none"/>'}
+function r2(z){return Math.round(z*100)/100}
+function sg(z){return (z<0?'\u2212':'')+Math.abs(z).toFixed(2)}
+
+// 1. area = probability, quantile (sec 3)
+var AD=[
+ {nm:'Uniform U(3, 11)',pdf:function(x){return x>=3&&x<=11?.125:0},cdf:function(x){return Math.max(0,Math.min(1,(x-3)/8))},mx:.17},
+ {nm:'Exponential, \u03BB = 0.5',pdf:function(x){return x>=0?.5*Math.exp(-.5*x):0},cdf:function(x){return x<=0?0:1-Math.exp(-.5*x)},mx:.58},
+ {nm:'Normal N(6, 2\u00B2)',pdf:function(x){return phi((x-6)/2)/2},cdf:function(x){return Phi((x-6)/2)},mx:.24}];
+P.area=function(){return panel({title:'Probability is the area under the curve',
+ what:"Pick a distribution and an interval from lo to hi. The shaded area between them is the probability that X lands in that interval. The whole area under a curve is always 1. The dashed line marks the percentile you choose with the last slider.",
+ how:"Press the three presets, then drag lo and hi. Make the interval wider and the area grows. Make lo equal hi and the area is 0: one exact value has no probability. Move the percentile slider to see where 90% of the area is on its left.",
+ read:function(v){var o=ar(v);return 'The shaded area is <b>'+f4(o.p)+'</b>, so about <b>'+(o.p*100).toFixed(1)+'%</b> of values fall between '+o.lo+' and '+o.hi+'. The <b>'+v.pc+'th percentile</b> is <b>x = '+o.xp.toFixed(3)+'</b>: '+v.pc+'% of the area lies to its left.'},
+ ctrls:[{k:'d',n:'dist',min:0,max:2,step:1,v:0,hidden:true},{k:'lo',n:'lo',min:0,max:12,step:.1,v:5},{k:'hi',n:'hi',min:0,max:12,step:.1,v:9},{k:'pc',n:'percentile %',min:1,max:99,step:1,v:90}],
+ presets:[['Uniform U(3,11)',{d:0,lo:5,hi:9}],['Exponential \u03BB=0.5',{d:1,lo:1,hi:4}],['Normal N(6,2)',{d:2,lo:5,hi:9}]],
+ draw:function(v){var o=ar(v),D=AD[v.d],x0=0,x1=12,mx=D.mx,s='',cv;
+  if(v.d===0)cv='<path class="c-post" d="M'+X(0,x0,x1)+' '+yy(0,mx)+'L'+X(3,x0,x1)+' '+yy(0,mx)+'L'+X(3,x0,x1)+' '+yy(.125,mx)+'L'+X(11,x0,x1)+' '+yy(.125,mx)+'L'+X(11,x0,x1)+' '+yy(0,mx)+'L'+X(12,x0,x1)+' '+yy(0,mx)+'"/>';
+  else cv=curve(grid(D.pdf,x0,x1),mx,'c-post');
+  s=axis(x0,x1,[0,2,4,6,8,10,12])+shade(D.pdf,x0,x1,o.lo,o.hi,mx,ST_A)+cv+vline(o.xp,x0,x1,'x'+v.pc+'%',cssv('acc'));
+  return {svg:svg(s),out:o.line+'\n'+o.ql}}})};
+function ar(v){var D=AD[v.d],lo=Math.min(v.lo,v.hi),hi=Math.max(v.lo,v.hi),p=D.cdf(hi)-D.cdf(lo),pp=v.pc/100,line,ql,xp;
+ if(v.d===0){var a=Math.max(lo,3),b=Math.min(hi,11);p=b>a?(b-a)/8:0;line='U(3,11): P = (hi \u2212 lo) \u00F7 (b \u2212 a) = ('+b.toFixed(1)+' \u2212 '+a.toFixed(1)+') \u00F7 (11 \u2212 3) = <b>'+f4(p)+'</b>';xp=3+8*pp;ql='percentile: x = a + p(b \u2212 a) = 3 + '+pp.toFixed(2)+' \u00D7 8 = <b>'+xp.toFixed(3)+'</b>'}
+ else if(v.d===1){line='Exp(0.5): P = e^(\u2212\u03BB\u00B7lo) \u2212 e^(\u2212\u03BB\u00B7hi) = e^(\u2212'+(.5*lo).toFixed(2)+') \u2212 e^(\u2212'+(.5*hi).toFixed(2)+') = '+f4(Math.exp(-.5*lo))+' \u2212 '+f4(Math.exp(-.5*hi))+' = <b>'+f4(p)+'</b>';xp=-Math.log(1-pp)/.5;ql='percentile: x = \u2212ln(1 \u2212 p) \u00F7 \u03BB = \u2212ln('+(1-pp).toFixed(2)+') \u00F7 0.5 = <b>'+xp.toFixed(3)+'</b>'}
+ else{var z1=r2((lo-6)/2),z2=r2((hi-6)/2);p=Phi(z2)-Phi(z1);line='N(6,2\u00B2): z\u2081 = (lo \u2212 6)\u00F72 = '+sg(z1)+', z\u2082 = (hi \u2212 6)\u00F72 = '+sg(z2)+'; P = \u03A6('+sg(z2)+') \u2212 \u03A6('+sg(z1)+') = '+f4(Phi(z2))+' \u2212 '+f4(Phi(z1))+' = <b>'+f4(p)+'</b>';var zz=zq(pp);xp=6+2*zz;ql='percentile: z = '+zz.toFixed(3)+', x = \u03BC + z\u03C3 = 6 + '+zz.toFixed(3)+' \u00D7 2 = <b>'+xp.toFixed(3)+'</b>'}
+ return {lo:lo,hi:hi,p:p,xp:xp,line:line,ql:ql}}
+
+// 2. normal and z-score (sec 9)
+P.zscore=function(){return panel({title:'z-score: how many standard deviations from the mean',
+ what:"The bell curve is a Normal distribution with mean \u03BC and standard deviation \u03C3. The grey area is everything to the left of your value x. The z-score tells you how far x is from the mean, measured in standard deviations. The table gives the grey area for that z.",
+ how:"Press a preset (they are the Mid-2 Q2, Assignment Q3(a) and slide C15 numbers). Then drag x past the mean: z changes sign and the grey area passes 0.5. Make \u03C3 larger and the same x gets a smaller z.",
+ read:function(v){var z=r2((v.x-v.mu)/v.sd),a=Phi(z);return 'x = '+v.x+' is <b>'+Math.abs(z).toFixed(2)+'</b> standard deviations '+(z<0?'below':z>0?'above':'at')+' the mean. So <b>'+(a*100).toFixed(2)+'%</b> of values are below it and <b>'+((1-a)*100).toFixed(2)+'%</b> are above it.'},
+ ctrls:[{k:'mu',n:'mean \u03BC',min:0,max:400,step:1,v:350},{k:'sd',n:'st. dev. \u03C3',min:5,max:60,step:1,v:40},{k:'x',n:'value x',min:0,max:500,step:1,v:430}],
+ presets:[['Mid-2 Q2: N(350,40), x=430',{mu:350,sd:40,x:430}],['Assignment Q3(a): N(180,25), x=225',{mu:180,sd:25,x:225}],['Slide C15: N(70,5), x=82',{mu:70,sd:5,x:82}]],
+ draw:function(v){var x0=v.mu-4*v.sd,x1=v.mu+4*v.sd,f=function(t){return phi((t-v.mu)/v.sd)/v.sd},mx=1.2/(v.sd*Math.sqrt(2*Math.PI)),xv=Math.max(x0,Math.min(x1,v.x)),tk=[];
+  for(var k=-3;k<=3;k++)tk.push(v.mu+k*v.sd);
+  var z=(v.x-v.mu)/v.sd,zr=r2(z),a=Phi(zr);
+  return {svg:svg(axis(x0,x1,tk)+shade(f,x0,x1,x0,xv,mx,ST_S)+curve(grid(f,x0,x1),mx,'c-post')+vline(xv,x0,x1,'x = '+v.x,cssv('acc'))),
+  out:'z = (x \u2212 \u03BC) \u00F7 \u03C3 = ('+v.x+' \u2212 '+v.mu+') \u00F7 '+v.sd+' = '+z.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+' \u2248 <b>'+sg(zr)+'</b> (table uses 2 decimals)\nP(X < x) = \u03A6('+sg(zr)+') = <b>'+f4(a)+'</b>     P(X > x) = 1 \u2212 '+f4(a)+' = <b>'+f4(1-a)+'</b>'}}})};
+
+// 3. standard error and CLT (sec 12)
+P.clt=function(){return panel({title:'Sample means become bell-shaped (CLT) and tighten (SE = \u03C3/\u221An)',
+ what:"The raw data here are strongly right-skewed (mean 100, standard deviation 100). We take 2000 samples of size n and plot each sample's average as a bar. The orange curve is the Normal curve the CLT predicts: mean \u03BC and spread SE = \u03C3/\u221An.",
+ how:"Start at n = 1: the bars are the skewed data itself and the curve does not fit. Press n = 5, 30 and 100. The bars turn into a bell, move onto the curve and get narrower. Notice that n = 30 is already close.",
+ read:function(v){var se=100/Math.sqrt(v.n);return 'Each bar is an average of <b>'+v.n+'</b> values. Averages cluster around 100 with spread <b>SE = 100/\u221A'+v.n+' = '+se.toFixed(2)+'</b>. '+(v.n<30?'With n below 30 and skewed data the Normal curve is only a rough fit.':'With n \u2265 30 the histogram follows the Normal curve, so we may use z and the table for the sample mean.')},
+ ctrls:[{k:'n',n:'sample size n',min:1,max:100,step:1,v:36}],
+ presets:[['n = 1',{n:1}],['n = 5',{n:5}],['n = 30',{n:30}],['n = 100',{n:100}]],
+ draw:function(v){var T=2000,B=80,w=5,r=mul32(2024),cnt=[],i,j,m,s1=0,s2=0,se=100/Math.sqrt(v.n);for(i=0;i<B;i++)cnt.push(0);
+  for(i=0;i<T;i++){m=0;for(j=0;j<v.n;j++)m+=-100*Math.log(1-r());m/=v.n;s1+=m;s2+=m*m;var b=Math.floor(m/w);if(b<B)cnt[b]++}
+  var mean=s1/T,sd=Math.sqrt(s2/T-mean*mean),f=function(x){return phi((x-100)/se)/se},mx=0,d;
+  for(i=0;i<B;i++){d=cnt[i]/(T*w);if(d>mx)mx=d}mx=Math.max(mx,f(100))*1.12;
+  var bars='',bw=(W-2*M)/B;for(i=0;i<B;i++){d=cnt[i]/(T*w);if(d>0)bars+='<rect x="'+(M+i*bw+.3).toFixed(1)+'" y="'+yy(d,mx).toFixed(1)+'" width="'+(bw-.6).toFixed(1)+'" height="'+(H-26-yy(d,mx)).toFixed(1)+'" style="fill:var(--mute);fill-opacity:.45"/>'}
+  return {svg:svg(axis(0,400,[0,100,200,300,400])+bars+curve(grid(f,0,400),mx,'c-b')+vline(100,0,400,'\u03BC = 100',cssv('mute'))),
+  out:'SE = \u03C3 \u00F7 \u221An = 100 \u00F7 \u221A'+v.n+' = <b>'+se.toFixed(2)+'</b>\nsimulated: mean of the 2000 averages = '+mean.toFixed(1)+', their spread = <b>'+sd.toFixed(2)+'</b> (close to the SE)'}}})};
+
+// 4. test statistic, critical region, p-value (sec 19)
+P.htest=function(){return panel({title:'Test statistic, critical region and p-value',
+ what:"The curve is the distribution of the test statistic if H\u2080 is true (z-curve, or t-curve if \u03C3 is unknown). The grey tails are the critical region: they hold total area \u03B1. The vertical orange line is your computed statistic. The orange area beyond it is the p-value.",
+ how:"Press a preset (slide examples and Assignment Q7, Q8, Q10). Then drag the statistic toward 0 and watch the p-value grow past \u03B1: the decision flips from reject to fail to reject. The statistic is inside the grey region exactly when p \u2264 \u03B1.",
+ read:function(v){var o=hyp(v);return 'The statistic '+sg(v.s)+' gives p = <b>'+f4(o.p)+'</b>, '+(o.p<=v.al?'which is at most \u03B1 = '+v.al+'. So the data would be rare if H\u2080 were true: <b>reject H\u2080</b>.':'which is bigger than \u03B1 = '+v.al+'. Data like this are not rare under H\u2080: <b>fail to reject H\u2080</b>.')},
+ ctrls:[{k:'tail',n:'tail',min:0,max:2,step:1,v:0,hidden:true},{k:'dist',n:'dist',min:0,max:1,step:1,v:1,hidden:true},{k:'s',n:'statistic',min:-4,max:4,step:.01,v:-2.4},{k:'al',n:'\u03B1',min:.01,max:.1,step:.005,v:.05},{k:'df',n:'df (t only)',min:2,max:100,step:1,v:24}],
+ presets:[['Spam (H25)',{tail:1,dist:0,al:.05,s:1.3,df:49}],['API (H16)',{tail:2,dist:1,al:.05,s:3.18,df:49}],['Download z-test',{tail:2,dist:0,al:.05,s:2,df:49}],['Filling (H17)',{tail:0,dist:1,al:.05,s:-2.45,df:29}],['Assignment Q7',{tail:0,dist:1,al:.05,s:-2.4,df:24}],['Assignment Q8',{tail:1,dist:0,al:.05,s:1.86,df:49}],['Assignment Q10',{tail:2,dist:0,al:.05,s:2.93,df:49}]],
+ draw:function(v){var o=hyp(v),x0=-4.5,x1=4.5,f=o.f,mx=.43,s='',a=v.s;
+  s=axis(x0,x1,[-4,-3,-2,-1,0,1,2,3,4]);
+  if(v.tail!==1){s+=shade(f,x0,x1,x0,o.cl,mx,ST_S)}
+  if(v.tail!==0){s+=shade(f,x0,x1,o.cr,x1,mx,ST_S)}
+  if(v.tail===0)s+=shade(f,x0,x1,x0,Math.min(a,x1),mx,ST_A);
+  else if(v.tail===1)s+=shade(f,x0,x1,Math.max(a,x0),x1,mx,ST_A);
+  else{s+=shade(f,x0,x1,x0,-Math.abs(a),mx,ST_A)+shade(f,x0,x1,Math.abs(a),x1,mx,ST_A)}
+  s+=curve(grid(f,x0,x1),mx,'c-post');
+  if(v.tail!==1)s+=vline(o.cl,x0,x1,'crit',cssv('mute'),-0);
+  if(v.tail!==0)s+=vline(o.cr,x0,x1,'crit',cssv('mute'));
+  s+=vline(a,x0,x1,(v.dist?'t':'z')+' = '+sg(a),cssv('acc'),12);
+  return {svg:svg(s),out:o.l1+'\n'+o.l2+'\n'+o.l3}}})};
+function hyp(v){var t=v.dist===1,F=function(x){return t?tcdf(x,v.df):Phi(x)},Q=function(p){return t?tq(p,v.df):zq(p)},f=function(x){return t?tpdf(x,v.df):phi(x)},nm=t?'t':'z',a=v.s,p,cl=0,cr=0,cv,l2;
+ if(v.tail===0){cl=Q(v.al);p=F(a);cv='critical value = '+sg(cl);l2='left tail: p = P('+nm+' \u2264 '+sg(a)+') = <b>'+f4(p)+'</b>'}
+ else if(v.tail===1){cr=Q(1-v.al);p=1-F(a);cv='critical value = '+sg(cr);l2='right tail: p = P('+nm+' \u2265 '+sg(a)+') = <b>'+f4(p)+'</b>'}
+ else{cr=Q(1-v.al/2);cl=-cr;p=2*(1-F(Math.abs(a)));cv='critical values = \u00B1'+cr.toFixed(2);l2='two tails: p = 2 \u00D7 P('+nm+' \u2265 '+Math.abs(a).toFixed(2)+') = 2 \u00D7 '+f4(1-F(Math.abs(a)))+' = <b>'+f4(p)+'</b>'}
+ return {f:f,p:p,cl:cl,cr:cr,l1:'\u03B1 = '+v.al+(t?', df = '+v.df:'')+': '+cv+'; statistic '+sg(a)+' is '+(p<=v.al?'inside':'outside')+' the critical region',l2:l2,l3:'p = '+f4(p)+(p<=v.al?' \u2264 ':' > ')+'\u03B1 = '+v.al+' \u2192 <b>'+(p<=v.al?'REJECT H\u2080':'FAIL TO REJECT H\u2080')+'</b>'}}
+
+// 5. Type I, Type II and power (sec 21)
+P.power=function(){return panel({title:'Type I error \u03B1, Type II error \u03B2 and power',
+ what:"A right-tailed z-test of H\u2080: \u03BC = 100. The grey curve is where sample means fall if H\u2080 is true. The orange curve is where they fall if the true mean is \u03BC\u2081. The dashed line is the cut-off: means above it make us reject H\u2080. Orange area on the grey curve is \u03B1. Grey area on the orange curve (left of the cut-off) is \u03B2. The rest of the orange curve is the power.",
+ how:"Press n = 36, then n = 100: both curves get narrower, \u03B2 shrinks and power rises, with \u03B1 unchanged. Press \u03B1 = 0.01: the cut-off moves right, \u03B1 falls but \u03B2 grows. Slide \u03BC\u2081 closer to 100 and power drops: a small effect is hard to detect.",
+ read:function(v){var o=pw(v);return 'With these settings the test rejects a false H\u2080 with probability <b>'+f4(o.pow)+'</b> (power) and misses it with probability <b>'+f4(o.beta)+'</b> (\u03B2). The false-alarm rate is fixed at \u03B1 = <b>'+v.al+'</b>. More data (larger n) lowers \u03B2 without raising \u03B1.'},
+ ctrls:[{k:'m1',n:'true mean \u03BC\u2081',min:100.5,max:125,step:.5,v:105},{k:'sd',n:'\u03C3',min:5,max:30,step:1,v:15},{k:'n',n:'sample size n',min:4,max:300,step:1,v:36},{k:'al',n:'\u03B1',min:.01,max:.2,step:.01,v:.05}],
+ presets:[['n = 36',{m1:105,sd:15,n:36,al:.05}],['n = 100',{m1:105,sd:15,n:100,al:.05}],['\u03B1 = 0.01, n = 36',{m1:105,sd:15,n:36,al:.01}]],
+ draw:function(v){var o=pw(v),x0=Math.min(100,v.m1)-4*o.se,x1=Math.max(100,v.m1)+4*o.se,f0=function(x){return phi((x-100)/o.se)/o.se},f1=function(x){return phi((x-v.m1)/o.se)/o.se},mx=1.2/(o.se*Math.sqrt(2*Math.PI)),st=(x1-x0)/6,tk=[],i;
+  for(i=0;i<=6;i++)tk.push(Number((x0+i*st).toFixed(1)));
+  var s=axis(x0,x1,tk)+shade(f1,x0,x1,x0,Math.min(o.crit,x1),mx,ST_S)+shade(f0,x0,x1,Math.max(o.crit,x0),x1,mx,ST_A)+curve(grid(f0,x0,x1),mx,'c-a')+curve(grid(f1,x0,x1),mx,'c-b')+vline(o.crit,x0,x1,'cut-off '+o.crit.toFixed(2),cssv('fg'));
+  return {svg:svg(s),out:'SE = \u03C3 \u00F7 \u221An = '+v.sd+' \u00F7 \u221A'+v.n+' = <b>'+o.se.toFixed(3)+'</b>     cut-off x\u0304 = \u03BC\u2080 + z\u00B7SE = 100 + '+o.z.toFixed(3)+' \u00D7 '+o.se.toFixed(3)+' = <b>'+o.crit.toFixed(2)+'</b>\n\u03B1 = <b>'+v.al+'</b>     \u03B2 = P(x\u0304 < '+o.crit.toFixed(2)+' | \u03BC = '+v.m1+') = \u03A6('+o.zb.toFixed(2)+') = <b>'+f4(o.beta)+'</b>     power = 1 \u2212 \u03B2 = <b>'+f4(o.pow)+'</b>'}}})};
+function pw(v){var se=v.sd/Math.sqrt(v.n),z=zq(1-v.al),crit=100+z*se,zb=(crit-v.m1)/se,beta=Phi(zb);return {se:se,z:z,crit:crit,zb:zb,beta:beta,pow:1-beta}}
+
+
+var map={"3":"area","9":"zscore","12":"clt","19":"htest","21":"power"}
+;
+Object.keys(secId).forEach(function(k){var h=document.getElementById(secId[k]);if(!map[k])return;
+  var spec=map[k],id=typeof spec==='string'?spec:spec.v,after=typeof spec==='string'?null:spec.after,p=P[id]();
+  if(after){var e=h.nextElementSibling;while(e&&!/^H[12]$/.test(e.tagName)){if(e.textContent.indexOf(after)>-1){var nx=e.nextElementSibling;if(nx&&nx.classList.contains('tw'))e=nx;e.parentNode.insertBefore(p,e.nextSibling);return}e=e.nextElementSibling}}
+  var n=h.nextElementSibling;while(n&&!/^H[12]$/.test(n.tagName))n=n.nextElementSibling;
+  if(n)n.parentNode.insertBefore(p,n);else doc.appendChild(p)});
+})();
+</script></body></html>

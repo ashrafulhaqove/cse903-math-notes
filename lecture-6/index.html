@@ -1001,12 +1001,12 @@ $$\boxed{E(X)=0.3,\ \text{Var}(X)=0.21,\ \sigma=0.4583;\quad \text{largest varia
 
 > 📖 **Concept:** **Section 10** — When Binomial applies
 
-**Step 1 — Four conditions (Section 10):**
+**Step 1 — Four conditions, B-I-N-S (Section 10):**
 
-- Fixed number of trials: $n=6$ ✅
-- Two outcomes: correct or incorrect ✅
-- Constant probability: $p=0.8$ ✅
-- Independent: stated in the question ✅
+- **B** (Binary): each image is labelled correctly or incorrectly ✅
+- **I** (Independent): stated in the question ✅
+- **N** (fixed $n$): $n=6$ images ✅
+- **S** (Same $p$): $p=0.8$ for every image ✅
 
 $$\boxed{X\sim\text{Binomial}(n=6,\ p=0.8)}$$
 
@@ -1088,9 +1088,25 @@ $$\boxed{E(X)=4.8,\quad \text{Var}(X)=0.96,\quad \sigma=0.9798}$$
 
 **Step 1 — Shape (Section 14):** $p=0.8>0.5$, so the long tail is on the left.
 
-**Step 2 — Most likely value:** the peak is near the mean $np=4.8$, so $X=5$. This fits $P(5)=0.3932$, which is larger than its neighbours $P(4)$ and $P(6)=0.2621$:
+**Step 2 — Where the peak is:** the tallest bar stands at an $x$ near the mean (the mean is a value on the $x$-axis, not a probability).
+
+$$np=6\times0.8=4.8$$
+
+So the candidates are $x=4$ and $x=5$. Compare their bar heights, $P(4)$ and $P(5)$.
+
+**Step 3 — Binomial PMF at $k=4$:**
+
+$$\binom64=\frac{6!}{4!\,2!}=\frac{720}{24\times2}=15$$
+
+$$(0.8)^4=0.4096,\qquad (0.2)^2=0.04$$
 
 $$P(4)=\binom64(0.8)^4(0.2)^2=15\times0.4096\times0.04=6.144\times0.04=0.2458$$
+
+**Step 4 — Compare with the neighbours (values from part (b)):**
+
+$$P(4)=0.2458,\qquad P(5)=0.3932,\qquad P(6)=0.2621$$
+
+$P(5)$ is the tallest of the three bars, so the most likely value is $x=5$.
 
 $$\boxed{\text{Left-skewed; most likely value }X=5}$$
 

@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE 903 — Lecture 9 Study Notes</title>
+<meta name="claude:search" content="Study notes for a university maths course (Bayesian foundations and confidence intervals) as one navigable page. A sidebar lists every section; interactive plots sit beside the concepts (Beta shapes, Bayes update, prior sensitivity, MAP vs MLE, coverage of confidence intervals). Plain white minimal look. Also called lecture notes, cheat sheet, revision guide.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fff;--fg:#1c1c1c;--mute:#777;--line:#e6e6e6;--soft:#f6f6f6;--acc:#b4440e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#151515;--fg:#e8e8e8;--mute:#999;--line:#2c2c2c;--soft:#1e1e1e;--acc:#ff9a62}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#side{position:fixed;inset:0 auto 0 0;width:280px;overflow-y:auto;padding:20px 14px 40px 20px;border-right:1px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4;z-index:5}
+#side .t{font-weight:600;margin:0 0 14px}
+#side .g{margin:18px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#side a{display:block;padding:3px 8px;margin-left:-8px;color:var(--mute);text-decoration:none;border-left:2px solid transparent}
+#side a:hover{color:var(--fg)}
+#side a.on{color:var(--fg);border-left-color:var(--fg)}
+#side a.q{padding-left:20px}
+#menu{display:none;position:fixed;top:10px;left:10px;z-index:9;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{margin-left:280px;padding:40px 32px 120px}
+#doc{max-width:740px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.25;font-weight:600}
+h1{font-size:28px;margin:0 0 .6em}
+h1.part{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:3.5em 0 0;padding-top:1.2em;border-top:1px solid var(--fg)}
+h2{font-size:22px;margin:2.2em 0 .6em;padding-top:1em;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+a{color:var(--fg)}
+p,li{margin:.55em 0}
+ul,ol{padding-left:1.4em}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:2px solid var(--fg);color:var(--fg);background:var(--soft)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:3px}
+pre{background:var(--soft);padding:12px 14px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:14.5px;min-width:60%}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--fg)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.viz{margin:2em 0;border:1px solid var(--line);border-radius:8px;padding:0 16px 14px;background:var(--bg)}
+.viz>summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--mute);list-style:none}
+.viz>summary::-webkit-details-marker{display:none}
+.viz>summary b{color:var(--fg);font-weight:600}
+.viz>summary::before{content:"+ ";}
+.viz[open]>summary::before{content:"− "}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px;margin:4px 0 8px}
+.ct label{display:flex;align-items:center;gap:8px;font-size:13px}
+.ct label span.n{min-width:92px;color:var(--mute)}
+.ct label b{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.ct input[type=range]{flex:1;min-width:70px;accent-color:var(--fg)}
+.pr{margin:6px 0}
+.pr button,.viz .btn{font:inherit;font-size:12.5px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:5px;padding:3px 9px;margin:0 6px 4px 0;cursor:pointer}
+.pr button:hover,.viz .btn:hover{border-color:var(--fg)}
+.viz svg{display:block;width:100%;height:auto;margin-top:6px}
+.viz svg text{fill:var(--mute);font:11px system-ui,sans-serif}
+.viz svg .ax{stroke:var(--mute);stroke-width:1}
+.c-prior{stroke:var(--mute);stroke-dasharray:5 4}.c-post{stroke:var(--fg)}.c-lik{stroke:var(--acc);stroke-dasharray:2 3}
+.c-a{stroke:var(--mute)}.c-b{stroke:var(--acc)}.c-c{stroke:var(--fg)}
+.viz svg path{fill:none;stroke-width:1.8}
+.viz svg path.fill{fill:var(--soft);stroke:none}
+.viz svg .vl{stroke-width:1;stroke-dasharray:2 3}
+.viz svg .lg{font-size:12px}
+.out{font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--mute);margin-top:6px;white-space:pre-wrap}
+.out b{color:var(--fg);font-weight:500}
+@media(max-width:900px){#side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0003}#side.open{transform:none}#menu{display:block}main{margin-left:0;padding:56px 18px 100px}}
+@media print{#side,#menu,.viz{display:none}main{margin:0}}
+
+.part-h{margin:2.6em 0 .9em;padding:7px 12px;background:var(--soft);border-left:3px solid var(--fg);font-size:17px;line-height:1.4}
+.part-h.sub{margin-left:18px;font-size:15.5px;border-left-color:var(--mute)}
+.step-h{margin:1.5em 0 .1em;font-size:15px}
+.step-h strong{font-weight:600}
+.katex-display{margin:.7em 0 1em;padding:8px 0 8px 14px;border-left:2px solid var(--line)}
+.katex-display>.katex{font-size:1.12em}
+blockquote.concept{background:none;border-left:2px solid var(--acc);font-size:13.5px;color:var(--mute);margin:.4em 0 1em;padding:.1em .9em}
+blockquote.concept strong{color:var(--fg)}
+.qtext{color:var(--mute)}
+.xref{color:var(--fg);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;cursor:pointer}.xref:hover{color:var(--acc)}
+h2.sec{font-size:27px;margin:3.4em 0 .5em;padding-top:1.1em;border-top:2px solid var(--fg)}
+h3.qh{font-size:22px;margin:3em 0 .5em;padding-top:1em;border-top:2px solid var(--fg)}
+h2.sec .sn,h3.qh .sn{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.45em}
+.uses{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:.1em 0 1.3em;font-size:13px;color:var(--mute)}
+.uses .k{margin-left:10px}.uses .k:first-child{margin-left:0}
+.uses a{border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none;color:var(--fg)}
+.uses a:hover{border-color:var(--acc);color:var(--acc)}
+.viz .why{font-size:14px;color:var(--mute);margin:.3em 0 1em}.viz .why p{margin:.35em 0}.viz .why b,.viz .read b{color:var(--fg)}
+.viz .read{margin-top:.9em;padding:8px 12px;border-left:2px solid var(--acc);background:var(--soft);font-size:14px;line-height:1.55}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:.4em 0}
+.cc{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;line-height:1.35}
+.cc b{font-size:13px}.cc .cd{color:var(--mute);min-height:5.4em}.cc svg{display:block;width:100%;height:auto;margin:4px 0}
+.cc .ar{color:var(--mute);margin-top:6px}.cc .pn{font-size:15px;font-weight:600;color:var(--acc)}.cc .pn.q{color:var(--mute)}.cc .up{color:var(--mute);min-height:3.2em}
+</style></head>
+<body>
+<button id="menu" aria-expanded="false">Contents</button>
+<nav id="side" aria-label="Contents"></nav>
+<main><article id="doc"><p style="color:var(--mute)">Loading…</p></article></main>
+<script type="text/markdown" id="md"># CSE 903 — Credible Intervals & Maximum Likelihood Estimation: Concept Notes
+*PMAIDE Semester 1 | Lecture 10*
+
+> 🗺️ **Roadmap**
+> PART A  Credible Intervals ──► a probability statement about θ, and how it differs from a CI   (Sections 1–8)
+> PART B  Maximum Likelihood ──► the θ that makes the data most probable; Normal and Exponential   (Sections 9–15)
+> Then: formula summary, True/False, all homework solutions (Q1–Q9), strategies.
+> All 55 slides (27 + 28) and all 3 homework pages were viewed as images; every number re-checked with Python ✅
+
+> 💡 **Sources.** Part A = deck *Confidence Intervals vs Credible Intervals* (27 pages). Part B = deck *Maximum Likelihood Estimation* (28 pages). Homework on Class 10 (60 marks). No past-paper question covers this lecture (Mid-2 and Final papers were checked: their questions belong to other lectures).
+
+---
+
+# PART A — Credible Intervals
+
+## 1. Beta–Binomial Update (recap from Lecture 9)
+
+We need this to build a credible interval. A Beta prior acts like "pseudo-observations" made before the data; the data adds real successes and failures.
+
+$$\text{Prior }\text{Beta}(\alpha,\beta),\ k\text{ successes in }n\text{ trials}\ \Rightarrow\ \text{Posterior }\text{Beta}(\alpha+k,\ \beta+n-k)$$
+
+| Quantity | Formula |
+|---|---|
+| Prior mean | $\dfrac{\alpha}{\alpha+\beta}$ |
+| Pseudo-observations in the prior | $\alpha+\beta$ |
+| Posterior mean | $\dfrac{\alpha'}{\alpha'+\beta'}$ (primes = posterior values) |
+| MAP (mode) | $\dfrac{\alpha'-1}{\alpha'+\beta'-2}$ |
+| MLE (data only) | $\dfrac{k}{n}$ |
+
+**Example — question:** *"Prior Beta(6, 4) (response rate about 60%). In a trial, 28 of 40 patients respond. Find the posterior, its mean, the MAP and the MLE."*
+
+**Step 1 — Posterior ($\alpha+k,\ \beta+n-k$):**
+
+$$\text{Beta}(6+28,\ 4+(40-28))=\text{Beta}(6+28,\ 4+12)=\text{Beta}(34,16)$$
+
+**Step 2 — Posterior mean ($\alpha'/(\alpha'+\beta')$):**
+
+$$\frac{34}{34+16}=\frac{34}{50}=0.68$$
+
+**Step 3 — MAP ($(\alpha'-1)/(\alpha'+\beta'-2)$):**
+
+$$\frac{34-1}{34+16-2}=\frac{33}{48}=0.6875$$
+
+**Step 4 — MLE ($k/n$):**
+
+$$\frac{28}{40}=0.70$$
+
+> 💡 The posterior mean (0.68) sits between the prior mean (0.60) and the MLE (0.70): the prior pulls the data estimate toward itself.
+
+---
+
+## 2. What Is a Credible Interval?
+
+A credible interval is a range that holds θ with a stated probability, **given the data we saw**. It answers the question people actually want to ask ("how likely is θ in here?").
+
+A 95% credible interval $[a,b]$ satisfies
+
+$$P(a\le\theta\le b\mid\text{Data})=\int_a^b P(\theta\mid\text{Data})\,d\theta=0.95$$
+
+| | Credible interval |
+|---|---|
+| Framework | Bayesian |
+| What is random | The parameter $\theta$ (it has a posterior distribution) |
+| Built from | The posterior $P(\theta\mid\text{Data})=\dfrac{P(\text{Data}\mid\theta)P(\theta)}{P(\text{Data})}$ — needs a prior |
+| Correct statement | "Given the data (and prior), there is a 95% probability that $\theta$ lies in $[a,b]$." |
+
+**Example — question:** *"With prior Beta(6,4) and 28/40 responders (Section 1), the posterior is Beta(34,16) with 95% credible interval [0.546, 0.801]. State the correct meaning."*
+
+**Statement:** given the trial data and the prior, there is a 95% probability that the true response rate lies between 54.6% and 80.1%.
+
+> 💡 **One-sentence test (last slide):** if your sentence says "there is an X% probability that [parameter] is in…", it describes a **credible** interval, not a confidence interval.
+
+> ⚠️ The credible interval depends on the prior. With a flat prior it numerically resembles a confidence interval, but its meaning is still different.
+
+---
+
+## 3. Building a Credible Interval
+
+Take the middle 95% of the posterior: cut off 2.5% in each tail. The cut points are the 2.5th and 97.5th percentiles.
+
+**Steps:** (1) choose a prior → (2) observe data → (3) posterior → (4) percentiles.
+
+$$[a,b]=\big[\text{Beta.ppf}(0.025,\alpha',\beta'),\ \text{Beta.ppf}(0.975,\alpha',\beta')\big]$$
+
+Why this gives 95%: 2.5% lies below $a$ and 2.5% above $b$, so $100\%-2.5\%-2.5\%=95\%$ lies between them.
+
+**Level and width:** a 90% interval cuts off 5% per tail, so its cut points are closer to the centre — it is **narrower**. Higher level → wider interval.
+
+**Example — question:** *"Coin: prior Beta(2,2), 13 heads in 20 flips. Build the 95% credible interval."*
+
+**Step 1 — Posterior ($\alpha+k,\ \beta+n-k$):**
+
+$$\text{Beta}(2+13,\ 2+(20-13))=\text{Beta}(15,9)$$
+
+**Step 2 — Percentiles (from software, not by hand):**
+
+$$a=\text{Beta.ppf}(0.025,15,9)=0.427,\qquad b=\text{Beta.ppf}(0.975,15,9)=0.803$$
+
+**Step 3 — Mean and MAP (they differ because Beta(15,9) is not symmetric):**
+
+$$\text{mean}=\frac{15}{15+9}=\frac{15}{24}=0.625,\qquad \text{MAP}=\frac{15-1}{15+9-2}=\frac{14}{22}=0.6364$$
+
+> ⚠️ **Slide differs:** slide 16's last line prints [0.431, 0.782], but computing Beta(15,9) gives **[0.427, 0.803]** ✅. The same slide's step 4 and slide 17 also say 0.427–0.803.
+
+---
+
+## 4. Confidence Interval Recap (σ known)
+
+A confidence interval is the frequentist range. θ is fixed; the **interval** is what changes from sample to sample.
+
+$$\bar x\pm z^*\,\frac{\sigma}{\sqrt n},\qquad z^*=\Phi^{-1}\!\left(1-\tfrac{\alpha}{2}\right)$$
+
+| Level | $\alpha/2$ per tail | $z^*$ |
+|---|---|---|
+| 90% | 0.05 | 1.645 |
+| 95% | 0.025 | 1.960 |
+| 99% | 0.005 | 2.576 |
+
+**Example — question:** *"n = 25 students, mean height 172.4 cm, known σ = 8 cm. Find the 95% CI."*
+
+**Step 1 — Standard error ($\sigma/\sqrt n$):**
+
+$$\text{SE}=\frac{8}{\sqrt{25}}=\frac{8}{5}=1.6$$
+
+**Step 2 — Margin of error ($z^*\times\text{SE}$):**
+
+$$\text{ME}=1.96\times1.6=3.136$$
+
+**Step 3 — Interval ($\bar x\pm\text{ME}$):**
+
+$$[172.4-3.136,\ 172.4+3.136]=[169.264,\ 175.536]\approx[169.3,\ 175.5]$$
+
+**Correct meaning:** if we repeated the study many times, 95% of the intervals built this way would contain the true mean (slide 5: 38 of 40 did).
+
+> ⚠️ **Wrong:** "there is a 95% probability the true mean is in [169.3, 175.5]". The mean is fixed; this one interval either contains it or it does not.
+
+> 💡 Width grows with higher confidence and higher σ, and shrinks with larger $n$ (width $\propto z^*\sigma/\sqrt n$). Full treatment: Lecture 9, Part B.
+
+---
+
+## 5. Confidence vs Credible — Head to Head
+
+Same data, two philosophies. They answer the same practical question ("how sure are we about θ?") with different meanings.
+
+| Dimension | Confidence interval | Credible interval |
+|---|---|---|
+| Framework | Frequentist | Bayesian |
+| What is random? | **The interval** (changes with each sample) | **The parameter θ** (has a posterior) |
+| What does "95%" mean? | 95% of such intervals, over repeated experiments, contain θ | Given the data, 95% probability θ is in this interval |
+| Prior needed? | No | Yes (it affects the interval) |
+| Small data | Can be too wide or unreliable | Prior regularises, more stable |
+| Large data | Converges to the truth | Also converges; prior becomes irrelevant |
+| Used in | Classical statistics, p-values, tests | Bayesian ML, clinical trials, A/B testing |
+
+**Example — question:** *"Which statement is a credible-interval statement: (A) 'If we repeated the study many times, 95% of intervals would contain the mean', or (B) 'Given the data, there is a 95% probability the mean is in this interval'?"*
+
+**(A)** talks about repeated intervals → confidence interval.
+
+**(B)** has "probability that the parameter is in…" → credible interval (the one-sentence test).
+
+---
+
+## 6. What Only the Credible Interval Can Answer
+
+Because θ has a posterior distribution, we can compute the probability of any statement about θ. A frequentist θ is a fixed number, so "probability that θ > 0.5" has no meaning there.
+
+| Question | Frequentist | Bayesian |
+|---|---|---|
+| "Probability the rate is above 50%?" | Not answerable | $P(\theta>0.5\mid\text{Data})$ |
+| "Probability version B beats A?" | Not answerable | $P(\theta_B>\theta_A\mid\text{Data})$ |
+| A/B test question | Is the p-value < 0.05? Does the CI for $p_B-p_A$ exclude 0? | What is $P(B>A)$? How large is the improvement likely to be? |
+
+**Example — question:** *"Website test, prior Beta(2,2). Version A: 12 conversions in 100 visitors. Version B: 18 in 100. Find the posteriors and say what $P(B>A)=0.873$ means."*
+
+**Step 1 — Posterior A ($\alpha+k,\ \beta+n-k$):**
+
+$$\text{Beta}(2+12,\ 2+(100-12))=\text{Beta}(14,90)$$
+
+**Step 2 — Posterior B:**
+
+$$\text{Beta}(2+18,\ 2+(100-18))=\text{Beta}(20,84)$$
+
+**Step 3 — Meaning:** given the data and prior, there is an 87.3% probability that B's true conversion rate is higher than A's (found by simulating both posteriors).
+
+> 💡 Slide 23 shows the 95% credible intervals [0.076, 0.206] for A and [0.123, 0.273] for B.
+
+---
+
+## 7. The Prior Washes Out as n Grows
+
+With little data the prior matters; with a lot of data the data dominates. The credible interval, the posterior mean and the MLE move together, and the CI and CrI become almost identical.
+
+$$\text{posterior mean}=\frac{\alpha+k}{\alpha+\beta+n}\ \longrightarrow\ \frac{k}{n}\quad(n\to\infty)$$
+
+**Example — question:** *"13 heads in 20 flips (MLE 0.65) with prior Beta(10,10). Compare the gap between posterior mean and MLE with 130 heads in 200 flips."*
+
+**Step 1 — n = 20 (posterior Beta(10+13, 10+7) = Beta(23,17)):**
+
+$$\text{mean}=\frac{23}{40}=0.575,\qquad \text{gap}=0.65-0.575=0.075$$
+
+**Step 2 — n = 200 (posterior Beta(10+130, 10+70) = Beta(140,80)):**
+
+$$\text{mean}=\frac{140}{220}=0.6364,\qquad \text{gap}=0.65-0.6364=0.0136$$
+
+The gap shrinks about 5.5 times when $n$ grows 10 times. For the slide's other priors at $n=20$: Beta(1,1) gives $14/22=0.636$; Beta(2,2) gives $15/24=0.625$.
+
+> 💡 Slide 20: the strong prior pulls its interval toward 0.5; the confidence interval is prior-free. As $n$ grows both interval widths fall together.
+
+---
+
+## 8. Which Interval Should We Report?
+
+Choose by the audience and by what you know.
+
+| Use a **confidence** interval when… | Use a **credible** interval when… |
+|---|---|
+| The framework is frequentist (hypothesis tests) | You want a direct probability statement about the parameter |
+| A regulator or reviewer requires frequentist reporting (e.g. FDA) | You have real prior knowledge (past studies, experts) |
+| No reasonable prior exists; you want a prior-free result | Decisions need "probability it works" (medical, business) |
+| The audience is frequentist (and you explain it correctly) | Small samples (prior regularises) or daily updates as data arrive |
+
+**Example — question:** *"A sales dashboard must refresh its click-rate estimate every night as new data arrive. Which interval?"*
+
+**Credible interval:** yesterday's posterior becomes tomorrow's prior, so it updates naturally (Lecture 9, sequential updating).
+
+---
+
+# PART B — Maximum Likelihood Estimation
+
+## 9. The Idea of Maximum Likelihood
+
+Ask: *which parameter value makes the data we actually observed most probable?* That value is the MLE. For a Normal model with known σ, we try many values of μ, score each by its log-likelihood, and keep the best.
+
+Normal log-likelihood for $n$ independent points:
+
+$$\ell(\mu,\sigma^2)=-\frac n2\log(2\pi\sigma^2)-\frac{\sum_i(x_i-\mu)^2}{2\sigma^2}$$
+
+The first term does not depend on μ. So maximising $\ell$ means **minimising $\sum(x_i-\mu)^2$**, and that is smallest at $\mu=\bar x$, because
+
+$$\sum(x_i-\mu)^2=\sum(x_i-\bar x)^2+n(\bar x-\mu)^2$$
+
+**Example — question:** *"Eight points 1.6, 3.4, 3.85, 4.05, 4.2, 6.3, 7.45, 7.6 come from a Normal with σ = 1.5 (σ² = 2.25). Find ℓ(3)."*
+
+**Step 1 — Constant term ($-\tfrac n2\log(2\pi\sigma^2)$, $n=8$):**
+
+$$-\frac82\log(2\pi\times2.25)=-4\log(14.1372)=-4\times2.6488=-10.5952$$
+
+**Step 2 — Squared deviations from 3:**
+
+| $x_i$ | 1.6 | 3.4 | 3.85 | 4.05 | 4.2 | 6.3 | 7.45 | 7.6 |
+|---|---|---|---|---|---|---|---|---|
+| $(x_i-3)^2$ | 1.96 | 0.16 | 0.7225 | 1.1025 | 1.44 | 10.89 | 19.8025 | 21.16 |
+
+$$\sum(x_i-3)^2=1.96+0.16+0.7225+1.1025+1.44+10.89+19.8025+21.16=57.2375$$
+
+**Step 3 — Penalty ($\sum(x_i-\mu)^2/(2\sigma^2)$):**
+
+$$\frac{57.2375}{2\times2.25}=\frac{57.2375}{4.5}=12.7194$$
+
+**Step 4 — Log-likelihood:**
+
+$$\ell(3)=-10.5952-12.7194=-23.3147\approx-23.3$$
+
+**Where the peak is.** Repeating for other μ gives the curve on slides 4 and 8 (each $\ell=-10.6-\text{penalty}$):
+
+| μ | penalty $\sum(x_i-\mu)^2/4.5$ | $\ell(\mu)$ |
+|---|---|---|
+| 2 | 20.9 | −31.5 |
+| 3 | 12.7 | −23.3 |
+| **4.8** ($=\bar x$) | **6.9** | **−17.5** |
+| 5 | 7.0 | −17.6 |
+| 7 | 15.5 | −26.1 |
+| 8 | 25.1 | −35.6 |
+
+> 💡 Slide 5: the slide never states σ; it is read off the picture (peak height 0.265 gives $\sigma=1/(0.265\times2.507)\approx1.5$). The data mean is $38.45/8=4.806$.
+
+*(Slides 12–16 explain a histogram: bar height = count ÷ (n × bin width) so that total area is 1, and the Normal peak height is $1/(\sigma\sqrt{2\pi})$, e.g. $1/(7.8\times2.507)=0.0511$. These are reading-the-plot details, not exam material.)*
+
+---
+
+## 10. The Four-Step MLE Recipe
+
+A reusable procedure for any distribution.
+
+| Step | What to do | Why |
+|---|---|---|
+| 1. Likelihood | $L(\theta)=\prod_i f(x_i;\theta)$ | Joint probability of independent data = product of densities |
+| 2. Log-likelihood | $\ell(\theta)=\log L(\theta)=\sum_i\log f(x_i;\theta)$ | Turns a product into a sum (easier to differentiate); same maximum because log is increasing |
+| 3. Differentiate | Solve $\dfrac{d\ell}{d\theta}=0$ | Gives the critical point |
+| 4. Check maximum | $\dfrac{d^2\ell}{d\theta^2}<0$ | Concave (hill-shaped) means a maximum, not a minimum |
+
+**Example — question:** *"Why take the log before differentiating the likelihood of 8 independent data points?"*
+
+Without the log, the derivative of a product of 8 densities needs the product rule 7 times. With the log, it is a sum of 8 simple terms (Sections 11–14 show this).
+
+> 💡 "log" always means natural logarithm (ln) here.
+
+---
+
+## 11. MLE of the Normal Mean
+
+The best centre for a bell curve fitted to the data is the sample mean, whatever the variance is.
+
+Start from $\ell(\mu,\sigma^2)$ in Section 9.
+
+**Step 1 — Differentiate with respect to μ:**
+
+$$\frac{\partial\ell}{\partial\mu}=\frac1{\sigma^2}\sum(x_i-\mu)$$
+
+**Step 2 — Set to zero:**
+
+$$\sum(x_i-\mu)=0\ \Rightarrow\ \sum x_i-n\mu=0$$
+
+**Step 3 — Solve:**
+
+$$\hat\mu=\frac1n\sum x_i=\bar x$$
+
+$\sigma^2$ cancelled, so $\hat\mu=\bar x$ for any σ². It is also unbiased.
+
+**Example — question:** *"Three readings 4, 6, 8 come from a Normal. Find the MLE of μ."*
+
+$$\hat\mu=\bar x=\frac{4+6+8}{3}=\frac{18}3=6$$
+
+---
+
+## 12. MLE of the Normal Variance
+
+The best spread is the average squared distance from the mean — but dividing by $n$.
+
+**Step 1 — Differentiate with respect to $\sigma^2$:**
+
+$$\frac{\partial\ell}{\partial\sigma^2}=-\frac{n}{2\sigma^2}+\frac{1}{2\sigma^4}\sum(x_i-\mu)^2$$
+
+**Step 2 — Set to zero and multiply by $2\sigma^4$:**
+
+$$-n\sigma^2+\sum(x_i-\mu)^2=0$$
+
+**Step 3 — Solve (use $\hat\mu=\bar x$):**
+
+$$\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$$
+
+**Example — question:** *"Readings 4, 6, 8 (Section 11, $\bar x=6$). Find the MLE of σ²."*
+
+**Step 1 — Deviations and squares:**
+
+| $x_i$ | $x_i-\bar x$ | $(x_i-\bar x)^2$ |
+|---|---|---|
+| 4 | −2 | 4 |
+| 6 | 0 | 0 |
+| 8 | 2 | 4 |
+
+**Step 2 — Divide by n:**
+
+$$\hat\sigma^2=\frac{4+0+4}{3}=\frac83=2.6667$$
+
+> ⚠️ The MLE divides by $n$, **not** $n-1$. That makes it biased (next section).
+
+---
+
+## 13. The MLE Variance Is Biased (Bessel's Correction)
+
+We measure deviations from $\bar x$, which is fitted to the same data, so they are slightly too small. On average $\hat\sigma^2$ underestimates $\sigma^2$.
+
+$$E[\hat\sigma^2_{\text{MLE}}]=\frac{n-1}{n}\sigma^2,\qquad s^2=\frac1{n-1}\sum(x_i-\bar x)^2,\qquad E[s^2]=\sigma^2$$
+
+$s^2=\frac{n}{n-1}\hat\sigma^2$ undoes the shrink factor $\frac{n-1}{n}$, so it is unbiased. The bias vanishes as $n\to\infty$ (asymptotically unbiased) but matters for small $n$.
+
+**Example — question:** *"True variance σ² = 4. What is the average value of $\hat\sigma^2$ for n = 2, 10 and 100 (slide 19)?"*
+
+| $n$ | $E[\hat\sigma^2]=\frac{n-1}{n}\sigma^2$ | Value |
+|---|---|---|
+| 2 | $\frac12\times4$ | 2.0 |
+| 10 | $\frac9{10}\times4$ | 3.6 |
+| 100 | $\frac{99}{100}\times4$ | 3.96 |
+
+---
+
+## 14. The Exponential Distribution and Its MLE
+
+The Exponential models waiting times (time between events, lifetimes). Rate $\lambda$ = events per unit time, mean $=1/\lambda$.
+
+$$f(x;\lambda)=\lambda e^{-\lambda x},\quad x\ge0,\ \lambda>0$$
+
+**Step 1 — Likelihood:**
+
+$$L(\lambda)=\prod_i\lambda e^{-\lambda x_i}=\lambda^n e^{-\lambda\sum x_i}$$
+
+**Step 2 — Log-likelihood:**
+
+$$\ell(\lambda)=n\log\lambda-\lambda\sum x_i$$
+
+**Step 3 — Differentiate, set to zero, solve:**
+
+$$\frac{d\ell}{d\lambda}=\frac n\lambda-\sum x_i=0\ \Rightarrow\ \hat\lambda=\frac{n}{\sum x_i}=\frac1{\bar x}$$
+
+**Step 4 — Second derivative:**
+
+$$\frac{d^2\ell}{d\lambda^2}=-\frac{n}{\lambda^2}<0\ \text{for all }\lambda>0\ \Rightarrow\ \text{maximum}$$
+
+**Example — question:** *"Five web requests take 2.0, 1.5, 3.0, 0.5, 3.0 seconds. Find the MLE of λ and the mean response time."*
+
+**Step 1 — Sum:**
+
+$$\sum x_i=2.0+1.5+3.0+0.5+3.0=10.0$$
+
+**Step 2 — Rate ($\hat\lambda=n/\sum x_i$):**
+
+$$\hat\lambda=\frac{5}{10.0}=0.5\ \text{requests per second}$$
+
+**Step 3 — Mean time ($1/\hat\lambda$):**
+
+$$\frac1{0.5}=2.0\text{ s}=\bar x$$
+
+---
+
+## 15. Properties of MLE
+
+These are why MLE is used everywhere. All four hold for large $n$ (except invariance, which always holds).
+
+| Property | Meaning |
+|---|---|
+| **Consistency** | As $n\to\infty$, $\hat\theta$ converges to the true θ |
+| **Asymptotic normality** | For large $n$, $\hat\theta$ is approximately Normal around θ, which makes confidence intervals possible |
+| **Asymptotic efficiency** | For large $n$, no estimator has smaller variance (Cramér–Rao bound) |
+| **Invariance** | If $\hat\theta$ is the MLE of θ, then $g(\hat\theta)$ is the MLE of $g(\theta)$ |
+
+The standard error shrinks like $1/\sqrt n$: $\text{SE}=c/\sqrt n$.
+
+> ⚠️ MLE is **not** always unbiased for small $n$ (Section 13). This leads to next class: the bias–variance tradeoff.
+
+**Example — question:** *"Invariance: the MLE of λ is 0.5. What is the MLE of the mean $1/\lambda$? Consistency: SE = 1.0 at n = 100. What is SE at n = 400?"*
+
+**Invariance ($g(\lambda)=1/\lambda$):**
+
+$$\widehat{(1/\lambda)}=\frac1{\hat\lambda}=\frac1{0.5}=2$$
+
+**SE at n = 400 ($c=\text{SE}\times\sqrt n=1.0\times10=10$):**
+
+$$\text{SE}=\frac{10}{\sqrt{400}}=\frac{10}{20}=0.5$$
+
+---
+
+## 16. Formula Summary
+
+| Topic | Formula |
+|---|---|
+| Beta–Binomial posterior | $\text{Beta}(\alpha+k,\ \beta+n-k)$; mean $\frac{\alpha'}{\alpha'+\beta'}$; MAP $\frac{\alpha'-1}{\alpha'+\beta'-2}$; MLE $\frac kn$ |
+| Prior strength | $\alpha+\beta$ pseudo-observations |
+| 95% credible interval | $[\text{ppf}(0.025),\ \text{ppf}(0.975)]$ of the posterior; $P(a\le\theta\le b\mid\text{Data})=0.95$ |
+| 95% confidence interval | $\bar x\pm1.96\,\sigma/\sqrt n$; meaning: 95% of such intervals contain θ |
+| MLE recipe | $L=\prod f$ → $\ell=\sum\log f$ → $\ell'=0$ → $\ell''<0$ |
+| Normal log-likelihood | $-\frac n2\log(2\pi\sigma^2)-\frac{\sum(x_i-\mu)^2}{2\sigma^2}$ |
+| Normal MLE | $\hat\mu=\bar x$; $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$ |
+| Bias | $E[\hat\sigma^2]=\frac{n-1}n\sigma^2$; $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$ unbiased |
+| Exponential | $f=\lambda e^{-\lambda x}$; $\ell=n\log\lambda-\lambda\sum x_i$; $\hat\lambda=\frac n{\sum x_i}=\frac1{\bar x}$; mean $=1/\lambda$ |
+| Properties | consistency, asymptotic normality, asymptotic efficiency, invariance; SE $\propto1/\sqrt n$ |
+
+---
+
+## 17. Part A — True/False Summary (HW Q1)
+
+| Q | Statement (short) | Answer | Why (one line) |
+|---|---|---|---|
+| 1a | 95% CrI: θ in $[a,b]$ with probability 0.95 given data | **TRUE** | That is the definition (Section 2) |
+| 1b | Same data, different priors → identical CrIs | **FALSE** | The posterior depends on the prior, so the interval changes (Sections 2, 7) |
+| 1c | $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$ is unbiased | **FALSE** | $E[\hat\sigma^2]=\frac{n-1}n\sigma^2$ (Section 13) |
+| 1d | MLE of μ is $\bar x$ but depends on σ² | **FALSE** | σ² cancels when solving, so $\hat\mu=\bar x$ for any σ² (Section 11) |
+| 1e | $\sqrt{\hat\sigma^2}$ is the MLE of σ | **TRUE** | Invariance (Section 15) |
+| 1f | MLE of Exponential λ is $\bar x$ | **FALSE** | $\hat\lambda=1/\bar x$; $\bar x$ estimates the mean $1/\lambda$ (Section 14) |
+
+---
+
+# ASSIGNMENT SOLUTIONS
+
+*Homework on Class 10 — 60 marks (Part A: 6, Part B: 24, Part C: 30). Results to 4 decimal places unless stated.*
+
+## Part A: Concept Check [6 marks]
+
+### Q1 — True/False [6 marks]
+
+**Full Question:** *"State whether each statement is True or False, and justify your answer in one or two lines. [6]"*
+
+See the table in **Section 17**. Short reasoning for each:
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 2** — What Is a Credible Interval? (definition)
+
+*"A 95% credible interval [a, b] means that, given the data (and the prior), the parameter θ lies in [a, b] with probability 0.95. [1]"*
+
+**TRUE.**
+
+$$P(a\le\theta\le b\mid\text{Data})=0.95$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 2** — What Is a Credible Interval? (prior-dependent) · **Section 7** — Prior Washes Out (different priors give different posteriors)
+
+*"Two analysts use the same data but different priors. Their 95% credible intervals will be identical. [1]"*
+
+**FALSE.**
+
+Different prior → different posterior → different percentiles.
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 13** — Bias of the MLE Variance
+
+*"The MLE of the Normal variance, σ̂² = (1/n) Σ(xᵢ − x̄)², is an unbiased estimator of σ². [1]"*
+
+**FALSE.**
+
+$$E[\hat\sigma^2]=\frac{n-1}n\sigma^2\ne\sigma^2$$
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 11** — MLE of the Normal Mean (σ² cancels)
+
+*"The MLE of the Normal mean μ is x̄, but its value depends on the value of σ². [1]"*
+
+**FALSE.**
+
+$$\sum(x_i-\mu)=0\ \Rightarrow\ \hat\mu=\bar x$$
+
+**Part (e) — [1 mark]**
+
+> 📖 **Concept:** **Section 15** — Properties of MLE (invariance with $g(t)=\sqrt t$)
+
+*"If σ̂² is the MLE of σ², then √σ̂² is the MLE of σ. [1]"*
+
+**TRUE.**
+
+**Part (f) — [1 mark]**
+
+> 📖 **Concept:** **Section 14** — Exponential MLE
+
+*"For an Exponential distribution with rate λ, the MLE of λ is the sample mean x̄. [1]"*
+
+**FALSE.**
+
+$$\hat\lambda=\frac1{\bar x}$$
+
+**Verified by code ✅**
+
+---
+
+## Part B: Credible Intervals [24 marks]
+
+### Q2 — Learning-app feature: building a credible interval [8 marks]
+
+**Full Question:** *"Learning-app feature: building a credible interval. A university pilots a new revision feature in its learning app. From earlier features, about 40% of students use a new feature, and the lecturer encodes this as θ ∼ Beta(4, 6), where θ is the probability that a student uses the feature. In the pilot, 30 of 50 students use it. [8]"*
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (prior mean, pseudo-observations)
+
+*"Find the prior mean. How many pseudo-observations does the prior contain?"*
+
+**Step 1 — Prior mean ($\alpha/(\alpha+\beta)$):**
+
+$$\frac{4}{4+6}=\frac4{10}=0.4$$
+
+**Step 2 — Pseudo-observations ($\alpha+\beta$):**
+
+$$4+6=10$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (posterior)
+
+*"Write the posterior distribution of θ."*
+
+**Step 1 — Posterior ($\alpha+k,\ \beta+n-k$, $k=30$, $n=50$):**
+
+$$\text{Beta}(4+30,\ 6+(50-30))=\text{Beta}(34,26)$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (mean, MAP, MLE)
+
+*"Compute the posterior mean, the MAP estimate and the MLE."*
+
+**Step 1 — Posterior mean ($\alpha'/(\alpha'+\beta')$):**
+
+$$\frac{34}{34+26}=\frac{34}{60}=0.5667$$
+
+**Step 2 — MAP ($(\alpha'-1)/(\alpha'+\beta'-2)$):**
+
+$$\frac{34-1}{34+26-2}=\frac{33}{58}=0.5690$$
+
+**Step 3 — MLE ($k/n$):**
+
+$$\frac{30}{50}=0.6000$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 2** — What Is a Credible Interval? (statement) · **Section 3** — Building a Credible Interval (percentiles)
+
+*"The 2.5th and 97.5th percentiles of this posterior are 0.441 and 0.688 (you are not expected to compute them by hand). Write the 95% credible interval and state, in plain language, the correct probability statement about θ."*
+
+**Step 1 — Interval:**
+
+$$[a,b]=[0.441,\ 0.688]$$
+
+**Step 2 — Statement:** given the pilot data and the prior, there is a 95% probability that the true proportion of students who use the feature lies between 0.441 and 0.688.
+
+**Part (e) — [1 mark]**
+
+> 📖 **Concept:** **Section 3** — Building a Credible Interval (level vs width)
+
+*"Would a 90% credible interval be wider or narrower than the 95% interval? Explain."*
+
+**Narrower.** A 90% interval leaves 5% in each tail instead of 2.5%, so its cut points move toward the centre of the posterior.
+
+**Part (f) — [1 mark]**
+
+> 📖 **Concept:** **Section 3** — Building a Credible Interval (why percentiles)
+
+*"In one line, explain why the 2.5th and 97.5th percentiles of the posterior give a 95% interval."*
+
+2.5% of the posterior lies below the lower cut and 2.5% above the upper cut, so $100\%-2.5\%-2.5\%=95\%$ lies between them.
+
+$$\boxed{\text{Beta}(34,26);\ 0.5667,\ 0.5690,\ 0.6000;\ [0.441,\,0.688]}$$
+
+**Verified by code ✅**
+
+---
+
+### Q3 — Same data, two frameworks [7 marks]
+
+**Full Question:** *"Same data, two frameworks. In a clinic trial of a new physiotherapy programme, 36 of 50 patients report improvement. From similar programmes, the prior is θ ∼ Beta(6, 4). [7]"*
+
+**Part (a) — [1 mark]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (posterior mean vs MLE)
+
+*"Find the posterior and its mean. By how much does the posterior mean differ from the MLE?"*
+
+**Step 1 — Posterior ($\alpha+k,\ \beta+n-k$):**
+
+$$\text{Beta}(6+36,\ 4+(50-36))=\text{Beta}(42,18)$$
+
+**Step 2 — Posterior mean:**
+
+$$\frac{42}{42+18}=\frac{42}{60}=0.7000$$
+
+**Step 3 — MLE and difference:**
+
+$$\text{MLE}=\frac{36}{50}=0.7200,\qquad 0.7200-0.7000=0.0200$$
+
+**Part (b) — [2 marks]**
+
+> 📖 **Concept:** **Section 5** — Confidence vs Credible, Head to Head
+
+*"Complete the table to compare the confidence interval and the credible interval."*
+
+| Question | Confidence interval | Credible interval |
+|---|---|---|
+| What is random? | The interval (changes with each sample); θ is fixed | The parameter θ (has a posterior distribution); data are fixed |
+| What does "95%" mean? | 95% of intervals built this way, over repeated experiments, contain θ | Given the data, there is a 95% probability θ is in this interval |
+| Is a prior needed? | No | Yes |
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 6** — What Only the Credible Interval Can Answer
+
+*"A doctor asks: 'What is the probability that the true improvement rate is above 50%?' Which framework can answer this question, and why can the other one not? (For this posterior, P(θ > 0.5 ∣ Data) = 0.999.) State the answer in one sentence."*
+
+The Bayesian (credible-interval) framework can: θ has a posterior, so $P(\theta>0.5\mid\text{Data})=0.999$; the frequentist cannot, because θ is a fixed number and a confidence interval gives no probability for θ itself.
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 7** — The Prior Washes Out as n Grows · **Section 1** — Beta–Binomial Update
+
+*"Now suppose the trial had been 10 times larger with the same proportion: 360 of 500 patients improve, with the same prior Beta(6, 4). Find the posterior and its mean, and compare the gap between the posterior mean and the MLE with your answer to (a). What does this show about the prior as n grows?"*
+
+**Step 1 — Posterior:**
+
+$$\text{Beta}(6+360,\ 4+(500-360))=\text{Beta}(366,144)$$
+
+**Step 2 — Posterior mean:**
+
+$$\frac{366}{366+144}=\frac{366}{510}=0.7176$$
+
+**Step 3 — Gap to the MLE ($360/500=0.7200$):**
+
+$$0.7200-0.7176=0.0024$$
+
+**Step 4 — Compare:** the gap fell from 0.0200 to 0.0024 (about 8 times smaller). As $n$ grows the data outweigh the prior, so the posterior mean approaches the MLE.
+
+$$\boxed{\text{Beta}(42,18),\ 0.7000,\ \text{gap }0.0200;\quad \text{Beta}(366,144),\ 0.7176,\ \text{gap }0.0024}$$
+
+**Verified by code ✅**
+
+---
+
+### Q4 — Bayesian A/B testing [5 marks]
+
+**Full Question:** *"Bayesian A/B testing. A website is tested with two versions. Version A: 80 visitors, 10 conversions. Version B: 80 visitors, 16 conversions. Both versions start from the prior Beta(2, 2). [5]"*
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (posterior)
+
+*"Find the posterior distribution of the conversion rate for each version."*
+
+**Step 1 — Version A ($\alpha+k,\ \beta+n-k$):**
+
+$$\text{Beta}(2+10,\ 2+(80-10))=\text{Beta}(12,72)$$
+
+**Step 2 — Version B:**
+
+$$\text{Beta}(2+16,\ 2+(80-16))=\text{Beta}(18,66)$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 1** — Beta–Binomial Update (mean and MLE)
+
+*"Find the posterior mean and the MLE for each version, and the difference between the two posterior means."*
+
+**Step 1 — Posterior means ($\alpha'/(\alpha'+\beta')$):**
+
+$$A:\ \frac{12}{12+72}=\frac{12}{84}=0.1429,\qquad B:\ \frac{18}{18+66}=\frac{18}{84}=0.2143$$
+
+**Step 2 — MLEs ($k/n$):**
+
+$$A:\ \frac{10}{80}=0.1250,\qquad B:\ \frac{16}{80}=0.2000$$
+
+**Step 3 — Difference of posterior means:**
+
+$$0.2143-0.1429=0.0714\quad\left(=\frac{18-12}{84}\right)$$
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 6** — What Only the Credible Interval Can Answer
+
+*"A simulation of the two posteriors gives P(θB > θA ∣ Data) = 0.890. State in words what this means. Why can a frequentist confidence interval not make this statement?"*
+
+Given the data and the prior, there is an 89.0% probability that version B's true conversion rate is higher than A's. A frequentist treats each rate as a fixed number, so it has no probability distribution to compare, and a confidence interval makes no probability statement about the parameters.
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 6** — What Only the Credible Interval Can Answer (the two test questions)
+
+*"Write the frequentist question and the Bayesian question for this test, as in the lecture."*
+
+**Frequentist question:** Is the p-value < 0.05? Does the CI for $p_B-p_A$ exclude 0?
+
+**Bayesian question:** What is $P(B>A)$? How large is the improvement likely to be?
+
+$$\boxed{\text{Beta}(12,72),\ \text{Beta}(18,66);\ \text{means }0.1429,\ 0.2143;\ \text{MLEs }0.1250,\ 0.2000;\ \text{difference }0.0714}$$
+
+**Verified by code ✅** *(simulation of both posteriors gives $P(\theta_B>\theta_A)=0.8905$, matching the given 0.890)*
+
+---
+
+### Q5 — Which interval should we report? [4 marks]
+
+**Full Question:** *"Which interval should we report? [4]"*
+
+**Part (a) — [3 marks]**
+
+> 📖 **Concept:** **Section 8** — Which Interval Should We Report?
+
+*"For each situation, say whether you would report a confidence interval or a credible interval, and give one reason. [3]"*
+
+**(i)** *"A drug regulator requires frequentist reporting for a clinical trial."* → **Confidence interval.** The regulator requires frequentist reporting.
+
+**(ii)** *"A small pilot (n = 12) where strong data from similar products are available."* → **Credible interval.** Prior knowledge from similar products can be built in, and the prior stabilises a small sample.
+
+**(iii)** *"A dashboard that must update the estimate every day as new data arrive."* → **Credible interval.** Each day's posterior becomes the next day's prior, so it updates naturally.
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 2** — What Is a Credible Interval? (one-sentence test)
+
+*"Apply the one-sentence test from the lecture to the statement 'there is a 95% probability that the true click rate lies in [0.12, 0.22]'. Which kind of interval does it describe?"*
+
+The statement contains "there is a 95% probability that [parameter] is in…", so it describes a **credible interval**.
+
+---
+
+## Part C: Maximum Likelihood Estimation [30 marks]
+
+### Q6 — The MLE recipe and the log-likelihood [6 marks]
+
+**Full Question:** *"The MLE recipe and the log-likelihood. Three measurements x = 2, 4, 6 come from a Normal distribution with known σ² = 1 and unknown mean μ. [6]"*
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 10** — The Four-Step MLE Recipe
+
+*"List the four steps of the MLE recipe in order, with one line on what each step does."*
+
+1. **Likelihood** $L(\theta)=\prod f(x_i;\theta)$: joint probability of the independent data.
+2. **Log-likelihood** $\ell(\theta)=\sum\log f(x_i;\theta)$: turns the product into a sum.
+3. **Differentiate and set to zero** $d\ell/d\theta=0$: solve for the critical point.
+4. **Check maximum** $d^2\ell/d\theta^2<0$: confirms a maximum, not a minimum.
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 10** — The Four-Step MLE Recipe (why log)
+
+*"Why do we work with the log-likelihood instead of the likelihood itself?"*
+
+The log turns the product of densities into a sum, which is much easier to differentiate, and it has the same maximum because log is an increasing function.
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 9** — The Idea of Maximum Likelihood (evaluating ℓ at a value of μ)
+
+*"Using ℓ(μ) = −(n/2) log(2πσ²) − Σ(xᵢ − μ)²/(2σ²), compute ℓ(3) and ℓ(4)."*
+
+**Step 1 — Constant term ($n=3$, $\sigma^2=1$):**
+
+$$-\frac n2\log(2\pi\sigma^2)=-\frac32\log(2\pi)=-1.5\times1.8379=-2.7568$$
+
+**Step 2 — ℓ(3) (deviations $-1,\,1,\,3$):**
+
+$$\sum(x_i-3)^2=1+1+9=11,\qquad \ell(3)=-2.7568-\frac{11}{2\times1}=-2.7568-5.5=-8.2568$$
+
+**Step 3 — ℓ(4) (deviations $-2,\,0,\,2$):**
+
+$$\sum(x_i-4)^2=4+0+4=8,\qquad \ell(4)=-2.7568-\frac{8}{2\times1}=-2.7568-4=-6.7568$$
+
+**Part (d) — [1 mark]**
+
+> 📖 **Concept:** **Section 9** — The Idea of Maximum Likelihood (peak at $\bar x$)
+
+*"Which of the two values of μ is better supported by the data? Without any further calculation, say which value of μ maximises ℓ(μ) and why."*
+
+μ = 4 is better supported ($-6.7568>-8.2568$). The maximum of ℓ(μ) is at $\mu=\bar x=\frac{2+4+6}{3}=4$, because $\sum(x_i-\mu)^2$ is smallest there.
+
+$$\boxed{\ell(3)=-8.2568,\quad \ell(4)=-6.7568,\quad \hat\mu=4}$$
+
+**Verified by code ✅**
+
+---
+
+### Q7 — MLE for the Normal distribution [9 marks]
+
+**Full Question:** *"MLE for the Normal distribution. The quiz scores (out of 100) of 8 students are 62, 70, 75, 68, 80, 72, 77, 76. Assume that they come from a Normal distribution with unknown mean μ and unknown variance σ². [9]"*
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 11** — MLE of the Normal Mean
+
+*"Starting from the log-likelihood ℓ(μ, σ²) given above, differentiate with respect to μ, set the derivative to zero, and solve to obtain μ̂."*
+
+**Step 1 — Log-likelihood:**
+
+$$\ell(\mu,\sigma^2)=-\frac n2\log(2\pi)-\frac n2\log(\sigma^2)-\frac1{2\sigma^2}\sum(x_i-\mu)^2$$
+
+**Step 2 — Differentiate with respect to μ:**
+
+$$\frac{\partial\ell}{\partial\mu}=\frac1{\sigma^2}\sum(x_i-\mu)$$
+
+**Step 3 — Set to zero and solve:**
+
+$$\sum x_i-n\mu=0\ \Rightarrow\ \hat\mu=\frac1n\sum x_i=\bar x$$
+
+**Part (b) — [3 marks]**
+
+> 📖 **Concept:** **Section 12** — MLE of the Normal Variance
+
+*"Differentiate ℓ(μ, σ²) with respect to σ², set the derivative to zero, multiply by 2σ⁴, and solve. Use your answer to (a) to obtain σ̂²."*
+
+**Step 1 — Differentiate with respect to $\sigma^2$:**
+
+$$\frac{\partial\ell}{\partial\sigma^2}=-\frac n{2\sigma^2}+\frac1{2\sigma^4}\sum(x_i-\mu)^2$$
+
+**Step 2 — Set to zero and multiply by $2\sigma^4$:**
+
+$$-n\sigma^2+\sum(x_i-\mu)^2=0$$
+
+**Step 3 — Solve and use $\hat\mu=\bar x$:**
+
+$$\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$$
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 11** — MLE of the Normal Mean · **Section 12** — MLE of the Normal Variance · **Section 13** — Bias of the MLE Variance ($s^2$)
+
+*"Compute μ̂ and σ̂² for these 8 scores, showing the deviations xᵢ − x̄. Also compute the unbiased estimate s²."*
+
+**Step 1 — Sample mean ($\hat\mu=\sum x_i/n$):**
+
+$$\sum x_i=62+70+75+68+80+72+77+76=580,\qquad \hat\mu=\frac{580}8=72.5$$
+
+**Step 2 — Deviations and squares ($x_i-72.5$):**
+
+| $x_i$ | 62 | 70 | 75 | 68 | 80 | 72 | 77 | 76 |
+|---|---|---|---|---|---|---|---|---|
+| $x_i-\bar x$ | −10.5 | −2.5 | 2.5 | −4.5 | 7.5 | −0.5 | 4.5 | 3.5 |
+| $(x_i-\bar x)^2$ | 110.25 | 6.25 | 6.25 | 20.25 | 56.25 | 0.25 | 20.25 | 12.25 |
+
+$$\sum(x_i-\bar x)^2=110.25+6.25+6.25+20.25+56.25+0.25+20.25+12.25=232$$
+
+**Step 3 — MLE variance (divide by $n$):**
+
+$$\hat\sigma^2=\frac{232}{8}=29$$
+
+**Step 4 — Unbiased variance (divide by $n-1$):**
+
+$$s^2=\frac{232}{8-1}=\frac{232}7=33.1429$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 13** — Bias of the MLE Variance (factor $(n-1)/n$, Bessel's correction)
+
+*"Explain why σ̂² is biased low. If the true variance were σ² = 36, what is the expected value of σ̂² for n = 8? How does s² correct the bias?"*
+
+**Why biased low:** $\bar x$ is fitted to the same data, so deviations from $\bar x$ are artificially small (they are the smallest possible).
+
+**Step 1 — Expected value ($E[\hat\sigma^2]=\frac{n-1}n\sigma^2$):**
+
+$$E[\hat\sigma^2]=\frac78\times36=31.5$$
+
+**Step 2 — Correction:** $s^2=\frac n{n-1}\hat\sigma^2$ multiplies by $\frac87$, so $E[s^2]=\frac87\times31.5=36=\sigma^2$.
+
+$$\boxed{\hat\mu=72.5,\quad\hat\sigma^2=29,\quad s^2=33.1429,\quad E[\hat\sigma^2]=31.5}$$
+
+**Verified by code ✅**
+
+---
+
+### Q8 — MLE for the Exponential distribution [8 marks]
+
+**Full Question:** *"MLE for the Exponential distribution. The times (in minutes) between 5 consecutive tickets arriving at helpdesk A are 3, 8, 5, 2, 12. Model them as independent observations from an Exponential distribution with rate λ (tickets per minute). [8]"*
+
+**Part (a) — [3 marks]**
+
+> 📖 **Concept:** **Section 14** — The Exponential Distribution and Its MLE (steps 1–3)
+
+*"For n independent observations, write the likelihood and the log-likelihood. Differentiate, set the derivative to zero, and solve for λ̂."*
+
+**Step 1 — Likelihood:**
+
+$$L(\lambda)=\prod_{i=1}^n\lambda e^{-\lambda x_i}=\lambda^n e^{-\lambda\sum x_i}$$
+
+**Step 2 — Log-likelihood:**
+
+$$\ell(\lambda)=n\log\lambda-\lambda\sum x_i$$
+
+**Step 3 — Differentiate, set to zero, solve:**
+
+$$\frac{d\ell}{d\lambda}=\frac n\lambda-\sum x_i=0\ \Rightarrow\ \hat\lambda=\frac n{\sum x_i}=\frac1{\bar x}$$
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 14** — The Exponential Distribution and Its MLE (step 4) · **Section 10** — Four-Step Recipe
+
+*"Find the second derivative and show that the critical point is a maximum."*
+
+**Step 1 — Second derivative:**
+
+$$\frac{d^2\ell}{d\lambda^2}=-\frac n{\lambda^2}$$
+
+**Step 2 — Sign:** $n>0$ and $\lambda^2>0$, so $d^2\ell/d\lambda^2<0$ for every $\lambda>0$. The function is concave, so $\hat\lambda$ is a maximum.
+
+**Part (c) — [1 mark]**
+
+> 📖 **Concept:** **Section 14** — The Exponential Distribution and Its MLE (rate and mean)
+
+*"Compute λ̂ for helpdesk A and the estimated mean time between tickets."*
+
+**Step 1 — Sum:**
+
+$$\sum x_i=3+8+5+2+12=30$$
+
+**Step 2 — Rate ($n/\sum x_i$):**
+
+$$\hat\lambda_A=\frac5{30}=\frac16=0.1667\text{ tickets per minute}$$
+
+**Step 3 — Mean time ($1/\hat\lambda$):**
+
+$$\frac1{\hat\lambda_A}=6\text{ minutes}$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 9** — The Idea of Maximum Likelihood (evaluate ℓ, largest is best) · **Section 14** — Exponential MLE
+
+*"Evaluate ℓ(λ) = n log λ − λ Σxᵢ at λ = 0.10, λ = 1/6 and λ = 0.25 for helpdesk A. Show that the largest value is at λ̂."*
+
+**Step 1 — λ = 0.10 ($n\log\lambda-\lambda\sum x_i$, $n=5$, $\sum x_i=30$):**
+
+$$\ell(0.10)=5\log(0.10)-0.10\times30=5\times(-2.3026)-3=-11.5129-3=-14.5129$$
+
+**Step 2 — λ = 1/6:**
+
+$$\ell(1/6)=5\log(1/6)-\tfrac16\times30=5\times(-1.7918)-5=-8.9588-5=-13.9588$$
+
+**Step 3 — λ = 0.25:**
+
+$$\ell(0.25)=5\log(0.25)-0.25\times30=5\times(-1.3863)-7.5=-6.9315-7.5=-14.4315$$
+
+**Step 4 — Compare:** $-13.9588>-14.4315>-14.5129$, so the largest value is at $\lambda=1/6=\hat\lambda$.
+
+**Part (e) — [1 mark]**
+
+> 📖 **Concept:** **Section 14** — The Exponential Distribution and Its MLE
+
+*"Helpdesk B has 4 waiting times: 1, 3, 2, 2 minutes. Find λ̂ for B. How many times faster do tickets arrive at B than at A?"*
+
+**Step 1 — Rate for B:**
+
+$$\sum x_i=1+3+2+2=8,\qquad \hat\lambda_B=\frac48=0.5$$
+
+**Step 2 — Ratio:**
+
+$$\frac{\hat\lambda_B}{\hat\lambda_A}=\frac{0.5}{1/6}=0.5\times6=3$$
+
+Tickets arrive 3 times faster at B.
+
+$$\boxed{\hat\lambda_A=\tfrac16=0.1667,\ \text{mean }6\text{ min};\quad \hat\lambda_B=0.5;\quad 3\text{ times faster}}$$
+
+**Verified by code ✅**
+
+---
+
+### Q9 — Properties of MLE [7 marks]
+
+**Full Question:** *"Properties of MLE. [7]"*
+
+**Part (a) — [2 marks]**
+
+> 📖 **Concept:** **Section 15** — Properties of MLE
+
+*"Match each property with its meaning."*
+
+| Property | Meaning |
+|---|---|
+| 1. Consistency | **Q** — as $n\to\infty$ the estimate converges to the true value |
+| 2. Asymptotic normality | **S** — for large $n$ approximately Normal around the true value (makes confidence intervals possible) |
+| 3. Asymptotic efficiency | **R** — for large $n$ no other estimator has smaller variance (Cramér–Rao) |
+| 4. Invariance | **P** — the MLE of $g(\theta)$ is $g$ applied to the MLE of θ |
+
+**Part (b) — [1 mark]**
+
+> 📖 **Concept:** **Section 15** — Properties of MLE (invariance)
+
+*"Using your answer to Question 7(c), write down the MLE of the standard deviation σ (not σ²), and name the property that you used."*
+
+**Step 1 — Invariance with $g(t)=\sqrt t$ and $\hat\sigma^2=29$:**
+
+$$\hat\sigma=\sqrt{\hat\sigma^2}=\sqrt{29}=5.3852$$
+
+Property used: **invariance**.
+
+**Part (c) — [2 marks]**
+
+> 📖 **Concept:** **Section 15** — Properties of MLE (SE $\propto1/\sqrt n$)
+
+*"The standard error of an MLE shrinks like 1/√n. If the standard error is 2.0 when n = 25, find the standard error when n = 100, and the sample size needed to bring it down to 0.2."*
+
+**Step 1 — Constant ($\text{SE}=c/\sqrt n$):**
+
+$$c=\text{SE}\times\sqrt n=2.0\times\sqrt{25}=2.0\times5=10$$
+
+**Step 2 — SE at n = 100:**
+
+$$\text{SE}=\frac{10}{\sqrt{100}}=\frac{10}{10}=1.0$$
+
+**Step 3 — n for SE = 0.2:**
+
+$$\sqrt n=\frac{c}{\text{SE}}=\frac{10}{0.2}=50\ \Rightarrow\ n=50^2=2500$$
+
+**Part (d) — [2 marks]**
+
+> 📖 **Concept:** **Section 12** — MLE of the Normal Variance · **Section 13** — Bias of the MLE Variance
+
+*"A tiny sample has only two values: 4 and 8. Compute σ̂² (divisor n) and s² (divisor n − 1). Which is larger, and why does dividing by n make the deviations 'too small'?"*
+
+**Step 1 — Mean and deviations:**
+
+$$\bar x=\frac{4+8}2=6,\qquad(4-6)^2+(8-6)^2=4+4=8$$
+
+**Step 2 — MLE variance (÷ n):**
+
+$$\hat\sigma^2=\frac82=4$$
+
+**Step 3 — Unbiased variance (÷ n − 1):**
+
+$$s^2=\frac8{2-1}=8$$
+
+$s^2$ is larger. Deviations are measured from $\bar x$, the point that minimises $\sum(x_i-\mu)^2$, so they are smaller than deviations from the true μ; dividing the sum by $n$ (instead of $n-1$) keeps this shrink, which is the bias.
+
+$$\boxed{\text{(b) }5.3852;\quad\text{(c) SE}=1.0,\ n=2500;\quad\text{(d) }\hat\sigma^2=4,\ s^2=8}$$
+
+**Verified by code ✅**
+
+---
+
+# PAST PAPER SOLUTIONS
+
+> 💡 No Mid-1, Mid-2, CT-1, Makeup or Final question covers credible intervals or MLE (searched all four papers). Nothing to add here yet.
+
+---
+
+# GENERAL STRATEGIES
+
+## Strategy 1 — Credible Interval from a Beta Posterior
+
+**When asked:** "Write the posterior … write the 95% credible interval … state the probability statement."
+
+**Steps to follow:**
+1. Posterior = Beta$(\alpha+k,\ \beta+n-k)$.
+2. Interval = 2.5th and 97.5th percentiles (given, or from software).
+3. Say: "Given the data (and prior), there is a 95% probability that θ lies in $[a,b]$."
+
+**Shortcut to remember:** lower level (90%) → narrower; 2.5% + 2.5% cut off leaves 95%.
+
+**Maths:** **Section 1** (posterior update) · **Section 2** (the probability statement) · **Section 3** (percentiles, level vs width)
+
+**Worked in:** Q2(b), Q2(d), Q2(e), Q2(f)
+
+## Strategy 2 — Posterior Mean, MAP, MLE and Prior Effect
+
+**When asked:** "Compute the posterior mean, the MAP and the MLE … compare the gap … what happens as n grows?"
+
+**Steps to follow:**
+1. Posterior Beta$(\alpha',\beta')$.
+2. Mean $\alpha'/(\alpha'+\beta')$; MAP $(\alpha'-1)/(\alpha'+\beta'-2)$; MLE $k/n$.
+3. Gap = MLE − posterior mean; the larger $n$, the smaller the gap.
+
+**Shortcut to remember:** prior strength = $\alpha+\beta$ pseudo-observations.
+
+**Maths:** **Section 1** (mean, MAP, MLE formulas) · **Section 7** (the prior washes out)
+
+**Worked in:** Q2(a), Q2(c), Q3(a), Q3(d), Q4(b)
+
+## Strategy 3 — Confidence vs Credible (Wording Questions)
+
+**When asked:** "What is random? What does 95% mean? Is a prior needed?" / "Which interval would you report?" / "Which kind of interval does this statement describe?"
+
+**Steps to follow:**
+1. Run the one-sentence test: "probability that the parameter is in…" → credible.
+2. Confidence: interval random, 95% of repeated intervals, no prior. Credible: θ random, probability given data, prior needed.
+3. Report: regulator / frequentist audience → confidence; prior knowledge, small $n$, daily updates → credible.
+
+**Shortcut to remember:** only the Bayesian can say $P(\theta>0.5)$ or $P(B>A)$.
+
+**Maths:** **Section 2** (definition and one-sentence test) · **Section 4** (confidence interval) · **Section 5** (head-to-head table) · **Section 8** (which to report)
+
+**Worked in:** Q1(a), Q1(b), Q3(b), Q3(c), Q5(a), Q5(b)
+
+## Strategy 4 — Bayesian A/B Test
+
+**When asked:** "Find the posterior for each version … what does $P(\theta_B>\theta_A)$ mean?"
+
+**Steps to follow:**
+1. Two Beta–Binomial updates from the same prior.
+2. Posterior means (and MLEs if asked); subtract.
+3. Read $P(B>A)$ as "given the data, probability B is better".
+
+**Shortcut to remember:** frequentist asks p < 0.05; Bayesian asks $P(B>A)$.
+
+**Maths:** **Section 1** (two Beta–Binomial updates) · **Section 6** (what $P(B>A)$ means)
+
+**Worked in:** Q4(a), Q4(b), Q4(c), Q4(d)
+
+## Strategy 5 — Derive an MLE (Four-Step Recipe)
+
+**When asked:** "Write the likelihood and log-likelihood. Differentiate … solve … show that it is a maximum."
+
+**Steps to follow:**
+1. $L=\prod f(x_i;\theta)$.
+2. $\ell=\sum\log f(x_i;\theta)$.
+3. $d\ell/d\theta=0$, solve.
+4. $d^2\ell/d\theta^2<0$.
+
+**Shortcut to remember:** Normal: $\hat\mu=\bar x$, $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$ (multiply the σ² equation by $2\sigma^4$). Exponential: $\hat\lambda=1/\bar x$, second derivative $-n/\lambda^2$.
+
+Exponential: $\hat\lambda=1/\bar x$, second derivative $-n/\lambda^2$.
+
+**Maths:** **Section 10** (the four steps) · **Section 11** (Normal mean) · **Section 12** (Normal variance) · **Section 14** (Exponential)
+
+**Worked in:** Q6(a), Q6(b), Q7(a), Q7(b), Q8(a), Q8(b)
+
+## Strategy 6 — Compute MLE Numbers
+
+**When asked:** "Compute μ̂ and σ̂² … compute λ̂ … estimated mean time."
+
+**Steps to follow:**
+1. Sum the data; $\bar x=\sum x_i/n$.
+2. Normal: list $x_i-\bar x$, square, add, divide by $n$ ($\hat\sigma^2$) or $n-1$ ($s^2$).
+3. Exponential: $\hat\lambda=n/\sum x_i$; mean $=1/\hat\lambda$.
+
+**Shortcut to remember:** compare two rates by their ratio $\hat\lambda_B/\hat\lambda_A$.
+
+**Maths:** **Section 11** ($\bar x$) · **Section 12** ($\hat\sigma^2$) · **Section 13** ($s^2$) · **Section 14** ($\hat\lambda$)
+
+**Worked in:** Q7(c), Q8(c), Q8(e), Q9(d)
+
+## Strategy 7 — Evaluate a Log-Likelihood
+
+**When asked:** "Compute ℓ(μ) at …" / "Evaluate ℓ(λ) at … show the largest is at λ̂."
+
+**Steps to follow:**
+1. Constant term ($-\frac n2\log(2\pi\sigma^2)$) or $n\log\lambda$.
+2. Penalty term ($\sum(x_i-\mu)^2/(2\sigma^2)$) or $\lambda\sum x_i$.
+3. Subtract; the largest ℓ is the best-supported value (it is at $\bar x$ or $1/\bar x$).
+
+**Shortcut to remember:** work with the sums once; reuse them for every value of the parameter.
+
+**Maths:** **Section 9** (Normal log-likelihood) · **Section 14** (Exponential log-likelihood)
+
+**Worked in:** Q6(c), Q6(d), Q8(d)
+
+## Strategy 8 — Bias of σ̂² and Properties
+
+**When asked:** "Why is σ̂² biased? Expected value? How does s² correct it?" / "Match the properties" / "SE when n changes".
+
+**Steps to follow:**
+1. $E[\hat\sigma^2]=\frac{n-1}n\sigma^2$; $s^2=\frac n{n-1}\hat\sigma^2$ is unbiased.
+2. Invariance: apply $g$ to the MLE ($\hat\sigma=\sqrt{\hat\sigma^2}$).
+3. SE $=c/\sqrt n$: find $c=\text{SE}\times\sqrt n$, then substitute.
+
+**Shortcut to remember:** halving SE needs 4 times the sample size.
+
+**Maths:** **Section 13** (bias factor) · **Section 15** (properties, SE)
+
+**Worked in:** Q1(c), Q1(e), Q7(d), Q9(a), Q9(b), Q9(c)
+
+## Quick Decision Chart
+
+```
+What type of question is it?
+│
+├── "write the posterior … 95% credible interval … statement" ──→ Strategy 1
+├── "posterior mean, MAP, MLE … gap … as n grows" ──────────────→ Strategy 2
+├── "what is random … what does 95% mean … which interval" ─────→ Strategy 3
+├── "A/B test … P(θB > θA) … frequentist vs Bayesian question" ─→ Strategy 4
+├── "write the likelihood … differentiate … show maximum" ──────→ Strategy 5
+├── "compute μ̂, σ̂², s², λ̂ for these data" ─────────────────────→ Strategy 6
+├── "compute ℓ(μ) / ℓ(λ) at … which is larger" ─────────────────→ Strategy 7
+└── "biased … expected value … match properties … SE" ──────────→ Strategy 8
+```
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){
+var md=document.getElementById('md').textContent, maths=[];
+// 1. protect math (outside code fences)
+function protect(s){
+  return s.replace(/\$\$([\s\S]+?)\$\$/g,function(_,m){maths.push([m,true]);return '@@M'+(maths.length-1)+'@@'})
+          .replace(/\$([^\$\n]+?)\$/g,function(_,m){maths.push([m,false]);return '@@M'+(maths.length-1)+'@@'});
+}
+var parts=md.split(/(```[\s\S]*?```)/g).map(function(p,i){return i%2?p:protect(p)}).join('');
+var html=marked.parse(parts,{gfm:true,breaks:true});
+html=html.replace(/@@M(\d+)@@/g,function(_,i){var m=maths[+i];try{return katex.renderToString(m[0],{displayMode:m[1],throwOnError:false})}catch(e){return m[0]}});
+var doc=document.getElementById('doc');doc.innerHTML=html;
+doc.querySelectorAll('table').forEach(function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+
+
+// 2b. readability: mark Part / Step labels, concept lines
+// drop old '(HTML → Panel N)' pointer lines: the visual is already on the page
+doc.querySelectorAll('p').forEach(function(p){var x=p.textContent.trim();if(/^\(HTML\s*(\u2192|->)\s*Panel/.test(x)&&x.slice(-1)===')'&&x.length<170)p.remove()});
+doc.querySelectorAll('p').forEach(function(p){var s=p.firstElementChild;if(!s||s.tagName!=='STRONG'||p.firstChild!==s)return;var x=s.textContent;
+  if(/^Part \([a-z]\)\([ivx]+\)/.test(x))p.className='part-h sub';
+  else if(/^Part \(/.test(x)&&p.textContent.length<140)p.className='part-h';
+  else if(/^Step \d/.test(x))p.className='step-h';});
+doc.querySelectorAll('blockquote').forEach(function(b){if(b.textContent.trim().indexOf('📖')===0)b.className='concept'});
+// 2. headings, ids, contents
+var hs=[].slice.call(doc.querySelectorAll('h1,h2,h3')),side=document.getElementById('side'),links=[];
+function ht(h){var c=h.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
+var first=hs[0];side.innerHTML='<p class="t">'+(first?ht(first).replace(/&/g,'&amp;').replace(/</g,'&lt;'):'Notes')+'</p>';
+hs.forEach(function(h,i){h.id='h'+i;
+  var tag=h.tagName,txt=ht(h),inQ=/^Q\d+/.test(txt);
+  if(i===0)return;
+  if(tag==='H1'){h.classList.add('part');var g=document.createElement('div');g.className='g';g.textContent=txt;side.appendChild(g);return}
+  if(tag==='H3'&&!inQ)return;
+  var a=document.createElement('a');a.href='#h'+i;a.textContent=txt.length>64?txt.slice(0,62)+'…':txt;if(tag==='H3')a.className='q';
+  a.onclick=function(e){e.preventDefault();h.scrollIntoView();document.getElementById('side').classList.remove('open');try{history.replaceState(null,'','#h'+i)}catch(_){}};
+  side.appendChild(a);links.push([a,h]);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l[0].classList.toggle('on',l[1]===e.target)});var on=side.querySelector('a.on');if(on){var r=on.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)on.scrollIntoView({block:'center'})}}})},{rootMargin:'0px 0px -75% 0px'});
+links.forEach(function(l){io.observe(l[1])});
+
+// 2c. link 'Section N' mentions to the section heading
+var secId={};hs.forEach(function(h){if(h.tagName!=='H2')return;var m=/^(\d+)\.\s/.exec(ht(h));if(m)secId[m[1]]=h.id});
+(function(){var w=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var e=n.parentElement;if(!e||e.closest('h1,h2,h3,h4,code,pre,.katex,a'))return NodeFilter.FILTER_REJECT;return /Section \d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),nodes=[],n;
+ while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(n){var parts=n.nodeValue.split(/(Section \d{1,2})(?!\d)/),f=document.createDocumentFragment(),changed=false;
+  parts.forEach(function(s){var m=/^Section (\d{1,2})$/.exec(s);if(m&&secId[m[1]]){var a=document.createElement('a');a.className='xref';a.href='#'+secId[m[1]];a.textContent=s;a.onclick=function(e){e.preventDefault();document.getElementById(secId[m[1]]).scrollIntoView();try{history.replaceState(null,'','#'+secId[m[1]])}catch(_){}};f.appendChild(a);changed=true}else f.appendChild(document.createTextNode(s))});
+  if(changed)n.parentNode.replaceChild(f,n)})})();
+
+// 2d. 'Used in' strips: assignment parts, past papers and examples that rely on each section
+var pid=0,owner=null,qn=null,uses={},exs={},curSec=null,labs={};
+function oid(el){if(!el.id)el.id='u'+(pid++);return el.id}
+doc.querySelectorAll('h2,h3,p,blockquote.concept').forEach(function(e){var t=e.tagName;
+ if(t==='H3'){var m=/^Q(\d+)/.exec(ht(e));qn=m?m[1]:null;owner=m?{lab:'Q'+m[1],el:e,kind:'a'}:null;if(m)labs['Q'+m[1]]=e;return}
+ if(t==='H2'){var x=ht(e),n1=/^(\d+)\.\s/.exec(x);curSec=n1?n1[1]:null;var m2=/^((?:Final|Mid|CT|Makeup)[^\u2014]*?)\s+\u2014/.exec(x);owner=m2?{lab:m2[1].trim(),el:e,kind:'p'}:null;qn=null;return}
+ if(t==='P'){if(e.classList.contains('part-h')){var m3=/^Part (\([a-z]\)(?:\([ivx]+\))?)/.exec(e.textContent);if(m3&&qn){owner={lab:'Q'+qn+m3[1],el:e,kind:'a'};labs[owner.lab]=e}return}
+  var s=e.firstElementChild;if(curSec&&s&&s.tagName==='STRONG'&&e.firstChild===s&&/^Example/.test(s.textContent)){(exs[curSec]=exs[curSec]||[]).push(e)}return}
+ if(t==='BLOCKQUOTE'&&owner){var re=/Section (\d+)/g,mm,seen={};while(mm=re.exec(e.textContent)){var k=mm[1];if(seen[k])continue;seen[k]=1;var L=(uses[k]=uses[k]||[]);if(!L.some(function(o){return o.lab===owner.lab}))L.push(owner)}}
+});
+function go(id){var el=document.getElementById(id);if(!el)return;el.scrollIntoView();try{history.replaceState(null,'','#'+id)}catch(_){}}
+function chip(txt,el){var a=document.createElement('a');a.href='#'+oid(el);a.textContent=txt;a.onclick=function(ev){ev.preventDefault();go(el.id)};return a}
+function grp(d,k,items){if(!items.length)return;var s=document.createElement('span');s.className='k';s.textContent=k;d.appendChild(s);items.forEach(function(c){d.appendChild(c)})}
+Object.keys(secId).forEach(function(n){var h=document.getElementById(secId[n]),A=uses[n]||[],E=exs[n]||[];if(!A.length&&!E.length)return;
+ var d=document.createElement('div');d.className='uses';
+ grp(d,'Examples',E.map(function(p,i){return chip(E.length>1?'Example '+(i+1):'Worked example',p)}));
+ grp(d,'Assignment',A.filter(function(o){return o.kind==='a'}).map(function(o){return chip(o.lab,o.el)}));
+ grp(d,'Past papers',A.filter(function(o){return o.kind==='p'}).map(function(o){return chip(o.lab,o.el)}));
+ h.parentNode.insertBefore(d,h.nextSibling)});
+// 2d. 'Worked in' lines (strategies): Q7(c) etc. become links to that part
+doc.querySelectorAll('p').forEach(function(p){if(!/^Worked in/.test(p.textContent))return;
+ var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())ns.push(n);
+ ns.forEach(function(n){var parts=n.nodeValue.split(/(Q\d+(?:\([a-z]\))?(?:\([ivx]+\))?)/),f=document.createDocumentFragment();
+  parts.forEach(function(s){var el=labs[s];if(el&&/^Q/.test(s)){var a=document.createElement('a');a.className='xref';a.href='#'+oid(el);a.textContent=s;a.onclick=function(ev){ev.preventDefault();go(el.id)};f.appendChild(a)}else f.appendChild(document.createTextNode(s))});
+  n.parentNode.replaceChild(f,n)})});
+// 2e. section headings: small accent label above a bigger title
+function lead(h,re,label,cls){var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n=w.nextNode();if(!n)return;n.nodeValue=n.nodeValue.replace(re,'');var s=document.createElement('span');s.className='sn';s.textContent=label;h.insertBefore(s,h.firstChild);h.classList.add(cls)}
+hs.forEach(function(h,i){if(i===0||h.tagName==='H1')return;var x=ht(h),m;
+ if(h.tagName==='H2'){
+  if(m=/^(\d+)\.\s/.exec(x))lead(h,/^\d+\.\s+/,'Section '+m[1],'sec');
+  else if(m=/^Strategy (\d+)\s+\u2014\s*/.exec(x))lead(h,/^Strategy \d+\s+\u2014\s*/,'Strategy '+m[1],'sec');
+  else if(m=/^((?:Final|Mid|CT|Makeup)[^\u2014]*?)\s+\u2014\s*/.exec(x))lead(h,/^[^\u2014]*\u2014\s*/,'Past paper \u00b7 '+m[1].trim(),'sec')}
+ else if(h.tagName==='H3'&&(m=/^Q(\d+)\s+\u2014\s*/.exec(x)))lead(h,/^Q\d+\s+\u2014\s*/,'Assignment \u00b7 Q'+m[1],'qh')});
+var mb=document.getElementById('menu');mb.onclick=function(){var o=side.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+
+// 3. visuals
+function lg(z){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.5395239384953e-5],y=z,t=z+5.5;t-=(z+.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/z)}
+function bpdf(x,a,b){if(x<=0||x>=1)return 0;return Math.exp((a-1)*Math.log(x)+(b-1)*Math.log(1-x)+lg(a+b)-lg(a)-lg(b))}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
+function Phi(x){return .5*(1+erf(x/Math.SQRT2))}
+function zstar(p){var lo=0,hi=8;for(var i=0;i<60;i++){var m=(lo+hi)/2;(2*Phi(m)-1<p)?lo=m:hi=m}return (lo+hi)/2}
+var W=600,H=210,M=28,N=240;
+function curve(y,mx,cls,x0,x1){var d='';y.forEach(function(v,i){d+=(i?'L':'M')+(M+i/N*(W-2*M)).toFixed(1)+' '+(H-26-v/mx*(H-56)).toFixed(1)});return '<path class="'+cls+'" d="'+d+'"/>'}
+function X(x,x0,x1){return M+(x-x0)/(x1-x0)*(W-2*M)}
+function axis(x0,x1,ticks){var s='<line class="ax" x1="'+M+'" y1="'+(H-26)+'" x2="'+(W-M)+'" y2="'+(H-26)+'"/>';ticks.forEach(function(t){s+='<text x="'+X(t,x0,x1)+'" y="'+(H-10)+'" text-anchor="middle">'+t+'</text>'});return s}
+function vline(x,x0,x1,l,col,dy){var p=X(x,x0,x1);return '<line class="vl" x1="'+p+'" y1="24" x2="'+p+'" y2="'+(H-26)+'" stroke="'+col+'"/><text x="'+p+'" y="'+(20-(dy||0))+'" text-anchor="middle" style="fill:'+col+'">'+l+'</text>'}
+function legend(items){var s='';items.forEach(function(it,i){s+='<line x1="'+(M+4)+'" x2="'+(M+26)+'" y1="'+(16+i*15)+'" y2="'+(16+i*15)+'" class="'+it[1]+'" style="stroke-width:1.8"/><text class="lg" x="'+(M+32)+'" y="'+(20+i*15)+'">'+it[0]+'</text>'});return s}
+function grid(f,x0,x1){var a=[];for(var i=0;i<=N;i++)a.push(f(x0+(x1-x0)*i/N));return a}
+function svg(inner,h){return '<svg viewBox="0 0 '+W+' '+(h||H)+'" role="img">'+inner+'</svg>'}
+var f4=function(v){return isNaN(v)?'n/a':v.toFixed(4)};
+var cssv=function(n){return 'var(--'+n+')'};
+
+function panel(o){
+  var d=document.createElement('details');d.className='viz';d.open=true;
+  d.innerHTML='<summary><b>Interactive</b> · '+o.title+'</summary><div class="why"></div><div class="pr"></div><div class="ct"></div><div class="plot"></div><div class="out"></div><div class="read"></div>';
+  var wy=d.querySelector('.why'),rd=d.querySelector('.read'),pr=d.querySelector('.pr'),ct=d.querySelector('.ct'),pl=d.querySelector('.plot'),ou=d.querySelector('.out'),v={},ins={},vs={};
+  o.ctrls.forEach(function(c){v[c.k]=c.v;var l=document.createElement('label');l.innerHTML='<span class="n">'+c.n+'</span><input type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.v+'" aria-label="'+c.n+'"><b></b>';ct.appendChild(l);if(c.hidden)l.style.display='none';ins[c.k]=l.querySelector('input');vs[c.k]=l.querySelector('b');ins[c.k].oninput=function(){v[c.k]=+this.value;draw()}});
+  function draw(){o.ctrls.forEach(function(c){if(c.maxOf){var m=v[c.maxOf];ins[c.k].max=m;if(v[c.k]>m)v[c.k]=m;ins[c.k].value=v[c.k]}vs[c.k].textContent=v[c.k]});var r=o.draw(v);pl.innerHTML=r.svg||'';ou.innerHTML=r.out||'';rd.innerHTML=o.read?'<b>In words.</b> '+o.read(v):'';rd.style.display=o.read?'':'none'}
+  function set(p){for(var k in p){v[k]=p[k];ins[k].value=p[k]}draw()}
+  (o.presets||[]).forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){set(p[1])};pr.appendChild(b)});
+  (o.buttons||[]).forEach(function(p){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){p[1](v,draw,ou)};pr.appendChild(b)});
+  wy.innerHTML=(o.what?'<p><b>What this shows.</b> '+o.what+'</p>':'')+(o.how?'<p><b>Try this.</b> '+o.how+'</p>':'');wy.style.display=(o.what||o.how)?'':'none';
+  o.ctrls.forEach(function(c){ins[c.k].max=c.max});draw();return d}
+
+var P={};
+// Bayes (sec 2)
+P.bayes=function(){return panel({title:'Bayes’ theorem with your own numbers (phishing example, HW Q2)',
+ what:"Bayes' theorem answers: <i>I just saw an urgent email, so how likely is it phishing?</i> The bar is every urgent email. The dark part is the urgent emails that really are phishing, so its share is the posterior P(phish | urgent).",
+ how:"Drag the sliders and watch the dark share change. <b>Rare phishing</b>: ‘urgent’ is far more common in phishing mail, but phishing is so rare that most urgent emails are still legit. <b>Weak signal</b>: if legit mail is urgent almost as often, seeing ‘urgent’ tells you little.",
+ read:function(v){var j1=v.a*v.p,j0=v.b*(1-v.p),N=1000;return 'Picture '+N+' emails: '+Math.round(N*v.p)+' are phishing and '+Math.round(N*j1)+' of those are urgent; '+Math.round(N*(1-v.p))+' are legit and '+Math.round(N*j0)+' of those are urgent. Among the '+Math.round(N*(j1+j0))+' urgent emails, '+Math.round(N*j1)+' are phishing, which is <b>'+(100*j1/(j1+j0)).toFixed(1)+'%</b>.'},
+
+ ctrls:[{k:'p',n:'P(phish)',min:.01,max:.99,step:.01,v:.2},{k:'a',n:'P(urgent | phish)',min:.01,max:.99,step:.01,v:.5},{k:'b',n:'P(urgent | legit)',min:.01,max:.99,step:.01,v:.04}],
+ presets:[['HW Q2 values',{p:.2,a:.5,b:.04}],['Rare phishing',{p:.02,a:.5,b:.04}],['Weak signal',{p:.2,a:.5,b:.45}]],
+ draw:function(v){var j1=v.a*v.p,j0=v.b*(1-v.p),ev=j1+j0,post=j1/ev,w=540;
+  var s='<rect x="30" y="20" width="'+(w*post)+'" height="30" fill="'+cssv('fg')+'"/><rect x="'+(30+w*post)+'" y="20" width="'+(w*(1-post))+'" height="30" fill="'+cssv('line')+'"/>'+
+   '<text x="30" y="68">phish and urgent: '+j1.toFixed(4)+'</text><text x="570" y="68" text-anchor="end">legit and urgent: '+j0.toFixed(4)+'</text><text x="30" y="90">Among all urgent emails, the dark share is the posterior.</text>';
+  return {svg:svg(s,100),out:'<b>P(phish, urgent)</b> = P(urgent | phish) × P(phish) = '+v.a.toFixed(2)+' × '+v.p.toFixed(2)+' = <b>'+j1.toFixed(4)+'</b>\n<b>P(legit, urgent)</b> = P(urgent | legit) × P(legit) = '+v.b.toFixed(2)+' × '+(1-v.p).toFixed(2)+' = <b>'+j0.toFixed(4)+'</b>\n<b>P(urgent)</b> = '+j1.toFixed(4)+' + '+j0.toFixed(4)+' = <b>'+ev.toFixed(4)+'</b>\n<b>P(phish | urgent)</b> = '+j1.toFixed(4)+' ÷ '+ev.toFixed(4)+' = <b>'+post.toFixed(4)+'</b>'}}})};
+// Beta shapes (sec 5)
+P.beta=function(){return panel({title:'Beta(α, β) shapes',
+ what:"A Beta curve is a belief about an unknown probability θ (for example a click rate) between 0 and 1. The height of the curve shows how plausible each value of θ is. Think of α as successes already seen and β as failures already seen.",
+ how:"Raise α: the peak moves right. Raise β: it moves left. Raise both together: the curve narrows, a stronger belief. Uniform (1,1) means “no idea”: every θ equally plausible.",
+ read:function(v){var s=v.a+v.b,m=v.a/s;return 'The average belief is θ ≈ <b>'+(100*m).toFixed(1)+'%</b>. Since α+β = '+s+', this prior is worth about '+s+' imaginary trials, so it is a <b>'+(s<5?'weak':s<20?'moderate':'strong')+'</b> belief.'},
+
+ ctrls:[{k:'a',n:'α',min:.5,max:30,step:.5,v:2},{k:'b',n:'β',min:.5,max:30,step:.5,v:5}],
+ presets:[['Uniform (1,1)',{a:1,b:1}],['Jeffreys (½,½)',{a:.5,b:.5}],['Beta(2,18)',{a:2,b:18}],['Beta(5,5)',{a:5,b:5}],['Beta(2,1)',{a:2,b:1}],['Beta(20,20)',{a:20,b:20}]],
+ draw:function(v){var y=grid(function(x){return bpdf(Math.min(Math.max(x,1e-4),1-1e-4),v.a,v.b)},0,1),mx=Math.min(Math.max.apply(null,y),12),mean=v.a/(v.a+v.b),mode=(v.a>1&&v.b>1)?(v.a-1)/(v.a+v.b-2):NaN,sd=Math.sqrt(v.a*v.b/((v.a+v.b)*(v.a+v.b)*(v.a+v.b+1)));
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(y.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(mean,0,1,'mean',cssv('acc'))),out:'mean α/(α+β) = <b>'+f4(mean)+'</b>   mode (α−1)/(α+β−2) = <b>'+f4(mode)+'</b>   SD = <b>'+f4(sd)+'</b>   prior “sample size” α+β = <b>'+(v.a+v.b)+'</b>'}}})};
+// Beta-binomial (sec 6)
+P.bb=function(){return panel({title:'Beta–Binomial update: prior → posterior',
+ what:"Start with a prior belief Beta(α, β) (light curve). Observe k successes in n trials. The belief updates to the posterior (dark curve). The update is just addition: successes go onto α, failures onto β.",
+ how:"Press a preset, then slide n and k. With few trials the posterior stays near the prior. With many trials the data takes over and the curve narrows around k/n.",
+ read:function(v){var w=(v.a+v.b)/(v.a+v.b+v.n);return 'New α = '+v.a+' + '+v.k+' = <b>'+(v.a+v.k)+'</b>, new β = '+v.b+' + '+(v.n-v.k)+' = <b>'+(v.b+v.n-v.k)+'</b>. The prior carries <b>'+(100*w).toFixed(0)+'%</b> of the weight and the data ('+v.n+' trials) carries <b>'+(100*(1-w)).toFixed(0)+'%</b>.'},
+
+ ctrls:[{k:'a',n:'prior α',min:1,max:50,v:2},{k:'b',n:'prior β',min:1,max:400,v:18},{k:'n',n:'trials n',min:0,max:1000,v:200},{k:'k',n:'successes k',min:0,max:200,v:34,maxOf:'n'}],
+ presets:[['CTR: Beta(2,18), 34/200',{a:2,b:18,n:200,k:34}],['Crash: Beta(2,38), 30/500',{a:2,b:38,n:500,k:30}],['Day 1: Beta(3,7), 9/50',{a:3,b:7,n:50,k:9}]],
+ draw:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),mean=A/(A+B),mode=A>1&&B>1?(A-1)/(A+B-2):NaN,sd=Math.sqrt(A*B/((A+B)*(A+B)*(A+B+1)));
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(pr,mx,'c-prior')+curve(po,mx,'c-post')+vline(mean,0,1,'post. mean',cssv('acc'))+legend([['prior','c-prior'],['posterior','c-post']])),out:'posterior = Beta(α+k, β+n−k) = Beta(<b>'+A+', '+B+'</b>)   mean = <b>'+f4(mean)+'</b>   mode = <b>'+f4(mode)+'</b>   SD = <b>'+f4(sd)+'</b>   prior weight = (α+β)/(α+β+n) = <b>'+f4((v.a+v.b)/(v.a+v.b+v.n))+'</b>'}}})};
+// Sensitivity (sec 9)
+P.sens=function(){return panel({title:'Prior sensitivity: three priors, same data (slide 19)',
+ what:"Three people start with different priors (uniform, a firm 50-50, a pessimist) and then see the same data. The curves show where each ends up. If they end close together, the prior did not matter much.",
+ how:"Start with n = 5 (little data): the three posteriors disagree. Slide n upward: they squeeze together, because more data outweighs any prior.",
+ read:function(v){var m=[[1,1],[10,10],[1,5]].map(function(q){return (q[0]+v.k)/(q[0]+q[1]+v.n)}),sp=Math.max.apply(null,m)-Math.min.apply(null,m);return 'Posterior means: <b>'+m.map(f4).join(', ')+'</b>, spread <b>'+f4(sp)+'</b>. '+(sp<.05?'The three beliefs nearly agree: the data has overpowered the prior.':'They still disagree: with this little data the prior matters.')},
+
+ ctrls:[{k:'n',n:'trials n',min:1,max:1000,v:5},{k:'k',n:'successes k',min:0,max:5,v:4,maxOf:'n'}],
+ presets:[['n = 5, k = 4',{n:5,k:4}],['n = 1000, k = 800',{n:1000,k:800}],['n = 50, k = 40',{n:50,k:40}]],
+ draw:function(v){var pri=[[1,1,'c-a','Uniform Beta(1,1)'],[10,10,'c-c','Beta(10,10)'],[1,5,'c-b','Beta(1,5)']],ys=pri.map(function(p){return grid(function(x){return bpdf(x,p[0]+v.k,p[1]+v.n-v.k)},0,1)}),mx=Math.max.apply(null,ys.map(function(y){return Math.max.apply(null,y)}));
+  var s=axis(0,1,[0,.25,.5,.75,1]);ys.forEach(function(y,i){s+=curve(y,mx,pri[i][2])});s+=vline(v.k/v.n,0,1,'MLE',cssv('mute'));s+=legend(pri.map(function(p){return [p[3],p[2]]}));
+  return {svg:svg(s),out:'MLE k/n = <b>'+f4(v.k/v.n)+'</b>\n'+pri.map(function(p){var A=p[0]+v.k,B=p[1]+v.n-v.k;return 'posterior mean with '+p[3]+' = ('+p[0]+'+'+v.k+')/('+p[0]+'+'+p[1]+'+'+v.n+') = <b>'+f4(A/(A+B))+'</b>'}).join('\n')}}})};
+// Dirichlet (sec 11)
+P.dir=function(){return panel({title:'Dirichlet–Multinomial: prior mean, data share, posterior mean',
+ what:"Dirichlet–Multinomial is the Beta–Binomial idea for more than two outcomes (here three). For each outcome there are three bars: the prior mean (what you believed), the data share (what you saw) and the posterior mean (the blend of the two).",
+ how:"Raise the counts n: the posterior bar moves toward the data bar. Raise the prior α values: it stays nearer the prior bar. The rule is the same as before: add each count to its own α.",
+ read:function(v){var A=v.a1+v.a2+v.a3,T=v.n1+v.n2+v.n3;return 'Posterior mean of outcome i = (α<sub>i</sub> + n<sub>i</sub>) / (α₀ + n₀) with α₀ = '+A+' and n₀ = '+T+'. The data supplies <b>'+(100*T/(A+T||1)).toFixed(0)+'%</b> of the blend and the prior <b>'+(100*A/(A+T||1)).toFixed(0)+'%</b>.'},
+
+ ctrls:[{k:'a1',n:'prior α₁',min:1,max:20,v:2},{k:'a2',n:'prior α₂',min:1,max:20,v:3},{k:'a3',n:'prior α₃',min:1,max:20,v:5},{k:'n1',n:'count n₁',min:0,max:200,v:30},{k:'n2',n:'count n₂',min:0,max:200,v:45},{k:'n3',n:'count n₃',min:0,max:200,v:25}],
+ presets:[['Buy / Cart / Ignore',{a1:2,a2:3,a3:5,n1:30,n2:45,n3:25}],['News app (Q6)',{a1:5,a2:3,a3:2,n1:40,n2:35,n3:25}],['Music (Final Q5b)',{a1:4,a2:3,a3:3,n1:56,n2:34,n3:20}]],
+ draw:function(v){var a=[v.a1,v.a2,v.a3],n=[v.n1,v.n2,v.n3],A=a[0]+a[1]+a[2],T=n[0]+n[1]+n[2]||1,pm=a.map(function(x){return x/A}),ob=n.map(function(x){return x/T}),po=a.map(function(x,i){return (x+n[i])/(A+T)}),rows=[pm,ob,po],cl=['var(--line)','var(--acc)','var(--fg)'],s='';
+  for(var j=0;j<3;j++)for(var i=0;i<3;i++){var x=60+i*170+j*46,h=rows[j][i]*140;s+='<rect x="'+x+'" y="'+(160-h)+'" width="40" height="'+h+'" fill="'+cl[j]+'"/><text x="'+(x+20)+'" y="'+(155-h)+'" text-anchor="middle">'+rows[j][i].toFixed(3)+'</text>'}
+  for(i=0;i<3;i++)s+='<text x="'+(60+i*170+69)+'" y="180" text-anchor="middle">category '+(i+1)+'</text>';
+  s+='<rect x="440" y="10" width="9" height="9" fill="var(--line)"/><text x="454" y="18">prior mean α/α₀</text><rect x="440" y="26" width="9" height="9" fill="var(--acc)"/><text x="454" y="34">data share n/n₀</text><rect x="440" y="42" width="9" height="9" fill="var(--fg)"/><text x="454" y="50">posterior mean</text>';
+  return {svg:svg(s,190),out:'posterior = Dir('+a.map(function(x,i){return x+n[i]}).join(', ')+')   posterior mean = (α_i + n_i)/(α₀ + n₀) = <b>('+po.map(f4).join(', ')+')</b>   α₀ = '+A+', n₀ = '+T}}})};
+// MLE vs MAP (sec 12)
+P.mlemap=function(){return panel({title:'MLE vs MAP: the prior pulls the peak',
+ what:"Three curves: the prior (belief before the data), the likelihood (how well each θ explains the data) and the posterior (belief after). <b>MLE</b> is the peak of the likelihood alone. <b>MAP</b> is the peak of the posterior, so it is pulled from the MLE toward the prior.",
+ how:"Raise the prior α = β: MAP is pulled toward 0.5. Then raise n while keeping k/n the same: MAP and MLE come together, because the data outweighs the prior.",
+ read:function(v){var A=v.a+v.k,B=v.a+v.n-v.k,mle=v.k/v.n,mp=(A-1)/(A+B-2),d=mp-mle;return 'MLE = <b>'+f4(mle)+'</b>, MAP = <b>'+f4(mp)+'</b>. The prior moved the peak by <b>'+f4(Math.abs(d))+'</b>'+(Math.abs(d)<.005?': with this much data the prior barely matters.':(d>0?' upward':' downward')+', toward 0.5.')},
+
+ ctrls:[{k:'a',n:'prior α = β',min:1,max:100,v:3},{k:'n',n:'trials n',min:1,max:1000,v:10},{k:'k',n:'successes k',min:0,max:10,v:3,maxOf:'n'}],
+ presets:[['Coin: Beta(3,3), 3/10',{a:3,n:10,k:3}],['Quiz: Beta(5,5), 4/15',{a:5,n:15,k:4}],['Quiz ×10: 40/150',{a:5,n:150,k:40}]],
+ draw:function(v){var A=v.a+v.k,B=v.a+v.n-v.k,nm=function(y){var q=Math.max.apply(null,y);return y.map(function(t){return t/q})},
+  L=nm(grid(function(x){return x<=0||x>=1?0:Math.exp(v.k*Math.log(x)+(v.n-v.k)*Math.log(1-x))},0,1)),Pr=nm(grid(function(x){return bpdf(x,v.a,v.a)},0,1)),Po=nm(grid(function(x){return bpdf(x,A,B)},0,1)),mle=v.k/v.n,map=(A>1&&B>1)?(A-1)/(A+B-2):NaN;
+  var s=axis(0,1,[0,.25,.5,.75,1])+curve(Pr,1,'c-prior')+curve(L,1,'c-lik')+curve(Po,1,'c-post')+vline(mle,0,1,'MLE',cssv('acc'))+(isNaN(map)?'':vline(map,0,1,'MAP',cssv('fg'),-0))+legend([['prior','c-prior'],['likelihood','c-lik'],['posterior','c-post']]);
+  return {svg:svg(s),out:'MLE = k/n = '+v.k+'/'+v.n+' = <b>'+f4(mle)+'</b>\nMAP = (α+k−1)/(2α+n−2) = '+(A-1)+'/'+(A+B-2)+' = <b>'+f4(map)+'</b>\nposterior mean = '+A+'/'+(A+B)+' = <b>'+f4(A/(A+B))+'</b>   (prior mean 0.5000)'}}})};
+
+// Conjugate pairs (sec 4)
+P.conj=function(){
+ var Wm=140,Hm=70,F='var(--fg)',A='var(--acc)';
+ function bars(vals,col){var mx=Math.max.apply(null,vals),bw=Wm/vals.length,s='';vals.forEach(function(y,i){var h=y/mx*(Hm-8);s+='<rect x="'+(i*bw+1)+'" y="'+(Hm-h)+'" width="'+(bw-2)+'" height="'+h+'" fill="'+col+'"/>'});return s}
+ function curve1(f,x0,x1,col){var N=60,ys=[],i,mx=0,d='';for(i=0;i<=N;i++){var y=f(x0+(x1-x0)*i/N);ys.push(y);if(y>mx)mx=y}ys.forEach(function(y,i){d+=(i?'L':'M')+(i/N*Wm).toFixed(1)+' '+(Hm-y/mx*(Hm-8)).toFixed(1)});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2"/>'}
+ function frame(inner){return '<svg viewBox="0 0 '+Wm+' '+Hm+'" role="img"><line x1="0" x2="'+Wm+'" y1="'+(Hm-.5)+'" y2="'+(Hm-.5)+'" stroke="var(--line)"/>'+inner+'</svg>'}
+ var C=[1,1,1,1,1,1,1,1,1,1,1];
+ function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+ var bin=[],poi=[];for(var k=0;k<=10;k++)bin.push(fact(10)/(fact(k)*fact(10-k))*Math.pow(.3,k)*Math.pow(.7,10-k));
+ for(var j=0;j<=9;j++)poi.push(Math.exp(-3)*Math.pow(3,j)/fact(j));
+ var tri='<svg viewBox="0 0 '+Wm+' '+Hm+'" role="img"><polygon points="70,6 14,64 126,64" fill="none" stroke="var(--mute)"/><circle cx="82" cy="46" r="24" fill="'+A+'" fill-opacity=".12"/><circle cx="82" cy="46" r="15" fill="'+A+'" fill-opacity=".22"/><circle cx="82" cy="46" r="7" fill="'+A+'" fill-opacity=".4"/></svg>';
+ var cards=[
+  ['Binomial','yes/no counts: k successes in n tries (clicks, heads)',frame(bars(bin,F)),'Beta',frame(curve1(function(x){return x*Math.pow(1-x,4)},0,1,A)),'add successes to \u03b1, failures to \u03b2'],
+  ['Multinomial','counts over 3 or more outcomes (buy / cart / ignore)',frame(bars([.5,.3,.2],F)),'Dirichlet',tri,'add each count to its own \u03b1<sub>i</sub>'],
+  ['Gaussian','measurements (height, latency); we want the unknown mean \u03bc',frame(curve1(function(x){return Math.exp(-x*x/2)},-3,3,F)),'Gaussian',frame(curve1(function(x){return Math.exp(-(x-.6)*(x-.6)/1.2)},-3,3,A)),'new mean blends prior mean and data mean'],
+  ['Poisson','how many events in a fixed time (crashes per day)',frame(bars(poi,F)),'Gamma',frame(curve1(function(x){return x*x*Math.exp(-x)},0,9,A)),'add total count to \u03b1, time observed to \u03b2'],
+  ['Exponential','waiting time until the next event',frame(curve1(function(x){return Math.exp(-x)},0,4,F)),'Gamma',frame(curve1(function(x){return x*x*Math.exp(-x)},0,9,A)),'add number of waits to \u03b1, total wait to \u03b2']];
+ return panel({title:'Conjugate pairs: each likelihood and the prior that matches it',
+  what:'Each card is one kind of data. The top picture is the shape of that likelihood (what the data looks like). Below it is the conjugate prior that pairs with it. After you add the data, the belief stays the same kind of curve, so the update is just adding numbers.',
+  how:'Look at the data type first (yes/no counts, many categories, measurements, event counts, waiting times). Then press the <b>Hide priors</b> button and name each match from memory, then press <b>Show priors</b> to check. Notice that Poisson and Exponential share Gamma.',
+  read:function(v){return v.hide?'Priors are covered. Say each one from the data type alone, then press <b>Show priors</b>.':'You only memorise likelihood \u2192 prior. The posterior is always the same family as the prior: Binomial \u2192 Beta, Multinomial \u2192 Dirichlet, Gaussian \u2192 Gaussian (for the mean), Poisson \u2192 Gamma, Exponential \u2192 Gamma.'},
+  ctrls:[{k:'hide',n:'cover the priors',min:0,max:1,v:0,hidden:true}],
+  presets:[['Show priors',{hide:0}],['Hide priors (test yourself)',{hide:1}]],
+  draw:function(v){var h='<div class="cg">';cards.forEach(function(c){h+='<div class="cc"><b>'+c[0]+'</b><div class="cd">'+c[1]+'</div>'+c[2]+'<div class="ar">\u2193 conjugate prior</div>'+(v.hide?'<div class="pn q">?</div>':'<div class="pn">'+c[3]+'</div>'+c[4]+'<div class="up">'+c[5]+'</div>')+'</div>'});return {svg:h+'</div>',out:''}}})};
+// Coverage (sec 19)
+P.cover=function(){var last=[];return panel({title:'What “95% confidence” means: 40 samples, 40 intervals',
+ what:"Each line is a confidence interval from a fresh sample of the same population, whose true mean is μ = 50 (the vertical line). A good method should catch μ in about as many samples as the confidence level says. Grey lines caught it, orange lines missed it.",
+ how:"Press <b>Draw 40 new samples</b> a few times: the number of misses changes but stays small. Press <b>Run 5000 trials</b> for the long-run rate. Lower the confidence % and more lines turn orange.",
+ read:function(v){var z=zstar(v.lv/100),me=z*10/Math.sqrt(v.n);return 'Each interval is x̄ ± '+me.toFixed(2)+'. A bigger n makes every line shorter, but the miss rate stays near '+(100-v.lv)+'%. One interval either contains μ or it does not: the '+v.lv+'% describes the <b>method</b> over many samples.'},
+
+ ctrls:[{k:'n',n:'sample size n',min:5,max:200,v:25},{k:'lv',n:'confidence %',min:80,max:99,v:95}],
+ buttons:[['Draw 40 new samples',function(v,draw){last=[];draw()}],['Run 5000 trials',function(v,draw,ou){var z=zstar(v.lv/100),se=10/Math.sqrt(v.n),hit=0;for(var t=0;t<5000;t++){var m=0;for(var i=0;i<v.n;i++)m+=Math.random()*0+gauss();m=m/v.n*10;if(Math.abs(m)<=z*se)hit++}ou.innerHTML+='\n5000 trials: <b>'+(hit/50).toFixed(1)+'%</b> of intervals contained the true mean (nominal '+v.lv+'%).'}]],
+ draw:function(v){var z=zstar(v.lv/100),se=10/Math.sqrt(v.n),mu=50,x0=mu-3.4*se,x1=mu+3.4*se,s='',hit=0,rows=40;
+  if(last.length!==rows||last.n!==v.n){last=[];for(var r=0;r<rows;r++){var m=0;for(var i=0;i<v.n;i++)m+=gauss();last.push(m/v.n*10+mu)}last.n=v.n}
+  s+='<line class="vl" x1="'+X(mu,x0,x1)+'" y1="6" x2="'+X(mu,x0,x1)+'" y2="'+(rows*5+18)+'" stroke="var(--fg)"/><text x="'+X(mu,x0,x1)+'" y="'+(rows*5+32)+'" text-anchor="middle" style="fill:var(--fg)">true mean μ = 50</text>';
+  last.forEach(function(m,r){var lo=m-z*se,hi=m+z*se,ok=lo<=mu&&mu<=hi;if(ok)hit++;var y=12+r*5,c=ok?'var(--mute)':'var(--acc)';s+='<line x1="'+X(lo,x0,x1)+'" x2="'+X(hi,x0,x1)+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+(ok?1.4:2.2)+'"/>'});
+  return {svg:svg(s,rows*5+40),out:'z* = <b>'+z.toFixed(3)+'</b>   margin of error = z*·σ/√n = '+z.toFixed(3)+' × 10/√'+v.n+' = <b>'+(z*se).toFixed(3)+'</b>\n<b>'+hit+' of '+rows+'</b> intervals contain μ (orange = missed). Expect about '+(rows*v.lv/100).toFixed(1)+'. The 95% describes the method over many samples, not one interval.'}}})};
+function gauss(){var u=1-Math.random(),w=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w)}
+// z* tails (sec 20)
+P.ztail=function(){return panel({title:'Where z* comes from: the middle area under the standard normal',
+ what:"z* is how many standard errors you go on each side of the sample mean to catch the middle part of the bell curve. The shaded area is the confidence level. The two unshaded tails share what is left.",
+ how:"Drag the slider (or press 90 / 95 / 99%). The shaded area grows and the cut-offs ±z* move outward. Higher confidence needs a bigger z*, which makes the interval wider.",
+ read:function(v){var z=zstar(v.lv/100);return 'To capture the middle <b>'+v.lv+'%</b> you go <b>'+z.toFixed(3)+'</b> standard errors each side, so the interval is x̄ ± '+z.toFixed(3)+' · σ/√n. Each tail leaves out '+((100-v.lv)/2).toFixed(2)+'%.'},
+
+ ctrls:[{k:'lv',n:'confidence %',min:50,max:99.9,step:.1,v:95}],
+ presets:[['90%',{lv:90}],['95%',{lv:95}],['99%',{lv:99}]],
+ draw:function(v){var z=zstar(v.lv/100),x0=-4,x1=4,y=grid(function(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)},x0,x1),mx=.42,d='M'+X(-z,x0,x1)+' '+(H-26);
+  for(var i=0;i<=N;i++){var x=x0+(x1-x0)*i/N;if(x>=-z&&x<=z)d+='L'+X(x,x0,x1).toFixed(1)+' '+(H-26-y[i]/mx*(H-56)).toFixed(1)}d+='L'+X(z,x0,x1)+' '+(H-26)+'Z';
+  var t=(100-v.lv)/2;
+  return {svg:svg(axis(x0,x1,[-3,-2,-1,0,1,2,3])+'<path class="fill" d="'+d+'"/>'+curve(y,mx,'c-post')+vline(-z,x0,x1,'−z*',cssv('acc'))+vline(z,x0,x1,'+z*',cssv('acc'))),out:'middle area = <b>'+v.lv+'%</b>   each tail = (100−'+v.lv+')/2 = <b>'+t.toFixed(2)+'%</b>   z* = <b>'+z.toFixed(3)+'</b>   (90% → 1.645, 95% → 1.960, 99% → 2.576)'}}})};
+// CI width (sec 21)
+P.ciw=function(){return panel({title:'Interval width: σ, n and confidence level',
+ what:"The interval is x̄ ± ME, where the margin of error is ME = z* · σ/√n. The bar shows the interval around a sample mean of 420 (the orange dot). Half of the bar is the margin of error.",
+ how:"Change one slider at a time. A bigger σ widens the interval. A bigger n narrows it, but only like 1/√n. A higher confidence level widens it. <b>Quadruple n</b> halves the width.",
+ read:function(v){var z=zstar(v.lv/100),me=z*v.s/Math.sqrt(v.n);return 'The interval runs from <b>'+(420-me).toFixed(1)+'</b> to <b>'+(420+me).toFixed(1)+'</b>, a width of <b>'+(2*me).toFixed(1)+'</b>. Four times as many observations ('+(v.n*4)+') would halve it.'},
+
+ ctrls:[{k:'s',n:'σ',min:1,max:100,v:60},{k:'n',n:'sample size n',min:1,max:600,v:36},{k:'lv',n:'confidence %',min:80,max:99,v:95}],
+ presets:[['Latency σ=60, n=36',{s:60,n:36,lv:95}],['Coding time σ=12, n=36',{s:12,n:36,lv:95}],['Quadruple n',{s:60,n:144,lv:95}]],
+ draw:function(v){var xb=420,z=zstar(v.lv/100),se=v.s/Math.sqrt(v.n),me=z*se,lo=xb-me,hi=xb+me,span=60*1.4,c=W/2,sc=function(t){return c+(t-xb)/span*(W/2-40)};
+  var s='<line class="ax" x1="'+M+'" x2="'+(W-M)+'" y1="60" y2="60"/><line x1="'+sc(lo)+'" x2="'+sc(hi)+'" y1="60" y2="60" stroke="var(--fg)" stroke-width="4"/><line x1="'+sc(lo)+'" x2="'+sc(lo)+'" y1="48" y2="72" stroke="var(--fg)" stroke-width="3"/><line x1="'+sc(hi)+'" x2="'+sc(hi)+'" y1="48" y2="72" stroke="var(--fg)" stroke-width="3"/><circle cx="'+c+'" cy="60" r="4" fill="var(--acc)"/><text x="'+c+'" y="92" text-anchor="middle">x̄ = 420 (fixed scale)</text><text x="'+sc(lo)+'" y="40" text-anchor="middle">'+lo.toFixed(1)+'</text><text x="'+sc(hi)+'" y="40" text-anchor="middle">'+hi.toFixed(1)+'</text>';
+  return {svg:svg(s,104),out:'SE = σ/√n = '+v.s+'/√'+v.n+' = <b>'+se.toFixed(3)+'</b>   z* = <b>'+z.toFixed(3)+'</b>   ME = z*·SE = <b>'+me.toFixed(3)+'</b>   width = 2·ME = <b>'+(2*me).toFixed(3)+'</b>\nHalve the width: quadruple n. Smaller σ or lower confidence also narrows it.'}}})};
+
+// ---- Lecture 10 visuals ----
+function betaQ(A,B,ps){var G=4000,c=new Array(G+1),s=0,i;c[0]=0;for(i=0;i<G;i++){s+=bpdf((i+.5)/G,A,B)/G;c[i+1]=s}
+  return ps.map(function(p){var t=p*s,j=0;while(j<G&&c[j+1]<t)j++;var fr=(t-c[j])/((c[j+1]-c[j])||1);return (j+fr)/G})}
+function lcurve(f,x0,x1,y0,y1,cls){var d='',i,x,y;for(i=0;i<=N;i++){x=x0+(x1-x0)*i/N;y=Math.max(y0,Math.min(y1,f(x)));d+=(i?'L':'M')+X(x,x0,x1).toFixed(1)+' '+(H-26-(y-y0)/(y1-y0)*(H-56)).toFixed(1)}return '<path class="'+cls+'" d="'+d+'"/>'}
+function SY(y,y0,y1){return H-26-(y-y0)/(y1-y0)*(H-56)}
+var f2=function(v){return v.toFixed(2)},f3=function(v){return v.toFixed(3)};
+// Credible interval (sec 3)
+P.cri=function(){return panel({title:'Credible interval from a Beta posterior',
+ what:"The light dashed curve is the prior, the dark curve is the posterior after the data. The shaded middle part holds the chosen % of the posterior probability; the two unshaded tails share the rest equally. The shaded range is the credible interval.",
+ how:"Press a preset, then lower the level from 95% to 90%: the shading shrinks, so the interval is narrower. Raise n (and k): the posterior narrows and so does the interval. Change the prior α, β and watch the interval shift.",
+ read:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,q=betaQ(A,B,[(1-v.lv/100)/2,(1+v.lv/100)/2]);return 'Given the data and the prior, there is a <b>'+v.lv+'%</b> probability that θ lies between <b>'+f3(q[0])+'</b> and <b>'+f3(q[1])+'</b>. The remaining '+(100-v.lv)+'% is split equally: '+((100-v.lv)/2).toFixed(1)+'% below and '+((100-v.lv)/2).toFixed(1)+'% above.'},
+ ctrls:[{k:'a',n:'prior α',min:1,max:30,v:6},{k:'b',n:'prior β',min:1,max:30,v:4},{k:'n',n:'trials n',min:0,max:200,v:40},{k:'k',n:'successes k',min:0,max:200,v:28,maxOf:'n'},{k:'lv',n:'level %',min:50,max:99,v:95}],
+ presets:[['Drug: Beta(6,4), 28/40',{a:6,b:4,n:40,k:28,lv:95}],['Coin: Beta(2,2), 13/20',{a:2,b:2,n:20,k:13,lv:95}],['HW Q2: Beta(4,6), 30/50',{a:4,b:6,n:50,k:30,lv:95}],['HW Q2(e): same, 90%',{a:4,b:6,n:50,k:30,lv:90}]],
+ draw:function(v){var A=v.a+v.k,B=v.b+v.n-v.k,q=betaQ(A,B,[(1-v.lv/100)/2,(1+v.lv/100)/2]),lo=q[0],hi=q[1],pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.min(Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),16),d='M'+X(lo,0,1)+' '+(H-26),i,x;
+  for(i=0;i<=N;i++){x=i/N;if(x>=lo&&x<=hi)d+='L'+X(x,0,1).toFixed(1)+' '+(H-26-Math.min(po[i],mx)/mx*(H-56)).toFixed(1)}d+='L'+X(hi,0,1)+' '+(H-26)+'Z';
+  var mean=A/(A+B),mode=A>1&&B>1?(A-1)/(A+B-2):NaN;
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+'<path class="fill" d="'+d+'"/>'+curve(pr.map(function(t){return Math.min(t,mx)}),mx,'c-prior')+curve(po.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(lo,0,1,f3(lo),cssv('acc'))+vline(hi,0,1,f3(hi),cssv('acc'))+legend([['prior','c-prior'],['posterior','c-post']])),
+   out:'posterior = Beta(α+k, β+n−k) = Beta('+v.a+'+'+v.k+', '+v.b+'+'+(v.n-v.k)+') = Beta(<b>'+A+', '+B+'</b>)\nmean = '+A+'/'+(A+B)+' = <b>'+f4(mean)+'</b>   MAP = '+(A-1)+'/'+(A+B-2)+' = <b>'+f4(mode)+'</b>   MLE = k/n = <b>'+(v.n?f4(v.k/v.n):'n/a')+'</b>\n'+v.lv+'% credible interval = [ppf('+((1-v.lv/100)/2).toFixed(3)+'), ppf('+((1+v.lv/100)/2).toFixed(3)+')] = [<b>'+f3(lo)+'</b>, <b>'+f3(hi)+'</b>]   width = <b>'+f3(hi-lo)+'</b>'}}})};
+// Prior washes out (sec 7)
+P.wash=function(){return panel({title:'The prior washes out as n grows',
+ what:"The posterior mean is a blend of the prior mean and the data proportion k/n. The dashed curve is the prior, the dark curve the posterior. The orange line is the MLE (k/n) and the dark line is the posterior mean. The gap between the two lines is the prior’s pull.",
+ how:"Press <b>HW Q3(a)</b>, then <b>HW Q3(d)</b>: n grows 10 times and the gap shrinks about 8 times. Then drag n to 2000 and the two lines sit on top of each other. Make the prior stronger (bigger α, β) and the gap returns for small n.",
+ read:function(v){var k=Math.round(v.ph*v.n),pm=(v.a+k)/(v.a+v.b+v.n);return 'With '+v.n+' trials the data carry <b>'+(100*v.n/(v.a+v.b+v.n)).toFixed(0)+'%</b> of the weight and the prior '+(100*(v.a+v.b)/(v.a+v.b+v.n)).toFixed(0)+'%. The posterior mean is <b>'+f4(pm)+'</b>, only <b>'+f4(Math.abs(k/v.n-pm))+'</b> away from the MLE '+f4(k/v.n)+'.'},
+ ctrls:[{k:'a',n:'prior α',min:1,max:30,v:6},{k:'b',n:'prior β',min:1,max:30,v:4},{k:'ph',n:'data proportion',min:.1,max:.9,step:.01,v:.72},{k:'n',n:'trials n',min:10,max:2000,v:50}],
+ presets:[['HW Q3(a): Beta(6,4), 36/50',{a:6,b:4,ph:.72,n:50}],['HW Q3(d): 360/500',{a:6,b:4,ph:.72,n:500}],['Slide 20: Beta(10,10), 13/20',{a:10,b:10,ph:.65,n:20}],['Slide 20: 130/200',{a:10,b:10,ph:.65,n:200}]],
+ draw:function(v){var k=Math.round(v.ph*v.n),A=v.a+k,B=v.b+v.n-k,pr=grid(function(x){return bpdf(x,v.a,v.b)},0,1),po=grid(function(x){return bpdf(x,A,B)},0,1),mx=Math.min(Math.max(Math.max.apply(null,pr),Math.max.apply(null,po)),30),mean=A/(A+B),mle=k/v.n,q=betaQ(A,B,[.025,.975]);
+  return {svg:svg(axis(0,1,[0,.25,.5,.75,1])+curve(pr.map(function(t){return Math.min(t,mx)}),mx,'c-prior')+curve(po.map(function(t){return Math.min(t,mx)}),mx,'c-post')+vline(mle,0,1,'MLE',cssv('acc'),0)+vline(mean,0,1,'post. mean',cssv('fg'),12)+legend([['prior','c-prior'],['posterior','c-post']])),
+   out:'k = round('+v.ph+' × '+v.n+') = <b>'+k+'</b>   posterior = Beta('+v.a+'+'+k+', '+v.b+'+'+(v.n-k)+') = Beta(<b>'+A+', '+B+'</b>)\nposterior mean = '+A+'/'+(A+B)+' = <b>'+f4(mean)+'</b>   MLE = '+k+'/'+v.n+' = <b>'+f4(mle)+'</b>   gap = <b>'+f4(Math.abs(mle-mean))+'</b>\n95% credible interval = [<b>'+f3(q[0])+'</b>, <b>'+f3(q[1])+'</b>]   width = <b>'+f3(q[1]-q[0])+'</b>'}}})};
+// Normal log-likelihood (sec 9)
+var LLD=[{n:'Slide data',x:[1.6,3.4,3.85,4.05,4.2,6.3,7.45,7.6],s2:2.25},{n:'HW Q6: 2, 4, 6',x:[2,4,6],s2:1},{n:'HW Q7 scores (σ² = 29)',x:[62,70,75,68,80,72,77,76],s2:29}];
+P.ll=function(){return panel({title:'Normal log-likelihood ℓ(μ): the peak is at the sample mean',
+ what:"Each μ is scored by how probable the data are if the Normal curve were centred there. The curve is the log-likelihood ℓ(μ); the dot is your chosen μ; the orange line marks the sample mean x̄. The higher the curve, the better μ is supported.",
+ how:"Press a preset to load a data set, then drag μ. The dot climbs as μ approaches x̄ and falls on both sides: the penalty Σ(xᵢ−μ)²/(2σ²) is smallest at x̄. Try μ = 3 and μ = 4 on the <b>HW Q6</b> data.",
+ read:function(v){var D=LLD[v.d],n=D.x.length,xb=D.x.reduce(function(a,b){return a+b})/n,ss=D.x.reduce(function(a,b){return a+(b-v.m)*(b-v.m)},0),l=-n/2*Math.log(2*Math.PI*D.s2)-ss/(2*D.s2);return 'At μ = '+v.m+' the data score <b>ℓ = '+f4(l)+'</b>. The best value is μ = x̄ = '+f4(xb)+'; moving μ away from it only adds to the penalty Σ(xᵢ−μ)².'},
+ ctrls:[{k:'d',n:'data set',min:0,max:2,v:0,hidden:true},{k:'m',n:'μ',min:0,max:100,step:.1,v:3}],
+ presets:[['Slide data, μ = 3',{d:0,m:3}],['Slide data, μ = x̄',{d:0,m:4.8}],['HW Q6, μ = 3',{d:1,m:3}],['HW Q6, μ = 4',{d:1,m:4}],['HW Q7 scores, μ = 72.5',{d:2,m:72.5}]],
+ draw:function(v){var D=LLD[v.d],n=D.x.length,xb=D.x.reduce(function(a,b){return a+b})/n,s=Math.sqrt(D.s2),half=Math.max(3.5*s,2.5),x0=xb-half,x1=xb+half,c0=-n/2*Math.log(2*Math.PI*D.s2),
+   L=function(m){return c0-D.x.reduce(function(a,b){return a+(b-m)*(b-m)},0)/(2*D.s2)},top=L(xb),y1=top+Math.abs(top)*.08+.5,y0=Math.min(L(x0),L(x1))-.5,ss=D.x.reduce(function(a,b){return a+(b-v.m)*(b-v.m)},0),l=c0-ss/(2*D.s2),mm=Math.max(x0,Math.min(x1,v.m)),tk=[],t;
+   for(t=0;t<=4;t++)tk.push(+(x0+(x1-x0)*t/4).toFixed(1));
+   return {svg:svg(axis(x0,x1,tk)+lcurve(L,x0,x1,y0,y1,'c-post')+vline(xb,x0,x1,'x̄ = '+f2(xb),cssv('acc'))+'<circle cx="'+X(mm,x0,x1)+'" cy="'+SY(Math.max(y0,l),y0,y1)+'" r="5" fill="var(--fg)"/>'),
+   out:D.n+': n = '+n+', σ² = '+D.s2+'\nconstant = −(n/2)·log(2πσ²) = −('+n+'/2)·log(2π×'+D.s2+') = <b>'+f4(c0)+'</b>\nΣ(xᵢ−μ)² = <b>'+f4(ss)+'</b>   penalty = '+f4(ss)+'/(2×'+D.s2+') = <b>'+f4(ss/(2*D.s2))+'</b>\nℓ(μ) = '+f4(c0)+' − '+f4(ss/(2*D.s2))+' = <b>'+f4(l)+'</b>   (maximum at x̄: ℓ = <b>'+f4(L(xb))+'</b>)'}}})};
+// Exponential log-likelihood (sec 14)
+var EXD=[{n:'Helpdesk A (HW Q8)',x:[3,8,5,2,12]},{n:'Helpdesk B (HW Q8e)',x:[1,3,2,2]},{n:'Server times (slide 23)',x:[2,1.5,3,.5,3]}];
+P.expll=function(){return panel({title:'Exponential log-likelihood ℓ(λ) = n·log λ − λ·Σx',
+ what:"Each rate λ is scored by how probable the waiting times are. The curve is ℓ(λ); the dot is your chosen λ; the orange line marks λ̂ = n/Σx = 1/x̄, where the curve peaks. Left of the peak the rate is too slow for the data, right of it too fast.",
+ how:"Press <b>Helpdesk A</b>, then set λ to 0.10, 0.17 and 0.25 (HW Q8(d)): the middle value gives the largest ℓ. Switch to B: the peak moves right, because tickets arrive faster.",
+ read:function(v){var D=EXD[v.d],n=D.x.length,sx=D.x.reduce(function(a,b){return a+b}),lh=n/sx,l=n*Math.log(v.l)-v.l*sx;return 'At λ = '+v.l+' the log-likelihood is <b>'+f4(l)+'</b>. The peak is at λ̂ = '+n+'/'+sx+' = <b>'+f4(lh)+'</b> tickets per unit time, a mean waiting time of <b>'+f2(1/lh)+'</b>.'},
+ ctrls:[{k:'d',n:'data set',min:0,max:2,v:0,hidden:true},{k:'l',n:'λ',min:.02,max:1.2,step:.01,v:.1}],
+ presets:[['Helpdesk A, λ = 0.10',{d:0,l:.1}],['Helpdesk A, λ = 0.17',{d:0,l:.17}],['Helpdesk A, λ = 0.25',{d:0,l:.25}],['Helpdesk B, λ = 0.50',{d:1,l:.5}],['Server, λ = 0.50',{d:2,l:.5}]],
+ draw:function(v){var D=EXD[v.d],n=D.x.length,sx=D.x.reduce(function(a,b){return a+b}),lh=n/sx,x0=.02,x1=1.2,L=function(l){return n*Math.log(l)-l*sx},top=L(lh),y1=top+1,y0=Math.min(L(x0),L(x1))-.5,l=L(v.l);
+   return {svg:svg(axis(x0,x1,[.2,.4,.6,.8,1])+lcurve(L,x0,x1,y0,y1,'c-post')+vline(lh,x0,x1,'best λ = '+f3(lh),cssv('acc'))+'<circle cx="'+X(v.l,x0,x1)+'" cy="'+SY(Math.max(y0,l),y0,y1)+'" r="5" fill="var(--fg)"/>'),
+   out:D.n+': n = '+n+', Σx = '+D.x.join('+')+' = <b>'+sx+'</b>\nℓ(λ) = n·log λ − λ·Σx = '+n+' × '+f4(Math.log(v.l))+' − '+v.l+' × '+sx+' = '+f4(n*Math.log(v.l))+' − '+f4(v.l*sx)+' = <b>'+f4(l)+'</b>\nλ̂ = n/Σx = '+n+'/'+sx+' = <b>'+f4(lh)+'</b>   ℓ(λ̂) = <b>'+f4(top)+'</b>   second derivative −n/λ̂² = <b>'+f2(-n/(lh*lh))+'</b> (negative: a maximum)'}}})};
+// Bias of the MLE variance (sec 13)
+P.bias=function(){return panel({title:'Why the MLE variance is biased low',
+ what:"Three bars: the true variance σ², the average of the MLE σ̂² (divide by n) and the average of s² (divide by n−1). The MLE bar is always shorter by the factor (n−1)/n; the s² bar always matches the truth.",
+ how:"Press <b>n = 2</b>: the MLE bar is only half of σ². Press <b>n = 100</b>: it is almost full. Then press <b>Simulate</b> to draw 20000 random samples and see the averages land on the formula values.",
+ read:function(v){return 'With n = '+v.n+', σ̂² averages <b>'+f4((v.n-1)/v.n*v.s)+'</b> against a true '+v.s+', which is '+(100*(1-(v.n-1)/v.n)).toFixed(1)+'% too low. Dividing by n−1 instead gives an average of exactly '+v.s+'.'},
+ ctrls:[{k:'s',n:'true σ²',min:1,max:100,v:4},{k:'n',n:'sample size n',min:2,max:100,v:2}],
+ presets:[['Slide 19: n = 2',{s:4,n:2}],['n = 10',{s:4,n:10}],['n = 100',{s:4,n:100}],['HW Q7(d): σ² = 36, n = 8',{s:36,n:8}]],
+ buttons:[['Simulate 20000 samples',function(v,draw,ou){var T=20000,a=0,b=0,t,i,xs,m,ss,sd=Math.sqrt(v.s);for(t=0;t<T;t++){xs=[];m=0;for(i=0;i<v.n;i++){var g=sd*gauss();xs.push(g);m+=g}m/=v.n;ss=0;for(i=0;i<v.n;i++)ss+=(xs[i]-m)*(xs[i]-m);a+=ss/v.n;b+=ss/(v.n-1)}ou.innerHTML+='\nsimulation ('+T+' samples): average σ̂² = <b>'+f2(a/T)+'</b>, average s² = <b>'+f2(b/T)+'</b>'}]],
+ draw:function(v){var e1=(v.n-1)/v.n*v.s,mxv=v.s*1.1,w=380,rows=[['true σ²',v.s,'var(--mute)'],['E[σ̂²] (÷ n)',e1,'var(--acc)'],['E[s²] (÷ n−1)',v.s,'var(--fg)']],s='';
+   rows.forEach(function(r,i){var y=14+i*34;s+='<text x="150" y="'+(y+14)+'" text-anchor="end">'+r[0]+'</text><rect x="160" y="'+y+'" width="'+(r[1]/mxv*w)+'" height="20" fill="'+r[2]+'"/><text x="'+(166+r[1]/mxv*w)+'" y="'+(y+14)+'">'+f2(r[1])+'</text>'});
+   return {svg:svg(s,120),out:'E[σ̂²] = (n−1)/n × σ² = '+(v.n-1)+'/'+v.n+' × '+v.s+' = <b>'+f4(e1)+'</b>   shortfall = σ² − E[σ̂²] = <b>'+f4(v.s-e1)+'</b>\nE[s²] = n/(n−1) × E[σ̂²] = '+v.n+'/'+(v.n-1)+' × '+f4(e1)+' = <b>'+f4(v.n/(v.n-1)*e1)+'</b>'}}})};
+
+
+var map={"3":"cri","7":"wash","9":"ll","13":"bias","14":"expll"}
+;
+Object.keys(secId).forEach(function(k){var h=document.getElementById(secId[k]);if(!map[k])return;
+  var spec=map[k],id=typeof spec==='string'?spec:spec.v,after=typeof spec==='string'?null:spec.after,p=P[id]();
+  if(after){var e=h.nextElementSibling;while(e&&!/^H[12]$/.test(e.tagName)){if(e.textContent.indexOf(after)>-1){var nx=e.nextElementSibling;if(nx&&nx.classList.contains('tw'))e=nx;e.parentNode.insertBefore(p,e.nextSibling);return}e=e.nextElementSibling}}
+  var n=h.nextElementSibling;while(n&&!/^H[12]$/.test(n.tagName))n=n.nextElementSibling;
+  if(n)n.parentNode.insertBefore(p,n);else doc.appendChild(p)});
+})();
+</script></body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mid 2 Math Strategies</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}]})"></script>
+<style>body{font:17px/1.65 system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 18px;color:#1a2027}a{color:#1a56db}h2{margin-top:48px;border-top:2px solid #1a2027;padding-top:14px}h3{margin:28px 0 4px}.q{background:#f4f7f9;border-left:3px solid #1f7a8c;padding:8px 12px;margin:6px 0}.c{color:#5e6b78;font-size:.85rem}li{margin:4px 0}.katex-display{overflow-x:auto}</style></head><body>
+<p><a href="../">&larr; Home</a></p><h1>Mid 2 Math Strategies</h1><p>One worked example for each type of calculation, Lectures 6&ndash;10.</p><p>
+<a href="#l6">Lecture 6</a> &middot; <a href="#l7">Lecture 7</a> &middot; <a href="#l8">Lecture 8</a> &middot; <a href="#l9">Lecture 9</a> &middot; <a href="#l10">Lecture 10</a></p>
+<h2 id="l6">Lecture 6: Discrete and Binomial</h2>
+<h3>1. Probability table</h3><p class="q">$P(X=x)=k(5-x)$, $x=0..4$. Find $k$, $P(1\le X\le3)$, mean, variance, SD.</p><ol>
+<li>Total is 1: $15k=1$, so $k=1/15$.</li>
+<li>CDF (running total): $\frac{5}{15},\frac{9}{15},\frac{12}{15},\frac{14}{15},1$.</li>
+<li>Interval: $F(3)-F(0)=\frac{14}{15}-\frac{5}{15}=0.6$.</li>
+<li>$E(X)=\sum xP=\frac{20}{15}=1.3333$, $E(X^2)=\sum x^2P=\frac{50}{15}$.</li>
+<li>$\text{Var}=E(X^2)-E(X)^2=1.5556$, $\sigma=1.247$.</li>
+</ol><p class="c">Covers: find k, CDF, interval, mean, variance</p>
+<h3>2. Binomial</h3><p class="q">15 messages, each lost with $p=0.04$. Find mean, SD, $P(X\ge2)$, alerts in 50 batches, shape.</p><ol>
+<li>$X\sim\text{Bin}(15,0.04)$. Check: yes/no, independent, fixed $n$, same $p$.</li>
+<li>$E=np=0.6$, $\sigma=\sqrt{np(1-p)}=0.7589$. (One trial: $E=p$, $\text{Var}=p(1-p)$.)</li>
+<li>$P(0)=0.96^{15}=0.5421$, $P(1)=15(0.04)(0.96)^{14}=0.3388$.</li>
+<li>$P(X\ge2)=1-P(0)-P(1)=0.1191$.</li>
+<li>Alerts in 50 batches: $50\times0.1191\approx6$.</li>
+<li>$p&lt;0.5$, so right-skewed. Most likely value: $\lfloor(n+1)p\rfloor=0$.</li>
+</ol><p class="c">Covers: Bernoulli, binomial, at least, expected count, shape</p>
+<h2 id="l7">Lecture 7: Poisson, Multinomial, Probability</h2>
+<h3>1. Poisson</h3><p class="q">1000 bits, error chance 0.002. Find $P(X=2)$, $P(X\ge3)$, smallest $k$ with $P(X\le k)\ge0.95$.</p><ol>
+<li>$n\ge20$ and $p\le0.05$, so Poisson with $\lambda=np=2$ (mean = variance = 2).</li>
+<li>$P(0)=e^{-2}=0.1353$; next term = previous $\times\lambda/k$.</li>
+<li>$P(1)=0.2707$, $P(2)=0.2707$.</li>
+<li>$P(X\ge3)=1-[P(0)+P(1)+P(2)]=0.3233$.</li>
+<li>Running total: at $k=4$ it is 0.9473, at $k=5$ it is 0.9834. So $k=5$.</li>
+</ol><p class="c">Covers: exact, at least, find lambda, smallest k</p>
+<h3>2. Large rate: Normal approximation</h3><p class="q">$\lambda=100$. Find $P(X>120)$, the threshold with tail $\le0.001$, and the $3\sigma$ limit.</p><ol>
+<li>$\sigma=\sqrt{\lambda}=10$.</li>
+<li>$z=(120-100)/10=2$, so $P=0.0228$.</li>
+<li>Tail 0.001 means $z=3.09$: $t=100+3.09(10)=130.9$, round up to 131.</li>
+<li>$3\sigma$ limit: $100+30=130$. Above it is flagged.</li>
+</ol><p class="c">Covers: standardise, threshold, anomaly rule</p>
+<h3>3. Queue (M/M/1)</h3><p class="q">Arrivals $\lambda=500$, service $\mu=625$. Find load, average number, and $\mu$ for $L\le5$.</p><ol>
+<li>$\rho=\lambda/\mu=0.8$ (if $\rho\ge1$ the queue grows forever).</li>
+<li>$L=\rho/(1-\rho)=4$.</li>
+<li>$500/(\mu-500)\le5$, so $\mu\ge600$.</li>
+</ol><p class="c">Covers: utilisation, queue length, design</p>
+<h3>4. Multinomial</h3><p class="q">$n=8$, $p=(0.5,0.3,0.2)$. Find $P(4,3,1)$, means, $\text{Cov}(X_1,X_2)$, $\text{Var}(X_1+X_2)$.</p><ol>
+<li>Ways: $\frac{8!}{4!\,3!\,1!}=280$.</li>
+<li>$P=280(0.5)^4(0.3)^3(0.2)=0.0945$.</li>
+<li>$E=np_i=(4,2.4,1.6)$.</li>
+<li>$\text{Cov}=-np_1p_2=-1.2$ (negative: they compete).</li>
+<li>$\text{Var}(X_1+X_2)=\text{Var}(X_3)=8(0.2)(0.8)=1.28$.</li>
+</ol><p class="c">Covers: joint probability, mean, variance, covariance</p>
+<h3>5. Counting</h3><p class="q">5 flaky and 7 good tests; pick 4. Find P(exactly 2 flaky) and P(at least 1).</p><ol>
+<li>All choices: $\binom{12}{4}=495$.</li>
+<li>Exactly 2: $\binom52\binom72/495=210/495=0.4242$.</li>
+<li>At least 1: $1-\binom74/495=0.9293$.</li>
+</ol><p class="c">Covers: choose, exactly, at least one</p>
+<h3>6. Events</h3><p class="q">$P(A)=0.3$, $P(B)=0.2$, $P(A\cap B)=0.06$.</p><ol>
+<li>Union: $0.3+0.2-0.06=0.44$. Neither: $0.56$.</li>
+<li>$P(A)P(B)=0.06=P(A\cap B)$, so independent.</li>
+<li>$P(B|A)=0.06/0.3=0.2$.</li>
+</ol><p class="c">Covers: union, neither, independence, conditional</p>
+<h2 id="l8">Lecture 8: Continuous and Hypothesis Tests</h2>
+<h3>1. Uniform</h3><p class="q">$X\sim U(10,30)$. Find $P(15&lt;X&lt;20)$, mean, variance, 90th percentile.</p><ol>
+<li>Probability = width / total: $5/20=0.25$.</li>
+<li>Mean $(a+b)/2=20$, variance $(b-a)^2/12=33.33$.</li>
+<li>Percentile $a+p(b-a)=28$.</li>
+</ol><p class="c">Covers: probability, moments, percentile</p>
+<h3>2. Normal and sample mean</h3><p class="q">$\mu=50$, $\sigma=10$. Find $P(X>65)$, 99th percentile, $P(\bar X>53)$ for $n=36$, $n$ for SE $\le1$.</p><ol>
+<li>$z=(65-50)/10=1.5$, so $P=1-0.9332=0.0668$.</li>
+<li>Percentile: $x=\mu+z\sigma=50+2.326(10)=73.26$.</li>
+<li>Sample mean: $SE=\sigma/\sqrt n=10/6$, $z=1.80$, $P=0.0359$.</li>
+<li>$10/\sqrt n\le1$, so $n\ge100$.</li>
+</ol><p class="c">Covers: z-score, threshold, CLT, sample size</p>
+<h3>3. Exponential</h3><p class="q">3 events per hour. Find $P(\text{wait}>0.5\,h)$, mean wait, 95th percentile.</p><ol>
+<li>$P(X>x)=e^{-\lambda x}=e^{-1.5}=0.2231$.</li>
+<li>Mean $=1/\lambda=1/3$ hour.</li>
+<li>95th percentile: $-\ln(0.05)/3=0.999$ hour.</li>
+<li>Already waited? Ignore it (memoryless).</li>
+</ol><p class="c">Covers: waiting time, percentile, memoryless</p>
+<h3>4. Hypothesis test (z, t, proportion)</h3><p class="q">Test $H_0:\mu=50$ vs $H_1:\mu>50$ with $\sigma=10$, $n=36$, $\bar x=53$, $\alpha=0.05$.</p><ol>
+<li>Write $H_0$ (with $=$) and $H_1$; the sign in $H_1$ gives the tail.</li>
+<li>$z=(53-50)/(10/6)=1.80$.</li>
+<li>$p=0.0359&lt;0.05$ (or $1.80>1.645$): reject $H_0$.</li>
+<li>$\sigma$ unknown: use $t$. $n=16$, $s=10$, $\bar x=55$: $t=2.00$, df 15, $0.025&lt;p&lt;0.05$.</li>
+<li>Proportion: $z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}$. $\hat p=0.6$, $p_0=0.5$, $n=100$: $z=2$, two-tailed $p=0.0455$.</li>
+</ol><p class="c">Covers: all three test types, one and two tails</p>
+<h3>5. Many tests</h3><p class="q">20 tests at $\alpha=0.05$, no real effect.</p><ol>
+<li>Expected false positives: $m\alpha=1$.</li>
+<li>At least one: $1-0.95^{20}=0.6415$.</li>
+<li>Fix: test each at $\alpha/m$.</li>
+</ol><p class="c">Covers: false positives</p>
+<h2 id="l9">Lecture 9: Bayes and Confidence Intervals</h2>
+<h3>1. Bayes' theorem</h3><p class="q">20% of mail is spam. A word is in 50% of spam, 5% of normal mail. P(spam | word)?</p><ol>
+<li>Joint = likelihood $\times$ prior: $0.10$ and $0.04$.</li>
+<li>Evidence = sum: $0.14$.</li>
+<li>Posterior: $0.10/0.14=0.7143$.</li>
+</ol><p class="c">Covers: prior, likelihood, joint, marginal (also Lecture 7)</p>
+<h3>2. Beta-Binomial, MAP, MLE</h3><p class="q">Prior Beta(2,8). Data: 6 successes in 20.</p><ol>
+<li>Prior mean $\frac{\alpha}{\alpha+\beta}=0.2$, mode $\frac{\alpha-1}{\alpha+\beta-2}=0.125$, SD $=0.1206$.</li>
+<li>Posterior Beta$(\alpha+k,\beta+n-k)$ = Beta(8,22).</li>
+<li>Posterior mean $8/30=0.2667$, MAP $7/28=0.25$, MLE $6/20=0.3$.</li>
+<li>Derive MAP: maximise $7\ln\theta+21\ln(1-\theta)$, so $7/\theta=21/(1-\theta)$, $\theta=0.25$.</li>
+<li>More data? Use this posterior as the next prior.</li>
+</ol><p class="c">Covers: prior facts, posterior, three estimates, derivation</p>
+<h3>3. Dirichlet</h3><p class="q">Prior Dir(2,2,1), counts (5,3,2).</p><ol>
+<li>Posterior = add counts: Dir(7,5,3), total 15.</li>
+<li>Mean of $\theta_1$: $7/15=0.4667$.</li>
+<li>Variance: $\frac{\alpha_1(\alpha_0-\alpha_1)}{\alpha_0^2(\alpha_0+1)}=\frac{7\cdot8}{225\cdot16}=0.0156$.</li>
+</ol><p class="c">Covers: three or more categories</p>
+<h3>4. Confidence interval</h3><p class="q">$\bar x=200$, $\sigma=30$, $n=36$, 95%.</p><ol>
+<li>$SE=30/6=5$, $ME=1.96\times5=9.8$.</li>
+<li>Interval $[190.2,\,209.8]$, width 19.6. (90%: $z=1.645$, 99%: $z=2.576$.)</li>
+<li>Half the width needs $4n=144$.</li>
+<li>$n$ for $ME\le5$: $(1.96\cdot30/5)^2=138.3$, round up to 139.</li>
+<li>Backwards: $\bar x=(L+U)/2$, $ME=(U-L)/2$.</li>
+</ol><p class="c">Covers: interval, width, sample size, backwards</p>
+<h2 id="l10">Lecture 10: Credible Intervals and MLE</h2>
+<h3>1. Bayesian A/B test</h3><p class="q">Prior Beta(1,1). A: 30 of 200. B: 45 of 200.</p><ol>
+<li>Posteriors: A = Beta(31,171), B = Beta(46,156).</li>
+<li>Means: $0.1535$ and $0.2277$; difference $0.0743$.</li>
+<li>95% credible interval = 2.5th and 97.5th percentiles of a posterior (from software).</li>
+<li>Say: given the data, there is a 95% probability $\theta$ is in the interval.</li>
+</ol><p class="c">Covers: posterior, comparison, credible interval</p>
+<h3>2. MLE: Exponential</h3><p class="q">Waiting times 2, 4, 3, 1.</p><ol>
+<li>$\ell=n\ln\lambda-\lambda\sum x$.</li>
+<li>$\ell'=n/\lambda-\sum x=0$, so $\hat\lambda=4/10=0.4$; mean $2.5$.</li>
+<li>$\ell''=-n/\lambda^2&lt;0$, so it is a maximum.</li>
+<li>Check: $\ell(0.4)=-7.665>\ell(0.5)=-7.773$.</li>
+</ol><p class="c">Covers: derive, compute, compare log-likelihoods</p>
+<h3>3. MLE: Normal</h3><p class="q">Data 4, 6, 8, 10.</p><ol>
+<li>$\ell=-\frac n2\ln(2\pi\sigma^2)-\frac{\sum(x-\mu)^2}{2\sigma^2}$; set derivatives to 0.</li>
+<li>$\hat\mu=\bar x=7$, $\hat\sigma^2=20/4=5$ (biased).</li>
+<li>Unbiased: $s^2=20/3=6.667$.</li>
+<li>$\ell(7,5)=-8.895$.</li>
+<li>SE $\propto1/\sqrt n$: half the SE needs 4 times the data.</li>
+</ol><p class="c">Covers: two parameters, bias, standard error</p>
+</body></html>
