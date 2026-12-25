@@ -51,3 +51,4 @@ a.card:hover{border-color:var(--u-acc);transform:translateY(-2px);box-shadow:0 8
 .tools button{margin-left:auto;border-color:var(--u-acc);color:var(--u-acc)}
 .katex-display{overflow-x:auto}.ex{overflow-x:auto}
 .ubar{scrollbar-width:none}.ubar::-webkit-scrollbar{display:none}
+@media (max-width:900px){body.lec #side{padding-top:56px!important}}
