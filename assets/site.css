@@ -1,6 +1,11 @@
 :root{--u-bg:#f7f8fb;--u-card:#fff;--u-ink:#172033;--u-mute:#5d6a7e;--u-line:#e3e7ef;--u-acc:#4453d6;--u-soft:#eceefc;--u-bar:56px}
 @media (prefers-color-scheme:dark){:root{--u-bg:#0f131b;--u-card:#171d28;--u-ink:#e8ecf4;--u-mute:#9aa6ba;--u-line:#29313f;--u-acc:#93a0ff;--u-soft:#222a45}}
-.ubar{position:fixed;top:0;left:0;right:0;height:var(--u-bar);z-index:60;display:flex;align-items:center;gap:6px;padding:0 16px;background:var(--u-card);border-bottom:1px solid var(--u-line);font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:auto;white-space:nowrap;box-sizing:border-box}
+.ubar{position:fixed;top:0;left:0;right:0;height:var(--u-bar);z-index:60;display:flex;align-items:center;gap:6px;padding:0 16px;background:var(--u-card);border-bottom:1px solid var(--u-line);font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;box-sizing:border-box}
+.unav{display:flex;flex:1;min-width:0;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}.unav::-webkit-scrollbar{display:none}
+.utheme{display:flex;flex:none;gap:2px;padding:3px;border:1px solid var(--u-line);border-radius:999px}
+.utheme button{display:flex;gap:5px;align-items:center;border:0;margin:0;background:none;color:var(--u-mute);font:inherit;padding:6px 9px;border-radius:999px;cursor:pointer}
+.utheme i{font-style:normal}
+.utheme button[aria-pressed=true]{background:var(--u-acc);color:var(--u-card);font-weight:600}
 .ubar a{color:var(--u-mute);text-decoration:none;border:0;padding:8px 12px;border-radius:999px;flex:none}
 .ubar a:hover{background:var(--u-soft);color:var(--u-ink);border:0}
 .ubar a.on{background:var(--u-acc);color:var(--u-card);font-weight:600}
@@ -23,7 +28,7 @@ body.lec main pre{border-radius:8px}
 @media (max-width:900px){
  body.lec #tocbtn{top:var(--u-bar)!important}
  body.lec #tog,body.lec #menu{top:calc(var(--u-bar) + 8px)!important}
- .ubar{padding:0 10px}.ubar a{padding:8px 10px}.ubar a.brand{display:none}
+ .ubar{padding:0 8px}.ubar a{padding:8px 10px}.ubar a.brand{display:none}.utheme span{display:none}
 }
 
 /* home and strategies */
@@ -50,7 +55,6 @@ a.card:hover{border-color:var(--u-acc);transform:translateY(-2px);box-shadow:0 8
 .tools a,.tools button{font:inherit;font-size:.88rem;border:1px solid var(--u-line);background:var(--u-card);color:var(--u-ink);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
 .tools button{margin-left:auto;border-color:var(--u-acc);color:var(--u-acc)}
 .katex-display{overflow-x:auto}.ex{overflow-x:auto}
-.ubar{scrollbar-width:none}.ubar::-webkit-scrollbar{display:none}
 @media (max-width:900px){body.lec #side{padding-top:56px!important}}
 .ufoot{margin-top:48px;padding:20px 18px;border-top:1px solid var(--u-line);text-align:center;font:13px/1.7 system-ui,-apple-system,sans-serif;color:var(--u-mute)}
 @media (min-width:901px){body.lec .ufoot{margin-left:280px}}
